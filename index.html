@@ -45,6 +45,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 @media(prefers-reduced-motion:reduce){.btn.pulse{animation:none;background:#2a2418}}
 #res{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:#01020ad9;opacity:0;transition:opacity .4s;padding:16px}
 #res.on{opacity:1}
+#res.on .rbtn{opacity:1}
 body.resv #pick{display:none!important}
 body.resv footer,body.resv #test{visibility:hidden;pointer-events:none}
 .rbox{width:100%;max-width:380px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
@@ -73,7 +74,7 @@ body.resv footer,body.resv #test{visibility:hidden;pointer-events:none}
 .rcol i.lose b,.rcol i.win b{color:#1a0d00}
 .rcol i.low b{top:auto;bottom:calc(100% + 6px);color:#fff3c4;text-shadow:0 2px 6px #000}
 #rMsg{font:600 1.2rem/1.25 'Cormorant Garamond',Georgia,serif;color:#fff3c4;min-height:1.5em}
-.rbtn{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:4px}
+.rbtn{opacity:0;transition:opacity .35s .55s;display:flex;flex-direction:column;gap:10px;width:100%;margin-top:4px}
 #lives{font-size:.8rem;letter-spacing:1px;color:#ff6b7a;margin-right:7px;text-shadow:0 0 8px #ff2a4a66}
 #lives .x{color:#ffffff40;text-shadow:none}
 #lives.hit{animation:lhit .5s}
@@ -684,7 +685,7 @@ function land(){
  if(n===TOT)win()
  else if(FAILS>=MAXF||(!m.length&&!rp.length)){
   const noF=FAILS>=MAXF;
-  info.textContent=(noF?'Sin fallos. ':'Sin movimientos. ')+'Llegaste a '+n+' de '+TOT+'.';loseSequence(1400,noF?'Sin fallos':undefined);
+  info.textContent=(noF?'Sin fallos. ':'Sin movimientos. ')+'Llegaste a '+n+' de '+TOT+'.';loseSequence(800,noF?'Sin fallos':undefined);
   cells.forEach((c,i)=>{if(!c.v)paint(c,true);else if(i===pos)paint(c,true,c.v)});
   shatter();crack(true);SET.vib&&navigator.vibrate&&navigator.vibrate([80,40,160]);
  }else if(!m.length){rp.forEach(j=>cells[j].d.visible=true);info.textContent='Sin salidas nuevas: repetir casilla cuesta 1 fallo ('+(MAXF-FAILS)+' restantes)'}
@@ -700,8 +701,9 @@ function irisTo(from,to,ms,cb){
   if(k<1)requestAnimationFrame(f);else cb&&cb();
  })(t0);
 }
-let resMode=null;
+let resMode=null,resArm=0;
 function showRes(win,got,why){
+ resArm=performance.now()+800;
  const r=$('res'),pct=win?100:Math.max(0,Math.min(99,Math.round(100*got/TOT))),miss=TOT-got;
  resMode={win};
  $('rT').textContent=win?'¡Completado!':(why||'Sin movimientos');
@@ -731,18 +733,18 @@ function toMenuAfter(){
  if(LVL){renderLevels();setTab('tabLevels')}
 }
 function reset(){seqId++;irisTok++;iris.classList.remove('on');doReset()}
-function loseSequence(fall=1400,why){
+function loseSequence(fall=800,why){
  const got=n;tStart=0;LOCK=true;const id=++seqId,R0=Math.hypot(innerWidth,innerHeight)/2+6;
  setTimeout(()=>{if(id!==seqId)return;cells[pos].fs=performance.now()},fall);
  setTimeout(()=>{
   if(id!==seqId)return;
   defeat();iris.style.setProperty('--r',R0+'px');iris.classList.add('on');
-  irisTo(R0,0,1100,()=>{
+  irisTo(R0,0,700,()=>{
    if(id!==seqId)return;
    doReset();
-   setTimeout(()=>{if(id!==seqId)return;showRes(false,got,why)},350);
+   setTimeout(()=>{if(id!==seqId)return;showRes(false,got,why)},150);
   });
- },fall+1900);
+ },fall+1100);
 }
 function doReset(){
  document.body.classList.remove('resv');$('res').classList.remove('on');$('res').hidden=true;
@@ -771,8 +773,8 @@ view.addEventListener('pointerleave',()=>ghostAt(-1));
 view.addEventListener('pointerdown',e=>{audio();ghost.visible=false;from=pick(e);if(from>=0&&from!==pos)play(from)});
 view.addEventListener('pointerup',e=>{audio();const j=pick(e);if(from===pos&&j>=0&&j!==pos)play(j);from=-1});
 $('retry').onclick=reset;
-$('rRetry').onclick=()=>{if(!resMode)return;const w=resMode.win;resMode=null;hideRes();if(w){reset()}else{seqId++;going=true;openIris()}};
-$('rMenu').onclick=()=>{if(!resMode)return;const w=resMode.win;resMode=null;hideRes();seqId++;
+$('rRetry').onclick=()=>{if(!resMode||performance.now()<resArm)return;const w=resMode.win;resMode=null;hideRes();if(w){reset()}else{seqId++;going=true;openIris()}};
+$('rMenu').onclick=()=>{if(!resMode||performance.now()<resArm)return;const w=resMode.win;resMode=null;hideRes();seqId++;
  if(w){go(()=>{seqId++;doReset();showMenu();toMenuAfter()})}
  else{going=true;doReset();showMenu();toMenuAfter();openIris()}};
 function win(){
@@ -783,13 +785,13 @@ function win(){
 $('retry').classList.add('pulse');
  const w=winT=performance.now();turnTo(0,1);fanfare();spr.renderOrder=3;clouds.forEach(q=>q.s.visible=true);
  setTimeout(()=>{if(winT===w)whoosh()},800);
- setTimeout(()=>{if(winT===w&&!document.body.classList.contains('in-menu'))showRes(true,TOT)},7600);
+ setTimeout(()=>{if(winT===w&&!document.body.classList.contains('in-menu'))showRes(true,TOT)},6200);
 }
 /* Botones de prueba */
 const gone=c=>{c.v=1;c.m.visible=false;c.m.position.y=-80};
 const TS=()=>{if(MASK||STARTS){for(let i=0;i<128;i++)if(active(i)&&okStart(i)&&(MASK?MASK.size>0:true))return i}return (ROWS>8?8:3)*8+3};
 $('tWin').onclick=()=>{audio();reset();n=TOT-1;const s=TS();cells.forEach((c,i)=>{if(active(i)&&i!==s)gone(c)});play(s)};
-$('tLose').onclick=()=>{audio();reset();n=24;const s=TS(),bl=moves(s);play(s);bl.forEach(j=>gone(cells[j]))};
+$('tLose').onclick=()=>{audio();reset();n=Math.max(0,Math.min(24,TOT-3));const s=TS(),bl=moves(s);play(s);bl.forEach(j=>gone(cells[j]))};
 $('tReset').onclick=()=>{audio();reset()};
 
 /* Menú */
