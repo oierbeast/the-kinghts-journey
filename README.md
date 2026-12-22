@@ -5,12 +5,13 @@ Puzzle móvil del **recorrido del caballo** (knight's tour): pisa todas las casi
 Un solo archivo (`index.html`) con three.js (r128, por CDN). Ábrelo en el navegador, mejor en móvil.
 
 ## Modos
-- **Arcade (Clásico):** tablero de 5×5, 6×6, 7×7 u 8×8. Cada casilla pisada cae. En 5×5 y 7×7 solo hay recorrido completo desde las casillas resaltadas.
-- **Campaña (5 niveles):** las casillas se ponen verdes en vez de caer. Tienes **3 fallos**: pisar una verde la pone amarilla, pisar una amarilla la pone roja y, al salir, se cae. Niveles: 8×8, 5×5, 5×5 con 2 s por casilla, 6×6 y una cruz de 48 casillas.
+- **Arcade:** el botón grande lanza 4 etapas seguidas, con las casillas pisadas cayendo: 3×3 con hueco, Diana, 4×4 sin esquinas e Islas (7×7). Al pasar una etapa se felicita y empieza la siguiente sola.
+- **Elegir modo:** tableros de 5×5 a 8×8 en **Arcade** o **Contrarreloj** (+2 s por salto). El 7×7 se desbloquea ganando el 5×5 y el 6×6, y el 8×8 ganando el 7×7. Se elige el tamaño y aparece el botón *Jugar*.
+- **Campaña (17 niveles):** formas con huecos (anillos, Corazón, Diana, Calavera, Fantasma, Carita, cruces…). Las casillas se ponen verdes en vez de caer. Se puede **repetir una casilla una vez** (se pone amarilla y se agrieta); a la segunda repetición se pone roja y se hunde rápido al salir. Pasar un nivel repitiendo casillas lo tiñe de amarillo en el mapa y no da skin; limpio, de verde.
+- **Skins:** Mármol y Dorado desde el inicio; Pixel, Unicornio, Sombrero y Cebra se desbloquean pasando los primeros niveles de Campaña. Cada una con su sonido.
 - **Cómo se juega:** demostración animada y práctica interactiva.
-- **Skins:** Mármol (blanco/negro por partida), Dorado, Pixel, Unicornio (deja arcoíris), Sombrero y Cebra, cada una con su sonido.
 
-Al terminar una partida se compara tu progreso con el 100 %.
+Al terminar, el caballo se rellena como una barra de líquido hasta tu porcentaje (verde, o amarillo si repetiste casillas). Si falló, se pone rojo; si hay skin nueva, el caballo explota y la revela.
 
 ## Jugar en línea
 Con GitHub Pages activado (Settings → Pages → rama `main`, carpeta `/`), el juego queda en `https://oierbeast.github.io/<nombre-del-repo>/`.
