@@ -1033,7 +1033,7 @@ function size(){
  const W=innerWidth,H=innerHeight,st=$('stage').getBoundingClientRect(),w=st.width,h=st.height;
  if(!w||!h)return;
  const t=Math.tan(22.5*Math.PI/180),D=Math.max((COLS/2+1.35)/(t*w/h),(Math.max(ROWS,8)/2+1.9)/t);
- renderer.setSize(W,H,false);cam.aspect=w/h;cam.setViewOffset(w,h,-st.left,-st.top+h*.07,W,H);
+ renderer.setSize(W,H,false);cam.aspect=w/h;cam.setViewOffset(w,h,-st.left,-st.top+h*.20,W,H);
  camD=D;placeCam();
  scene.fog.near=D+1;scene.fog.far=D+26;
  if(er){er.setSize(W,H,false);eCam.aspect=W/H;eCam.setViewOffset(W,H,0,-(st.top+h/2-H/2),W,H)}
