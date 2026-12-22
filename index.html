@@ -15,7 +15,7 @@
 *{box-sizing:inherit;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{height:100dvh;background-color:#01020a;background-image:radial-gradient(ellipse at 15% 8%,#2a1a5c66,transparent 55%),radial-gradient(ellipse at 90% 75%,#0d3a7a55,transparent 55%),linear-gradient(#01020a,#050a1e);background-attachment:fixed;color:#fff;font-family:system-ui,sans-serif;display:flex;flex-direction:column;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 10px) 0 calc(env(safe-area-inset-bottom,0px) + 14px);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;text-shadow:0 1px 3px #0008}
-body>*:not(#glass):not(.st):not(#earth):not(#iris):not(#sky):not(#view):not(#menu):not(#pick):not(#res){position:relative}
+body>*:not(#glass):not(.st):not(#earth):not(#iris):not(#sky):not(#view):not(#menu):not(#pick):not(#res):not(#tap){position:relative}
 .st{position:fixed;left:0;top:0;width:1px;height:1px;border-radius:50%;pointer-events:none;animation:tw 4s ease-in-out infinite alternate}
 @keyframes tw{from{opacity:.45}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.st{animation:none}}
@@ -78,6 +78,10 @@ body.resv footer,body.resv #test{visibility:hidden;pointer-events:none}
 #lives .x{color:#ffffff40;text-shadow:none}
 #lives.hit{animation:lhit .5s}
 @keyframes lhit{20%{transform:scale(1.5) rotate(-8deg)}60%{transform:scale(.9) rotate(6deg)}}
+#tap{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#01020af2;cursor:pointer;text-align:center;padding:24px}
+#tap b{font:700 2.3rem/1.1 'Cormorant Garamond',Georgia,serif;color:#f0d794;text-shadow:0 3px 16px #000}
+#tap span{font:700 .9rem system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#cfc4a6;animation:tp 1.4s ease-in-out infinite alternate}
+@keyframes tp{from{opacity:.35}to{opacity:1}}
 #glass{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .in-menu header,.in-menu #bar,.in-menu #info,.in-menu footer,.in-menu #view{visibility:hidden}
 #back{flex:none;width:44px;height:44px;border:1px solid #e6c878;border-radius:50%;background:#000a;color:#f0d794;font:700 1.9rem/1 'Cormorant Garamond',Georgia,serif;padding-bottom:4px;text-align:center}
@@ -311,6 +315,7 @@ body.timed #tmr{display:block}
  <div class="rbars"><div class="rcol" id="rCol"><i class="full" id="rFull"></i><i id="rMine"><b id="rPct">0%</b></i><em class="r100">100%</em></div></div>
  <p id="rMsg"></p>
  <div class="rbtn"><button class="btn" id="rRetry">Reintentar</button><button class="btn" id="rMenu">Menú</button></div></div></div>
+<div id="tap" hidden><b>The Knight's Journey</b><span>Toca para empezar</span></div>
 <canvas id="glass"></canvas>
 <div id="iris"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1014,11 +1019,13 @@ function musSync(){
  const want=document.body.classList.contains('in-menu')&&SET.sound&&SET.music!==false;
  if(want===musWant&&(!want||(mus&&!mus.paused)))return;
  musWant=want;
- if(want){musInit();if(!mus)return;const pr=mus.play();if(pr&&pr.catch)pr.catch(()=>{musWant=false});}
+ if(want){musInit();if(!mus)return;const pr=mus.play();if(pr&&pr.catch)pr.catch(()=>{musWant=false;if(!tapped)showTap()});}
  if(!musRaf)musRaf=requestAnimationFrame(musTick);
 }
 new MutationObserver(musSync).observe(document.body,{attributes:true,attributeFilter:['class']});
-['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,()=>{if(!musWant||(mus&&mus.paused))musSync()},{passive:true}));
+let tapped=false;
+function showTap(){const e=$('tap');if(e&&!tapped)e.hidden=false}
+['pointerdown','keydown','touchend','click'].forEach(ev=>addEventListener(ev,()=>{tapped=true;const e=$('tap');if(e)e.hidden=true;try{audio()}catch(_){}if(!musWant||(mus&&mus.paused))musSync()},{passive:true}));
 document.addEventListener('visibilitychange',()=>{if(mus){if(document.hidden)mus.pause();else if(musWant)mus.play().catch(()=>{})}});
 
 
