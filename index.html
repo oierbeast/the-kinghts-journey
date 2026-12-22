@@ -111,10 +111,15 @@ body.timed #tmr{display:block}
 #tabs{width:auto;max-width:none}
 .panel.on{display:flex}
 .cards{display:flex;flex-direction:column;gap:8px;padding:12px 0 8px}
-.szrow{display:flex;align-items:center;gap:6px;width:100%;margin:2px 0 -2px}
-.szrow span{font:700 .72rem system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#cfc4a6;margin-right:4px}
-.szrow button{flex:1;padding:8px 0;border-radius:12px;border:1px solid #ffffff26;background:#201d1bd9;color:#cfc4a6;font:700 .95rem 'Cormorant Garamond',Georgia,serif;box-shadow:0 2px 0 #0007}
-.szrow button.on{background:#e6c878;color:#2a1c00;border-color:#f0d794}
+.szl{display:flex;flex-direction:column;gap:6px;width:100%;margin:-4px 0 2px;padding:0 0 0 14px}
+.szi{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border:0;border-radius:12px;background:#17151399;border-left:3px solid #ffffff22;color:#eadfc4;text-align:left;box-shadow:0 2px 0 #0006;animation:szin .22s ease-out both}
+.szi.on{border-left-color:#e6c878;background:#2a2314dd}
+.szi b{flex:1;font:700 1.05rem 'Cormorant Garamond',Georgia,serif}
+.szi small{font:600 .72rem system-ui,sans-serif;color:#a79e86;margin-left:6px}
+.szi i{font:600 .82rem system-ui,sans-serif;font-style:normal;color:#f0d794}
+@keyframes szin{from{opacity:0;transform:translateY(-6px)}}
+.card.open .chev{transform:rotate(90deg)}
+.chev{transition:transform .2s}
 .card{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:14px;background:#201d1bd9;box-shadow:0 3px 0 #0007;transition:transform .12s}
 .card:active{transform:translateY(2px);box-shadow:0 1px 0 #0007}
 .ic{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(#4a4438,#322d25);color:#f0d794}
@@ -270,7 +275,6 @@ body.timed #tmr{display:block}
    </div>
   </div>
   <button id="playBig"><b>Arcade</b><span id="playSub">Clásico 8×8</span></button>
-  <div class="szrow" id="szRow" role="group" aria-label="Tamaño del tablero Arcade"><span>Tablero</span><button data-s="5">5×5</button><button data-s="6">6×6</button><button data-s="7">7×7</button><button data-s="8">8×8</button></div>
   <div class="cards">
    <button class="card" data-mode="classic"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="3" y="3" width="9" height="9" fill="currentColor"/><rect x="12" y="12" width="9" height="9" fill="currentColor"/></svg></span><span class="ct"><b>Clásico</b><i>8×8 · 64 casillas</i></span><span class="cr" id="bestClassic">Jugar</span><span class="chev">›</span></button>
    <button class="card" data-mode="campaign"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4"/><path d="M6 5h12l-3 4 3 4H6" fill="currentColor"/></svg></span><span class="ct"><b>Modo Campaña</b><i>Las casillas se vuelven verdes</i></span><span class="cr" id="bestCampaign">Nivel 1</span><span class="chev">›</span></button>
@@ -868,7 +872,10 @@ function shadowTo(fn){
 const MN={classic:'Clásico 8×8',campaign:'Modo Campaña'};
 const aSz=()=>[5,6,7,8].includes(SET.asz)?SET.asz:8,aKey=s=>s===8?'classic':'classic'+s;
 function refreshBest(){const s=aSz(),nm='Clásico '+s+'×'+s,bb=BEST[aKey(s)];
- document.querySelectorAll('#szRow button').forEach(b=>b.classList.toggle('on',+b.dataset.s===s));
+
+ const L=$('szList');if(L){L.innerHTML='';[5,6,7,8].forEach(z=>{const bz=BEST[aKey(z)],r=document.createElement('button');r.className='szi'+(z===s?' on':'');
+  r.innerHTML='<b>'+z+'×'+z+'<small>'+z*z+' casillas'+(z%2?' · salidas marcadas':'')+'</small></b><i>'+(bz?'Mejor '+bz+'/'+z*z:'Jugar')+'</i>';
+  r.onclick=e=>{e.stopPropagation();SET.asz=z;store();startMode('classic')};L.appendChild(r)})}
  document.querySelector('.card[data-mode="classic"] b').textContent=nm;
  document.querySelector('.card[data-mode="classic"] i').textContent=s+'×'+s+' · '+s*s+' casillas';
  $('playSub').textContent=bb?nm+' · Mejor '+bb+'/'+s*s:nm;$('chip').textContent=(SET.games||0)+' partidas';
@@ -979,8 +986,11 @@ function renderLevels(){
  if(nw||true)setTimeout(()=>{if(!kk.isConnected)return;kk.classList.add('hop');kk.style.left=to[0]+'%';kk.style.top=to[1]+'%'},nw?700:900);
  if(!nw){kk.style.left=to[0]+'%';kk.style.top=to[1]+'%'}
 }
-document.querySelectorAll('#szRow button').forEach(b=>b.onclick=e=>{e.stopPropagation();SET.asz=+b.dataset.s;store();refreshBest()});
-document.querySelectorAll('.card').forEach(c=>c.onclick=()=>startMode(c.dataset.mode));
+const szL=document.createElement('div');szL.id='szList';szL.className='szl';szL.hidden=true;
+const clCard=document.querySelector('.card[data-mode="classic"]');clCard.after(szL);
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{
+ if(c.dataset.mode==='classic'){szL.hidden=!szL.hidden;c.classList.toggle('open',!szL.hidden);if(!szL.hidden)refreshBest();return}
+ startMode(c.dataset.mode)});
 $('playBig').onclick=()=>startMode('classic');
 $('howBack').onclick=()=>setTab('tabPlay');
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{howView(b.dataset.v);if(b.dataset.v==='howA')renderHow()});
