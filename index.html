@@ -46,6 +46,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 #res{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:#01020ad9;opacity:0;transition:opacity .4s;padding:16px}
 #res.on{opacity:1}
 #res.on .rbtn{opacity:1}
+#rAgain{display:none;margin-top:8px;font:700 1.5rem 'Cormorant Garamond',Georgia,serif;letter-spacing:.08em;color:#f0d794;text-shadow:0 2px 12px #000;opacity:0}
+#res.loss .rbtn{display:none}
+#res.loss #rAgain{display:block;animation:rblink 1.7s ease-in-out 1.1s infinite}
+@keyframes rblink{0%,100%{opacity:.08}50%{opacity:1}}
+body.resv header{position:relative;z-index:65}
 body.resv #pick{display:none!important}
 body.resv footer,body.resv #test{visibility:hidden;pointer-events:none}
 .rbox{width:100%;max-width:380px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
@@ -328,6 +333,7 @@ body.timed #tmr{display:block}
 <div id="res" hidden><div class="rbox"><h2 id="rT"></h2>
  <div class="rbars"><div class="rcol" id="rCol"><i class="full" id="rFull"></i><i id="rMine"><b id="rPct">0%</b></i><em class="r100">100%</em></div></div>
  <p id="rMsg"></p>
+ <p id="rAgain">Intentar de nuevo</p>
  <div class="rbtn"><button class="btn" id="rRetry">Reintentar</button><button class="btn" id="rMenu">Menú</button></div></div></div>
 <div id="msheet" hidden><div class="msb" id="msBg"></div><div class="msp" role="dialog" aria-label="Seleccionar modo"><div class="msh"><button id="msX" aria-label="Cerrar">✕</button><h3>Seleccionar modo</h3></div><div id="msBody"></div><p id="msNote"></p></div></div>
 <div id="tap" hidden><b>The Knight's Journey</b><span>Toca para empezar</span></div>
@@ -705,7 +711,7 @@ let resMode=null,resArm=0;
 function showRes(win,got,why){
  resArm=performance.now()+800;
  const r=$('res'),pct=win?100:Math.max(0,Math.min(99,Math.round(100*got/TOT))),miss=TOT-got;
- resMode={win};
+ resMode={win};$('res').classList.toggle('loss',!win);
  $('rT').textContent=win?'¡Completado!':(why||'Sin movimientos');
  $('rMsg').textContent=win?'Las '+TOT+' casillas. 100%':'Te faltaron '+miss+' casilla'+(miss===1?'':'s')+' · '+got+' de '+TOT;
  const m=$('rMine'),low=pct<14;
@@ -774,6 +780,7 @@ view.addEventListener('pointerdown',e=>{audio();ghost.visible=false;from=pick(e)
 view.addEventListener('pointerup',e=>{audio();const j=pick(e);if(from===pos&&j>=0&&j!==pos)play(j);from=-1});
 $('retry').onclick=reset;
 $('rRetry').onclick=()=>{if(!resMode||performance.now()<resArm)return;const w=resMode.win;resMode=null;hideRes();if(w){reset()}else{seqId++;going=true;openIris()}};
+$('res').onclick=e=>{if(resMode&&!resMode.win&&!e.target.closest('header'))$('rRetry').click()};
 $('rMenu').onclick=()=>{if(!resMode||performance.now()<resArm)return;const w=resMode.win;resMode=null;hideRes();seqId++;
  if(w){go(()=>{seqId++;doReset();showMenu();toMenuAfter()})}
  else{going=true;doReset();showMenu();toMenuAfter();openIris()}};
