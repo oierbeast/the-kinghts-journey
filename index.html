@@ -3130,8 +3130,7 @@ function startMode(id){
  const m=MODES[id];
  if(m.locked){shake(document.querySelector('.card[data-mode="'+id+'"]'));return}
  if(MN[id]){SET.last=id;store();refreshBest()}
- if(id==='campaign'){const ir=()=>cloudWipe(()=>{renderLevels();setTab('tabLevels');if(introPend(0))introVer(0,Math.min(LVN(),SET.camp||1),null,true)});
-  if(!SET.tut1&&(SET.camp||1)===1&&!(SET.done&&SET.done[1])){introPre(0);tutoVer(()=>{SET.tut1=1;store();setTimeout(ir,120)})}else ir();return}
+ if(id==='campaign'){cloudWipe(()=>{renderLevels();setTab('tabLevels');if(introPend(0))introVer(0,Math.min(LVN(),SET.camp||1),null,true)});return}
  if(id==='how'){howView('howA');renderHow();setTab('tabHow');return}
  if(id==='classic'){startSel();return}
  begin({mode:id,name:m.name,cols:m.cols,rows:m.rows});
