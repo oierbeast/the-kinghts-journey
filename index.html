@@ -650,6 +650,10 @@ body.in-menu.in-camp #earth{visibility:hidden}
 .mb{display:block;max-width:none;position:absolute;z-index:5;pointer-events:none;animation:zcd 9s ease-in-out infinite alternate}
 #tabLevels::after{content:'';position:fixed;inset:0;z-index:11;pointer-events:none;background:linear-gradient(90deg,#0c1a0a80,#0c1a0a00 13%,#0c1a0a00 87%,#0c1a0a80)}
 }
+#sbImg{max-width:108%;width:108%;max-height:none;margin-top:4px}.sbig{padding-bottom:2px}.sglow{bottom:62px;width:86%}
+.sbig::before,.sbig::after{-webkit-mask-image:linear-gradient(#0000,#000 30%);mask-image:linear-gradient(#0000,#000 30%)}
+.wheel{height:212px}.wi{width:104px;height:128px;margin-left:-52px;border-radius:20px}.wi img{height:88%;max-width:94%}.wi:not(.c) img{filter:brightness(.8)}.wi .lock{width:32px;height:32px}
+.wheel::before,.wheel::after{width:20%}.wheel::before{background:linear-gradient(90deg,#02040aaa,#0000)}.wheel::after{background:linear-gradient(270deg,#02040aaa,#0000)}
 </style>
 </head>
 <body class="in-menu home">
@@ -890,7 +894,7 @@ const POSTERS=[
  </section>
  <section id="tabSkins" class="panel">
   <div class="lvh"><button class="pbk" id="skBack" aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.5 8 12l7.5 7.5"/></svg></button><h3>Skins</h3></div>
-  <div class="sbig"><div class="sglow"></div><img id="sbImg" alt=""><div class="sname"><b id="sbName"></b><i id="sbTag"></i></div></div>
+  <div class="sbig"><div class="sglow"></div><img id="sbImg" alt="" draggable="false"><div class="sname"><b id="sbName"></b><i id="sbTag"></i></div></div>
   <div class="wheel" id="wheel"></div>
  </section>
  <section id="tabSet" class="panel">
@@ -898,8 +902,6 @@ const POSTERS=[
   <div class="row"><span>Sonido</span><button class="sw" id="swSound" role="switch" aria-label="Sonido"></button></div>
   <div class="row"><span>Música</span><button class="sw" id="swMusic" role="switch" aria-label="Música"></button></div>
   <div class="row"><span>Números en las casillas</span><button class="sw" id="swNums" role="switch" aria-label="Números en las casillas"></button></div>
-  <div class="row"><span>Skins 3D</span><button class="sw" id="swD3" role="switch" aria-label="Skins 3D"></button></div>
-  <div class="row"><span>Activar todas las skins</span><button class="sw" id="swAll" role="switch" aria-label="Activar todas las skins"></button></div>
   <div class="row"><span>Developer</span><button class="sw" id="swDev" role="switch" aria-label="Developer"></button></div>
   <div class="row" id="rowVib"><span>Vibración</span><button class="sw" id="swVib" role="switch" aria-label="Vibración"></button></div>
   <p class="hint">Versión de prueba</p>
@@ -935,10 +937,10 @@ const SET={sound:true,vib:true,d3:true};let BEST={};
 try{Object.assign(SET,JSON.parse(localStorage.getItem('tkj_set')||'{}'));BEST=JSON.parse(localStorage.getItem('tkj_best')||'{}')}catch(e){}
 const store=()=>{try{localStorage.setItem('tkj_set',JSON.stringify(SET));localStorage.setItem('tkj_best',JSON.stringify(BEST))}catch(e){}};
 const SK_DEF=['marble','gold'],LV_SKIN={1:'pixel',2:'unicorn',3:'mex',4:'zebra'};let NEWSK=null;
-if(!Array.isArray(SET.sk)){SET.sk=SK_DEF.slice();if(SET.skin&&!SET.sk.includes(SET.skin))SET.sk.push(SET.skin)}
+SET.d3=true;if(!Array.isArray(SET.sk)){SET.sk=SK_DEF.slice();if(SET.skin&&!SET.sk.includes(SET.skin))SET.sk.push(SET.skin)}
 if(!(SET.cv>=3)){const old=SET.cv===2;SET.cv=3;if(SET.camp&&(old?SET.camp>=2:true)){SET.camp=Math.min(8,SET.camp+(old?1:2));for(let l=2;l<SET.camp;l++){const k=LV_SKIN[l];if(k&&!SET.sk.includes(k))SET.sk.push(k)}}store()}
 const earned=id=>SET.sk.includes(id);
-const hasSk=id=>id==='solid'?(!!SET.d3&&(earned(id)||!!SET.all)):(earned(id)||!!SET.all);
+const hasSk=id=>earned(id)||!!SET.dev;
 if(SET.cv===3){SET.cv=4;const mp={3:12,4:7,5:8,6:9,7:10,8:11};if(SET.camp>=3)SET.camp=Math.min(12,SET.camp+3);if(SET.done){const nd={};Object.keys(SET.done).forEach(k=>{nd[mp[k]||k]=SET.done[k]});SET.done=nd}store()}
 if(SET.cv===4){SET.cv=5;if(SET.camp>=4)SET.camp=Math.min(13,SET.camp+1);if(SET.done){const nd={};Object.keys(SET.done).forEach(k=>{nd[+k>=4?+k+1:k]=SET.done[k]});SET.done=nd}store()}
 if(SET.cv===5){SET.cv=6;if(SET.camp>=2)SET.camp=Math.min(15,SET.camp+1);if(SET.done){const nd={};Object.keys(SET.done).forEach(k=>{nd[+k>=2?+k+1:k]=SET.done[k]});SET.done=nd}store()}
@@ -2595,7 +2597,7 @@ function rkAnim(pct,win,sk,dirty,got){
   setTimeout(()=>{
    if(tok!==rkTok)return;
    const id=sk||SKIN,im=$('rSk'),ro=!sk&&ropaNow();im.src=ro?(ro===ROP.toon?ro.src['2']:ro.src.S):SKINS[id].src.S;im.classList.toggle('pixel',!ro&&!!SKINS[id].px);im.classList.remove('on');void im.offsetWidth;im.classList.add('on');
-   if(sk){$('rT').textContent='¡Desbloqueado!';$('rMsg').textContent=SK_NAME[sk]+' · nueva skin'+(sk==='solid'&&!SET.d3?' (3D: actívala en Ajustes)':'');unlockSnd()}
+   if(sk){$('rT').textContent='¡Desbloqueado!';$('rMsg').textContent=SK_NAME[sk]+' · nueva skin';unlockSnd()}
    setTimeout(cheer,200);
    setTimeout(()=>{if(tok!==rkTok)return;if(resMode&&resMode.win)resMode.ready=true;$('res').classList.add('ready')},1000);
   },480);
@@ -2956,7 +2958,7 @@ const WSTEP=27,WR=250,wmod=(a,n)=>((a%n)+n)%n;
 function skinImg(id){return SKINS[id].src.S}
 function buildWheel(){
  const w=$('wheel');w.innerHTML='';
- SK_ORDER.forEach((id,i)=>{const d=document.createElement('div');d.className='wi';d.dataset.i=i;d.innerHTML='<img alt="" src="'+skinImg(id)+'"'+(SKINS[id].px?' class="pixel"':'')+'><svg class="lock" viewBox="0 0 24 24" fill="#f0d794"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg><span class="bor">Prestada</span>';
+ SK_ORDER.forEach((id,i)=>{const d=document.createElement('div');d.className='wi';d.dataset.i=i;d.innerHTML='<img alt="" src="'+skinImg(id)+'"'+(SKINS[id].px?' class="pixel"':'')+'><svg class="lock" viewBox="0 0 24 24" fill="#f0d794"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>';
   d.addEventListener('click',()=>{if(wDrag&&wDrag.moved)return;wGo(i)});w.appendChild(d)});
  wBuilt=true;
 }
@@ -2968,7 +2970,7 @@ function wRender(){
   const sc=1-Math.min(.45,Math.abs(off)*.16);
   d.style.transform='translate('+x+'px,'+y+'px) rotate('+(off*WSTEP*.55)+'deg) scale('+sc+')';
   d.style.opacity=Math.abs(off)>2.6?0:1-Math.abs(off)*.12;d.style.zIndex=100-Math.round(Math.abs(off)*10);
-  d.classList.toggle('c',Math.abs(off)<.5);d.classList.toggle('lk',!hasSk(SK_ORDER[i]));d.classList.toggle('bo',hasSk(SK_ORDER[i])&&!earned(SK_ORDER[i]));
+  d.classList.toggle('c',Math.abs(off)<.5);d.classList.toggle('lk',!hasSk(SK_ORDER[i]));
  });
 }
 let spinTok=0;
@@ -2992,7 +2994,7 @@ function spinBig(id){
 const lockTxt=id=>{const l=Object.keys(LV_SKIN).find(k=>LV_SKIN[k]===id);return l?'Bloqueada · supera el nivel '+l+' de Campaña':id==='solid'?'Bloqueada · completa toda la Campaña':'Bloqueada'};
 function wShowBig(id){
  spinBig(id);$('sbImg').classList.toggle('lkd',!hasSk(id));
- $('sbName').textContent=SK_NAME[id]+(id==='marble'?' ★':'');$('sbTag').textContent=!hasSk(id)?lockTxt(id):(earned(id)?'':'Prestada · ')+(id===SKIN?'Equipado':'Toca para equipar');
+ $('sbName').textContent=SK_NAME[id]+(id==='marble'?' ★':'');$('sbTag').textContent=!hasSk(id)?lockTxt(id):(id===SKIN?'Equipado':'Toca para equipar');
 }
 let wLast=-1;
 function wSettle(){
@@ -3798,7 +3800,7 @@ let lvSup=0,lvHold=0,lvHeld=false,LV_LIGHT=0;
  rs.onclick=()=>{
   if(!rs.classList.contains('arm')){rs.classList.add('arm');rs.textContent='¿Seguro? Toca otra vez';clearTimeout(armT);armT=setTimeout(()=>{rs.classList.remove('arm');rs.textContent='Reiniciar a 0'},3000);return}
   clearTimeout(armT);rs.classList.remove('arm');rs.textContent='Reiniciar a 0';
-  SET.camp=1;SET.done={};SET.rkt=[];SET.lch=0;SET.wd=0;SET.cine=0;SET.int=[];SET.tut1=0;SET.sk=SK_DEF.slice();if(!hasSk(SKIN)){SKIN='marble';SET.skin='marble'}store();LV_AT=0;NEWLV=0;renderLevels()};
+  SET.camp=1;SET.done={};SET.rkt=[];SET.lch=0;SET.wd=0;SET.cine=0;SET.int=[];SET.tut1=0;SET.sk=SK_DEF.slice();applySkin('marble');refreshSkinUI();LV_AT=0;NEWLV=0;renderLevels()};
  $('lvTut').onclick=()=>{if(!INT)tutoVer()};let vi=0;$('lvInt').onclick=()=>{if(lvBusy||LCH||INT)return;introVer(vi++%6,0)};
  al.onclick=()=>{if(!SET.lch)SET.wd=0;SET.lch=1;SET.cine=1;SET.camp=LEVELS.length;store();NEWLV=0;renderLevels()};
 })();
@@ -4354,16 +4356,12 @@ function syncSw(){
  $('swNums').classList.toggle('on',!!SET.nums);$('swNums').setAttribute('aria-checked',!!SET.nums);
  $('swDev').classList.toggle('on',!!SET.dev);$('swDev').setAttribute('aria-checked',!!SET.dev);document.body.classList.toggle('dev',!!SET.dev);
  $('swVib').classList.toggle('on',SET.vib);$('swVib').setAttribute('aria-checked',SET.vib);
- $('swD3').classList.toggle('on',!!SET.d3);$('swD3').setAttribute('aria-checked',!!SET.d3);
- $('swAll').classList.toggle('on',!!SET.all);$('swAll').setAttribute('aria-checked',!!SET.all);
 }
 $('swSound').onclick=()=>{SET.sound=!SET.sound;store();syncSw();audio();if(OUT)OUT.gain.value=SET.sound?1:0;musSync();if(SET.sound)tone(660,880,.12,.2,'triangle')};
 $('swMusic').onclick=()=>{SET.music=SET.music===false;store();syncSw();musSync()};
 $('swNums').onclick=()=>{SET.nums=!SET.nums;store();syncSw();cells.forEach(c=>{c.na=0;c.nt=0});cells.forEach((c,i)=>{if(active(i)&&c.v&&pos!==null&&i!==pos&&c.m.visible)paint(c,c.lr,c.ln)});tone(660,880,.08,.15,'triangle')};
-$('swDev').onclick=()=>{SET.dev=!SET.dev;store();syncSw();tone(660,880,.08,.15,'triangle')};
+$('swDev').onclick=()=>{SET.dev=!SET.dev;store();syncSw();tone(660,880,.08,.15,'triangle');skFit();refreshSkinUI()};
 $('swVib').onclick=()=>{SET.vib=!SET.vib;store();syncSw();if(SET.vib&&navigator.vibrate)navigator.vibrate(60)};
-$('swD3').onclick=async()=>{SET.d3=!SET.d3;store();syncSw();tone(660,880,.08,.15,'triangle');if(SET.d3&&!D3.ready){await d3Ensure()}applyD3();syncSw()};
-$('swAll').onclick=()=>{SET.all=!SET.all;store();syncSw();tone(660,880,.08,.15,'triangle');skFit();refreshSkinUI()};
 if(!navigator.vibrate)$('rowVib').hidden=true;
 syncSw();refreshBest();setTimeout(homeSet,60);
 /* Música del menú */
