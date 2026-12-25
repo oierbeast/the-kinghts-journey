@@ -239,7 +239,7 @@ const SO=(()=>{let A=o.ac||null,M,mus=null,on=!!o.snd,rt=null,lv=0;if(A){M=A.cre
   fin(){clearInterval(mus);clearInterval(rt);mus=null;if(M)try{M.gain.setTargetAtTime(0,A.currentTime,.1);setTimeout(()=>M.disconnect(),600)}catch(e){}}}})();
 const {sin,cos,PI,abs,floor,min,max,hypot}=Math,T3=THREE,QUIETO=MRM();
 /* ---------- dibujos ---------- */
-const SUS=['mex','momia','unicorn','peones','rudo','metal','alien','toon','viejo','marble'],PID=((o.piel.u||'').match(/(\w+)\.webp/)||[])[1]||'';
+const SUS=['mex','momia','unicorn','peones','rudo','metal','alien','toon','viejo','marble','potro'],PID=((o.piel.u||'').match(/(\w+)\.webp/)||[])[1]||'';
 const TX={},PX_=!!o.piel.k,AL={},ali=(h,k)=>k;
 const corta=(n,ks,w,h,im,una)=>{TX[n]=TX[n]||{w,h};ks.forEach((q,i)=>{for(const fl of['','<']){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');if(fl){x.translate(w,0);x.scale(-1,1)}una?x.drawImage(im,0,0,w,h):x.drawImage(im,i*w,0,w,h,0,0,w,h);const t=new T3.CanvasTexture(c);t.anisotropy=4;TX[n][q+fl]=t}})};
 const img=u=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=u});

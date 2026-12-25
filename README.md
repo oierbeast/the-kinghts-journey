@@ -1,6 +1,6 @@
 # The Knight's Journey
 
-Juego móvil del **recorrido del caballo** (knight's tour): pisa todas las casillas del tablero sin quedarte sin movimientos. Un caballo de mármol, valiente y un poco chulo, persigue una estrella fugaz por varios mundos.
+Juego móvil del **recorrido del caballo** (knight's tour): pisa todas las casillas del tablero sin quedarte sin movimientos. Un caballo de mármol, veterano y sereno, persigue una estrella fugaz por varios mundos.
 
 Está hecho a mano en un solo `index.html` con three.js (r128, por CDN), más las carpetas de dibujos, música y escenas. Ábrelo en el navegador, mejor en el móvil.
 
@@ -16,7 +16,7 @@ Está hecho a mano en un solo `index.html` con three.js (r128, por CDN), más la
 - **Contrarreloj** y **Jaque al Rey**.
 
 ## Skins
-Mármol (el protagonista), Oro, Pixel, Unicornio, Sombrero, Cebra, Cartoon, Gamberro, Metalero, Alien, Momia, Dos peones y Rey Viejo. Muchas tienen animaciones y sonidos propios, y en el Espacio llevan traje de astronauta.
+Mármol (el protagonista), Potro (él mismo, de joven), Oro, Pixel, Unicornio, Sombrero, Cebra, Cartoon, Gamberro, Metalero, Alien, Momia, Dos peones y Rey Viejo. Muchas tienen animaciones y sonidos propios, y en el Espacio llevan traje de astronauta.
 
 ## Carpetas
 | Carpeta | Qué hay |
