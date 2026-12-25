@@ -1,21 +1,42 @@
 # The Knight's Journey
 
-Puzzle móvil del **recorrido del caballo** (knight's tour): pisa todas las casillas del tablero sin repetir y sin quedarte sin movimientos.
+Juego móvil del **recorrido del caballo** (knight's tour): pisa todas las casillas del tablero sin quedarte sin movimientos. Un caballo de mármol, valiente y un poco chulo, persigue una estrella fugaz por varios mundos.
 
-Un solo archivo (`index.html`) con three.js (r128, por CDN). Ábrelo en el navegador, mejor en móvil.
+Está hecho a mano en un solo `index.html` con three.js (r128, por CDN), más las carpetas de dibujos, música y escenas. Ábrelo en el navegador, mejor en el móvil.
 
-## Modos
-- **Arcade:** el botón grande lanza 4 etapas seguidas, con las casillas pisadas cayendo: 3×3 con hueco, Diana, 4×4 sin esquinas e Islas (7×7). Al pasar una etapa se felicita y empieza la siguiente sola.
-- **Elegir modo:** tableros de 5×5 a 8×8 en **Arcade** o **Contrarreloj** (+2 s por salto). El 7×7 se desbloquea ganando el 5×5 y el 6×6, y el 8×8 ganando el 7×7. Se elige el tamaño y aparece el botón *Jugar*.
-- **Campaña (19 niveles):** formas con huecos (anillos, Corazón, Diana, Calavera, Fantasma, Carita, cruces…), un nivel 8×8 con piezas de ajedrez que se caen y dos niveles de dos pisos (*El templo* y *El templo II*) con trampilla. Las casillas se ponen verdes en vez de caer. Se puede **repetir una casilla una vez** (se pone amarilla y se agrieta); a la segunda repetición se pone roja y se hunde rápido al salir. Pasar un nivel repitiendo casillas lo tiñe de amarillo en el mapa y no da skin; limpio, de verde.
-- **Arcade con 3 vidas**, números opcionales en las casillas y un modo *Developer* en Ajustes (botones de prueba).
-- **Skins:** Mármol y Dorado desde el inicio; Pixel, Unicornio, Sombrero y Cebra se desbloquean pasando los primeros niveles de Campaña. Cada una con su sonido.
-- **Cómo se juega:** demostración animada y práctica interactiva.
+## Campaña
+- **Cinco mundos y el Espacio:** Jardín, Islas, Desierto, Nieve y Lava, y después el Espacio, con su intro cada uno. Además hay una película antigua y varios niveles escondidos.
+- **Repetir casilla:** se puede una vez, y se agrieta. Si terminas sin repetir, el nivel queda en dorado.
+- **Materiales:** cada nivel terminado da un material de su mundo (roble, chapa de barco, cristal, hielo azul o acero de lava). En dorado, da el doble.
+- **El Rey Viejo:** el jefe fantasma de la Lava. Hay que caerle encima tres veces. Sopla hielo, embiste, desaparece y, cuando entra en furia, es invencible y quema en cruceta las casillas donde estás.
+- **El observatorio:** junto al nivel 20. El profesor explica qué ha pasado con la estrella y, con todos los materiales, construye el cohete para subir al Espacio.
 
-Al terminar, el caballo se rellena como una barra de líquido hasta tu porcentaje (verde, o amarillo si repetiste casillas). Si falló, se pone rojo; si hay skin nueva, el caballo explota y la revela.
+## Otros modos
+- **Arcade:** tableros seguidos con 3 vidas.
+- **Contrarreloj** y **Jaque al Rey**.
+
+## Skins
+Mármol (el protagonista), Oro, Pixel, Unicornio, Sombrero, Cebra, Cartoon, Gamberro, Metalero, Alien, Momia, Dos peones y Rey Viejo. Muchas tienen animaciones y sonidos propios, y en el Espacio llevan traje de astronauta.
+
+## Carpetas
+| Carpeta | Qué hay |
+| --- | --- |
+| `index.html` | El juego: tableros, menús, mapa y escenarios 3D |
+| `mapa/` | Dibujos de los mapas y de las skins |
+| `intros/` | Láminas de la intro de cada mundo |
+| `jefes/` | El Rey Viejo |
+| `obs/` | El observatorio y el profesor |
+| `luna/` | La escena de la luna |
+| `audio/` | Canciones |
+
+## Probarlo en el ordenador
+Hace falta un servidor local, porque carga archivos aparte:
+
+```
+python3 -m http.server
+```
+
+Y abre `http://localhost:8000`.
 
 ## Jugar en línea
-Con GitHub Pages activado (Settings → Pages → rama `main`, carpeta `/`), el juego queda en `https://oierbeast.github.io/<nombre-del-repo>/`.
-
-## Música
-"Before the First Level" (música del menú), incluida en el propio `index.html`.
+Con GitHub Pages activado (Settings → Pages → rama `main`, carpeta `/`), el juego queda en `https://oierbeast.github.io/the-kinghts-journey/`.
