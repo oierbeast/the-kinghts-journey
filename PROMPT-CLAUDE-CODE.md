@@ -56,3 +56,22 @@ AL TERMINAR: actualiza CONTEXT.md (qué hay, qué falta, qué no se ha probado e
 
 Empieza por la FASE 1.
 ```
+
+---
+
+# FASE 5 (versión del 29-12-2026, noche; sustituye a la FASE 5 de arriba)
+
+Se trabaja en la rama `ciudad-v2`. Un commit por parte y PARAR tras cada una hasta el «vale» de Oier. Sin push ni `main` sin permiso.
+
+**5A · Dormir y despertar.** Hacer lo que dice `CONTEXT.md`, punto 0, «Dormir y despertar».
+- Puntos de entrada: `suenoVer` (hoy abre siempre `centro`), `startMode`, `salir`/`fuera` de `ciuGran` y `txMenu`, en `index.html`; `casa` y `entra` en `ciudad/distrito/distrito.js`; `CIUH` para `sue`.
+- Al entrar en casa: dos botones grandes, «Dormir» y «Salir». Sin texto de más.
+- Probar: partida nueva hasta el segundo despertar; cerrar y abrir el juego estando despierto; entrar por la alcantarilla sin despertar; partida vieja con `st` 3.
+
+**5B · Los puzles en la historia.** La tabla de «Historia v2».
+- `punta` al llegar a la puerta de la oficina (paso 0→1); `sello` en tu mesa del piso 27; `jaque` al acabar la película; `mesas` con Eusebio en El Parque; `espejo` en el ático; `faro` con Teo en El Puerto. Solo el nivel fácil es obligatorio.
+- El ático ya tiene mapa: `editor/s/atico/salida/` → `ciudad/atico/`, alto 165, Hermano en (1880,775), zona `tarima`. Se sube desde el ascensor de la Oficina en el paso 4.
+- Trozos del mapa: tira pequeña que se abre al tocarla. El 4 está en `editor/s/atico/trozo-4.png`; los otros, dibujados con el mismo estilo.
+- Quitar a Eusebio de El Distrito cuando la historia lo necesite en El Parque.
+
+**5C · Repaso.** Jugar la historia de 0 a 8 de forma automática en 390×844 y 1280×800, sin errores ni archivos 404, y actualizar `CONTEXT.md`.
