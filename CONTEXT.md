@@ -4,7 +4,7 @@
 - Juego móvil del recorrido del caballo: campaña por mundos, Arcade, Contrarreloj, Jaque al Rey, jefes, skins y una ciudad con taxis y tienda.
 - Stack: HTML + JS sin frameworks ni build. three.js r128 por CDN para tableros y escenas 3D; canvas 2D para mapas y ciudad. Progreso en `localStorage` (`tkj_set`, `tkj_best`).
 - `index.html` (5,9 MB, con líneas de hasta 1,9 MB) lleva menús, niveles y mapa de campaña. Cada escena extra es un `.js` que se carga al entrar en ella.
-- Repo: `oierbeast/the-kinghts-journey`, rama `main`. Juego en línea: https://claude.ai/artifact/DQYS1zdWVTkYLCJcQ7MbuT (versión `1798503032-6f36`, igual que este repo). Desde otra cuenta no se puede editar ese artifact: trabaja en el repo.
+- Repo: `oierbeast/the-kinghts-journey`, rama `main`. Juego en línea: https://claude.ai/artifact/DQYS1zdWVTkYLCJcQ7MbuT (versión `1798503032-6f36`: va por detrás de este repo, no tiene los cambios del último punto 3). Desde otra cuenta no se puede editar ese artifact: trabaja en el repo.
 
 ## 2. Hecho (probado en móvil y ordenador simulados, no en un móvil real)
 - Niveles: `index.html` línea 3562 (`LEVELS`). Skins: línea 1359. Lista de niveles: línea 5109. Carga de la ciudad: líneas 4129-4159.
@@ -14,9 +14,14 @@
 - Editor del Centro: `editor/` (`editor.js`, `fachadas.js`, `feria.js`, `disenos.js`). El Centro del juego es el plano H.
 
 ## 3. Dónde nos quedamos
-- Último cambio: plaza nueva metida en el juego; edificios de detrás solo un poco apagados y los de abajo en penumbra. No hay ningún error conocido pendiente.
+- Último cambio (29-12-2026), todo en El Centro:
+  - Tiles nuevos de Gemini en `editor/s/*-2.webp` (asfalto, franja y adoquín, plaza, bordillo). Los viejos siguen en `editor/s/`: para volver a uno, quítalo de `NUE` en `editor/editor.js` y regenera. Las losas grises (`acera.webp`) siguen siendo las de antes.
+  - Bordillo con cara más oscura hacia abajo y sombra de contacto suave en el asfalto (`celda0` en `editor/editor.js`). La altura (`BO=.21`) no cambia: taxis y vecinos dependen de ella.
+  - Cámara un 35 % más cerca al entrar (`zBase`) y su centro limitado a la zona iluminada (`lim`), en `motor.js`.
+  - Palomas que echan a volar al acercarse el caballo y hojas que caen de los árboles (`aire`, `BAN` en `motor.js`).
+- Pendiente: `fondo.webp` se exporta a escala .76 y con la cámara cercana se amplía en móviles de pantalla densa; para ver los tiles más nítidos hay que subir esa escala en `exporta.py` (pesa más, probar en móvil).
 - Toca ahora: que Oier la pruebe en su móvil y diga qué cambiar. Falta ver fluidez, tacto y sonido reales.
-- Se perdió respecto al Centro viejo: palomas, hojas cayendo, acomodador y metro. Ideas sin empezar: zonas Parque y Puerto.
+- Se perdió respecto al Centro viejo: acomodador y metro. Ideas sin empezar: zonas Parque y Puerto.
 - Para cambiar la plaza: lógica en `editor/herramientas/motor.js` y luego `python3 editor/herramientas/monta.py`. Si cambia el plano o los edificios, antes `exporta.py` (instrucciones en su primera línea). Prueba: `prueba.py`.
 
 ## 4. Entorno y accesos
