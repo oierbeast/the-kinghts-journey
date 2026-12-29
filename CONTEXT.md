@@ -1,6 +1,6 @@
 # CONTEXT: The Knight's Journey
 
-**Actualizado el 29-12-2026, 22:30. Lee solo este archivo para empezar.** `main` lo lleva todo: campaña, leyenda, sueño y ciudad. El detalle antiguo (cómo se hizo cada cosa, El Puerto, ideas descartadas) está en `HISTORIAL.md`: ábrelo solo si lo necesitas, y si algo choca, manda este archivo.
+**Actualizado el 29-12-2026, 23:30. Lee solo este archivo para empezar.** `main` lo lleva todo menos la FASE 5B, que está en la rama `fase-5b` (hecha y probada en simulador; falta el vale de Oier para subirla y meterla). El detalle antiguo (cómo se hizo cada cosa, El Puerto, ideas descartadas) está en `HISTORIAL.md`: ábrelo solo si lo necesitas, y si algo choca, manda este archivo.
 
 ## 1. Reglas de Oier
 - Responde en español, corto y directo. Cambia solo lo que pida.
@@ -28,6 +28,8 @@
 | `ciudad/plaza/` | El Centro. `plaza.js` está GENERADO: se cambia en `editor/herramientas/motor.js` y luego `monta.py` |
 | `ciudad/escenas/escenas.js`, `cama.js` | escenas (`CIUESCENA`) y la cama (`CIUCAMA`) |
 | `ciudad/intro/intro.js` | el traveling (`CIUINTRO`) |
+| `ciudad/atico/` | el ático del Hermano (`CIUATICO`, zona `atico`); los `vacio-*` son el mapa con el marco vacío, desde el paso 5 |
+| `ciudad/trozos.js` | los cinco trozos del mapa: `CIUTROZOS.ver({n,nuevo,texto})` y el botón pequeño de arriba a la izquierda |
 | `ciudad/retos.js` | los puzles (`CIURETO(nombre,nivel,{snd,piel})`, promesa con `true` si se gana) |
 | `ciudad/parque/niveles.js`, `dibujos.js` | reglas y dibujo de las chapas del Parque |
 | `editor/s/<zona>/` + `editor/herramientas/mapa_hd.py` | fuentes de cada mapa: `datos.py` (alturas y choques) y `oclu.py` (transparencia) generan `salida/` |
@@ -53,14 +55,11 @@ Campaña → última partida → «The End» → se cierran los ojos → **¿seg
 
 ## 4. Qué falta, por orden
 1. **Que Oier lo pruebe en un móvil de verdad y escuche el sonido.** Nada de esto se ha probado así: fluidez, tacto, memoria, las canciones y sus bucles, la nana y el despertador.
-2. **FASE 5B · Meter los puzles en la historia** (siguiente trabajo). Pasar los pasos del código a la tabla del punto 5.
-   - `punta` en la puerta de la oficina · `sello` en tu mesa del piso 27 · `jaque` al acabar la película (engancharlo toca `peli()` en `motor.js` y `plaza.js`: es lo único permitido en El Centro) · `mesas` con Eusebio en El Parque · `espejo` en el ático · `faro` con Teo en El Puerto. Solo el nivel fácil es obligatorio.
-   - **El ático** ya tiene mapa y transparencia: copiar `editor/s/atico/salida/` a `ciudad/atico/`, alto 165, Hermano en (1880,775), zona `tarima`. Se sube desde el ascensor de la Oficina en el paso 4.
-   - **Trozos del mapa:** tira pequeña que se abre al tocarla. El 4 está dibujado (`editor/s/atico/trozo-4.png`); faltan los otros cuatro, con el mismo estilo.
-   - Partidas viejas: `v:2` en `tkj_ciudad`, sin tocar nada más.
-   - Eusebio está en El Distrito y en El Parque: quitarlo del primero.
+2. **FASE 5B: HECHA en la rama `fase-5b`**, pendiente del vale de Oier. Los seis puzles, el ático, los cinco trozos y las partidas viejas (`v:2` en `tkj_ciudad`). Los niveles medio y difícil existen en `retos.js`, pero la historia solo abre el fácil.
+   - El botón de los trozos no sale en El Centro (no se toca ese mapa).
+   - `monta.py` ya no reproduce el `plaza.js` de ahora: `peli()` se cambió a mano, igual, en `motor.js` y en `plaza.js`. No regenerar sin comparar antes.
 3. **Tres chapas del Parque sin dibujo:** `flores`, `tiovivo` y `turno`. Las reglas están hechas y comprobadas; falta pintarlas en `dibujos.js`. Hoy no abren nada, y como van en orden, no se pasa de la 2. En `tiovivo` caes y DESPUÉS gira todo contigo encima. En `turno` se toca un caballo y luego la casilla: la jugada es `[desde, hasta]`. El perro del nivel 4 es un emoji provisional.
-4. **FASE 5C:** jugar la historia de 0 a 8 de forma automática en 390×844 y 1280×800, sin errores ni 404.
+4. **FASE 5C: HECHA.** Historia de 0 a 8 jugada de forma automática en 390×844 y 1280×800, sin errores ni 404 (saltando las escenas).
 5. **Más adelante:** la isla y el final, niveles de El Puerto, barcos y oleaje en movimiento.
 
 **Decisiones pendientes de Oier**
@@ -70,9 +69,9 @@ Campaña → última partida → «The End» → se cierran los ojos → **¿seg
 - Personajes dibujados y sin usar: Martita, Tino, Nereida y el caballo negro (`editor/s/personajes/nuevos/`).
 
 ## 5. Historia v2: «El mapa de los saltos» (aprobada por Oier, 29-12-2026)
-Es a lo que hay que llegar en la FASE 5B. El borrador anterior está en `HISTORIAL.md`.
+Está hecha en la rama `fase-5b`. El borrador anterior está en `HISTORIAL.md`.
 
-**Ojo, el código aún usa los pasos viejos** (`CIUH.st`): 0 aún no ha despertado · 1 oficina · 2 cine · 3 tres recuerdos en El Distrito · 4 Hermano · 5 casa · 6 Puerto, Alba y Teo · 7 llave y Salitre · 8 zarpar. El paso 0 → 1 se da solo al despertar, así que Hora punta va en el paso 1, al llegar a la puerta de la oficina.
+**Pasos en el código** (`CIUH.st`): 0 aún no ha despertado · 1 oficina (`punta` en la puerta, `sello` en la mesa) · 2 cine y `jaque` · 3 Eusebio, `mesas` · 4 ático, `espejo` · 5 casa · 6 Puerto: carta y `faro`, en cualquier orden · 7 llave y Salitre · 8 zarpar. Marcas sueltas: `punta`, `peli` (película ya vista) y `faro`. `CIUH.trozos` dice cuántos trozos llevas.
 
 **Por qué hay que pasar por todas las zonas.** Hace veinte años Salitre encontró el mapa de la isla de la corona. Para que nadie fuera solo, lo rompió en cinco trozos y los repartió. El mapa está escrito en saltos de L, así que nadie supo leerlo y cada uno acabó usando su trozo para otra cosa. Tú lees las L sin querer. En el borde de cada trozo está dibujado el sitio donde se guarda el siguiente.
 
@@ -90,7 +89,7 @@ Es a lo que hay que llegar en la FASE 5B. El borrador anterior está en `HISTORI
 
 - **Tema:** la ciudad te enseña a avanzar casilla a casilla, en línea recta. Tú andas en L. Cada puzle es un poco menos gris que el anterior.
 - **La duda** se mantiene: cada trozo tiene explicación normal (papel reciclado, marcapáginas, calzo, cuadro, tapón), así que nadie te cree hasta que los juntas.
-- **Los recuerdos** (vapor, viejo «¡Bu!», plano del metro) dejan de ser un paso obligatorio: quedan como detalles opcionales del Distrito.
+- **Los recuerdos** (vapor, viejo «¡Bu!», plano del metro) son detalles opcionales del Distrito desde el paso 2.
 - **El traje** se va deshaciendo (pendiente de dibujo): corbata floja al salir del cine, sin chaqueta al zarpar.
 - Quien ya tenga un `tkj_ciudad` guardado con la historia vieja debe seguir pudiendo entrar: añadir `v:2` y, si falta, empezar la nueva desde 0 sin tocar nada más.
 
@@ -122,5 +121,5 @@ Ninguno es de rellenar figuras. Todos: solo te mueves en L; se tocan las casilla
 - Reglas: `node editor/herramientas/prueba_retos.js` y `node editor/herramientas/prueba_parque.js` (todo «bien»).
 - Puzles sueltos: abre `editor/retos.html` con Live Server.
 - En el navegador, con Playwright: `editor/herramientas/prueba.py`. Sin acceso al CDN, `THREE=/ruta/three.min.js`.
-- En la consola: `CIUH.st` (paso), `CIUH.pon({st:3})` (saltar a un paso), `ciuGran(null,0,'parque')` (abrir una zona: `centro`, `distrito`, `parque`, `puerto`, `ofent`, `ofpiso`), `CIMAP.dbg` (posición, zonas, transparencia).
+- En la consola: `CIUH.st` (paso), `CIUH.pon({st:3})` (saltar a un paso), `ciuGran(null,0,'parque')` (abrir una zona: `centro`, `distrito`, `parque`, `puerto`, `ofent`, `ofpiso`, `atico`), `CIMAP.dbg` (posición, zonas, transparencia).
 - Comprobado el 29-12-2026 en Chrome simulado, sin errores: leyenda, final, ojos, despertar, dormir, créditos, las zonas con su música, los seis puzles y las chapas 1 y 4. **Sin comprobar:** móvil real, sonido y la historia seguida de principio a fin después de estos cambios.

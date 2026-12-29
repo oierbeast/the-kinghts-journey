@@ -2,7 +2,7 @@
    El motor esta en ciudad/hd.js; alturas y colisiones, en los -nav.json (los generan editor/s/oficina-entrada y editor/s/oficina-piso).
    window.CIULLEGA={z,x,y,zona} dice donde aparece el caballo al llegar a otro mapa; si no hay, el inicio del json. */
 window.CIUOFI=(()=>{'use strict';
-(window.CIUZS=window.CIUZS||{}).ofent={nombre:'La Oficina',frases:{}};window.CIUZS.ofpiso={nombre:'Piso 27',frases:{}};
+(window.CIUZS=window.CIUZS||{}).ofent={nombre:'La Oficina',frases:{}};window.CIUZS.ofpiso={nombre:'Piso 27',frases:{}};window.CIUZS.atico={nombre:'El ático',frases:{}};
 const FRASES=['Otro formulario.','Es lunes.','Copia, sella, archiva.','El 27-B va por triplicado.','¿Ya son las cinco? No.','Shh. El jefe.','Sello. Siguiente.','Hoy no he visto el sol.','Yo también soñé algo una vez. Se me pasó.','Me quedan treinta y dos años.'];
 /* esquina delantera de las 16 mesas (como en datos.py): cada oficinista va en (x-12, y-52) */
 const MESAS=[[1030,885],[1180,803],[1333,725],[1485,650],[1170,965],[1322,882],[1475,802],[1627,725],[1306,1038],[1460,955],[1610,875],[1765,798],[1437,1105],[1593,1028],[1748,952],[1903,873]];
@@ -10,15 +10,15 @@ const llega=z=>()=>{const L=window.CIULLEGA;if(L&&L.z===z){window.CIULLEGA=null;
 const CENTRO=o=>[innerWidth/2,innerHeight/2];
 const irA=(o,A,z,L)=>{window.CIULLEGA=L?{z,...L}:null;A.ocupa(true);o.irZona(z,...CENTRO())};
 const bajarACalle=(o,A)=>{const d=window.CIUPUERTA_OFI;irA(o,A,'distrito',d)};
-/* el panel del ascensor: estan todos los pisos, solo se encienden la Entrada y el 27 */
+/* el panel del ascensor: estan todos los pisos, solo se encienden la Entrada y el 27; el ático, desde el paso 4 */
 function ascensor(o,A,aqui){if(A.R.querySelector('.asc'))return;A.ocupa(true);
  const v=document.createElement('div');v.className='asc';v.style.cssText='position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:#04030ecc;font:800 15px Nunito,system-ui,sans-serif';
  const c=document.createElement('div');c.style.cssText='background:linear-gradient(#3a2e1d,#221a10);border:2px solid #c9a45a;border-radius:18px;padding:14px;box-shadow:0 18px 50px #000a;max-height:92%;overflow:auto';
  c.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;color:#f0dfb4;margin-bottom:10px"><b>ASCENSOR</b><button class="x" aria-label="Cerrar" style="width:44px;height:44px;padding:0;text-align:center;border:0;border-radius:12px;background:#0006;color:#f0dfb4;font:900 20px Nunito,system-ui,sans-serif;cursor:pointer">✕</button></div><div class="g" style="display:grid;grid-template-columns:repeat(5,48px);gap:7px"></div><div class="m" style="color:#ff9d8a;text-align:center;min-height:22px;margin-top:9px"></div>';
  const g=c.querySelector('.g'),m=c.querySelector('.m'),cierra=()=>{v.remove();A.ocupa(false)};
- for(const p of[...Array(30).keys()].map(k=>30-k).concat('E')){const si=p===27||p==='E',b=document.createElement('button');b.textContent=p;b.dataset.p=p;b.setAttribute('aria-label',p==='E'?'Entrada':'Piso '+p);if(p==='E')b.style.gridColumn='1 / -1';
-  b.style.cssText+=';height:44px;padding:0;text-align:center;border-radius:50px;cursor:pointer;font:900 15px Nunito,system-ui,sans-serif;border:2px solid '+(si?'#ffe08a':'#6b5c40')+';background:'+(si?'radial-gradient(#ffe9a8,#e0a530)':'#2b2216')+';color:'+(si?'#3a2606':'#7c6c4e')+(si?';box-shadow:0 0 12px #ffcf5c99':'');if(p==='E')b.textContent='ENTRADA';
-  b.onclick=()=>{if(!si){A.S_.no&&A.S_.no();m.textContent='Sin autorización';return}const d=p===27?'ofpiso':'ofent';if(d===aqui){m.textContent='Ya estás aquí';return}A.S_.edif&&A.S_.edif();v.remove();irA(o,A,d,d==='ofent'?{x:735,y:760,zona:'rellano'}:null)};g.appendChild(b)}
+ const arr=window.CIUH.on(o)&&window.CIUH.st>=4;for(const p of['A',...[...Array(30).keys()].map(k=>30-k),'E']){const si=p===27||p==='E'||p==='A'&&arr,b=document.createElement('button');b.textContent=p;b.dataset.p=p;b.setAttribute('aria-label',p==='E'?'Entrada':p==='A'?'Ático':'Piso '+p);if(p==='E'||p==='A')b.style.gridColumn='1 / -1';
+  b.style.cssText+=';height:44px;padding:0;text-align:center;border-radius:50px;cursor:pointer;font:900 15px Nunito,system-ui,sans-serif;border:2px solid '+(si?'#ffe08a':'#6b5c40')+';background:'+(si?'radial-gradient(#ffe9a8,#e0a530)':'#2b2216')+';color:'+(si?'#3a2606':'#7c6c4e')+(si?';box-shadow:0 0 12px #ffcf5c99':'');if(p==='E')b.textContent='ENTRADA';if(p==='A')b.textContent='ÁTICO';
+  b.onclick=()=>{if(!si){A.S_.no&&A.S_.no();m.textContent='Sin autorización';return}const d=p===27?'ofpiso':p==='A'?'atico':'ofent';if(d===aqui){m.textContent='Ya estás aquí';return}A.S_.edif&&A.S_.edif();v.remove();irA(o,A,d,d==='ofent'?{x:735,y:760,zona:'rellano'}:null)};g.appendChild(b)}
  c.querySelector('.x').onclick=cierra;v.onclick=e=>{if(e.target===v)cierra()};v.appendChild(c);A.R.appendChild(v)}
 /* la ciudad desde la ventana: de dia, o de noche desde el paso 4; la camara barre hacia la Estatua y el faro */
 function vistas(o,A,noche){if(A.R.querySelector('.vis'))return;A.ocupa(true);
@@ -32,7 +32,7 @@ function vistas(o,A,noche){if(A.R.querySelector('.vis'))return;A.ocupa(true);
 return{MESAS,FRASES,llega,irA,ascensor,vistas,bajarACalle}})();
 
 window.CIUOFENT=o=>{'use strict';const F=window.CIUOFI,Hh=window.CIUH,on=Hh.on(o),st=()=>on?Hh.st:-1;
-const guia=A=>{const s=st();A.objetivo(s===1?'Sube al piso 27':s===2?'El cine está en El Centro. Sal a la calle':'');A.meta(s===1?{x:735,y:590}:s===2?{x:1915,y:600}:null)};
+const guia=A=>{const s=st();A.objetivo(s===1?'Sube al piso 27':s===2?'El cine está en El Centro. Sal a la calle':s===4?'Sube al ático en ascensor':s===5?'Vuelve a casa':'');A.meta(s===1||s===4?{x:735,y:590}:s===2||s===5?{x:1915,y:600}:null)};
 const asc=A=>F.ascensor(o,A,'ofent');
 const C={nombre:'La Oficina',dir:'ciudad/oficina-entrada/',nav:'oficina-entrada-nav.json',v:'?v=1',alto:165,vecinos:0,sinIntro:true,sinMonedas:true,interior:true,musica:'oficina',intro:[1360,765],frases:{},
 palomas:[],pers:[],piensa:['Todos los días la misma puerta.','Huele a fregona.','Llego tarde.'],
@@ -44,7 +44,7 @@ entra:guia,vuelve:guia};
 return CIUHD(C,o)};
 
 window.CIUOFPISO=o=>{'use strict';const F=window.CIUOFI,Hh=window.CIUH,on=Hh.on(o),st=()=>on?Hh.st:-1;
-const guia=A=>{const s=st();A.objetivo(s===1?'Siéntate en tu mesa':s===2?'El cine está en El Centro. Coge el ascensor':'');A.meta(s===1?{x:2095,y:800}:s===2?{x:985,y:480}:null)};
+const guia=A=>{const s=st();A.objetivo(s===1?'Siéntate en tu mesa':s===2?'El cine está en El Centro. Coge el ascensor':s===4?'Sube al ático en ascensor':'');A.meta(s===1?{x:2095,y:800}:s===2||s===4?{x:985,y:480}:null)};
 const asc=A=>F.ascensor(o,A,'ofpiso');
 const mesa=async A=>{A.cara('S');const s=st();if(s!==1){A.habla([['yo',s>1?'No pienso volver a rellenar un formulario.':'Mi mesa. Exactamente como la dejé. Por desgracia.']]);return}
  A.ocupa(true);A.objetivo('');
@@ -52,8 +52,9 @@ const mesa=async A=>{A.cara('S');const s=st();if(s!==1){A.habla([['yo',s>1?'No p
  const n=document.createElement('div');n.style.cssText='position:fixed;inset:0;z-index:8990;background:#05050d;opacity:0;transition:opacity .35s';document.body.appendChild(n);n.offsetWidth;n.style.opacity=1;
  const quita=()=>{n.style.opacity=0;setTimeout(()=>n.remove(),360)};
  if(!await CIURETO('sello','facil',{snd:A.S_})){quita();A.ocupa(false);guia(A);return}
- Hh.pon({st:2});A.pon(2130,845,'piso');A.alCaballo();const Q=CIUREGLAS,F27=Q.sello;await CIUESCENA('oficina',{snd:A.S_,sellada:{num:F27.num,cam:[[0,0],...Q.busca(F27,'facil',F27.inicio())]}});n.remove();A.ocupa(false);
- A.habla([['yo','Seis sellos. Todos en L.'],['yo','El 27-B es papel reciclado. Por detrás hay un trozo de mapa.'],['yo','En el borde hay dibujado un cine.']]);guia(A)};
+ Hh.pon({st:2});A.pon(2130,845,'piso');A.alCaballo();const Q=CIUREGLAS,F27=Q.sello;await CIUESCENA('oficina',{snd:A.S_,sellada:{num:F27.num,cam:[[0,0],...Q.busca(F27,'facil',F27.inicio())]}});
+ await CIUTROZOS.ver({nuevo:1,snd:A.S_,texto:'El 27-B es papel reciclado. Por detrás hay un trozo de mapa.'});n.remove();A.ocupa(false);
+ A.habla([['yo','Seis sellos. Todos en L.'],['yo','Y el mapa también va en L.']]);guia(A)};
 let tic=0,charla=2;
 const C={nombre:'Piso 27',dir:'ciudad/oficina-piso/',nav:'oficina-piso-nav.json',v:'?v=1',alto:165,vecinos:0,sinIntro:true,sinMonedas:true,interior:true,musica:'oficina',intro:[1360,765],frases:{},
 palomas:[],piensa:['El reloj no avanza.','Aquí todos respiran a la vez.','¿Cuántos lunes van?'],
