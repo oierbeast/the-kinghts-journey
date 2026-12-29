@@ -47,7 +47,13 @@ window.CIUOFPISO=o=>{'use strict';const F=window.CIUOFI,Hh=window.CIUH,on=Hh.on(
 const guia=A=>{const s=st();A.objetivo(s===1?'Siéntate en tu mesa':s===2?'El cine está en El Centro. Coge el ascensor':'');A.meta(s===1?{x:2095,y:800}:s===2?{x:985,y:480}:null)};
 const asc=A=>F.ascensor(o,A,'ofpiso');
 const mesa=async A=>{A.cara('S');const s=st();if(s!==1){A.habla([['yo',s>1?'No pienso volver a rellenar un formulario.':'Mi mesa. Exactamente como la dejé. Por desgracia.']]);return}
- A.ocupa(true);A.objetivo('');await CIUESCENA('oficina',{snd:A.S_});A.pon(2130,845,'piso');A.alCaballo();A.ocupa(false);Hh.pon({st:2});A.habla([['yo','Seis casillas. Seis eles. Yo no quería dibujar eso.']]);guia(A)};
+ A.ocupa(true);A.objetivo('');
+ /* el Formulario 27-B (ciudad/retos.js) y, con la hoja ya sellada, el Primo. El negro de debajo evita que se vea la oficina entre los dos */
+ const n=document.createElement('div');n.style.cssText='position:fixed;inset:0;z-index:8990;background:#05050d;opacity:0;transition:opacity .35s';document.body.appendChild(n);n.offsetWidth;n.style.opacity=1;
+ const quita=()=>{n.style.opacity=0;setTimeout(()=>n.remove(),360)};
+ if(!await CIURETO('sello','facil',{snd:A.S_})){quita();A.ocupa(false);guia(A);return}
+ Hh.pon({st:2});A.pon(2130,845,'piso');A.alCaballo();const Q=CIUREGLAS,F27=Q.sello;await CIUESCENA('oficina',{snd:A.S_,sellada:{num:F27.num,cam:[[0,0],...Q.busca(F27,'facil',F27.inicio())]}});n.remove();A.ocupa(false);
+ A.habla([['yo','Seis sellos. Todos en L.'],['yo','El 27-B es papel reciclado. Por detrás hay un trozo de mapa.'],['yo','En el borde hay dibujado un cine.']]);guia(A)};
 let tic=0,charla=2;
 const C={nombre:'Piso 27',dir:'ciudad/oficina-piso/',nav:'oficina-piso-nav.json',v:'?v=1',alto:165,vecinos:0,sinIntro:true,sinMonedas:true,interior:true,musica:'oficina',intro:[1360,765],frases:{},
 palomas:[],piensa:['El reloj no avanza.','Aquí todos respiran a la vez.','¿Cuántos lunes van?'],

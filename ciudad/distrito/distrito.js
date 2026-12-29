@@ -1,6 +1,6 @@
 /* El Distrito (zona aparte; El Centro sigue siendo ciudad/plaza/): mapa pintado con rascacielos, la casa del protagonista y la oficina. El motor esta en ciudad/hd.js; las alturas y colisiones, en distrito-nav.json. La pelicula de la historia se ve en el cine de El Centro (ciudad/plaza/plaza.js, entraC).
    La historia (CIUH.st) solo corre con el juego terminado (SET.fin), en modo Developer o con ?historia en la direccion. */
-window.CIUH=(()=>{const K='tkj_ciudad',D={st:0,carta:'sin',llave:0,entregada:0,resto:{}};let d;try{d={...D,...JSON.parse(localStorage.getItem(K)||'{}')}}catch(_){d={...D}}
+window.CIUH=(()=>{const K='tkj_ciudad',D={st:0,punta:0,carta:'sin',llave:0,entregada:0,resto:{}};let d;try{d={...D,...JSON.parse(localStorage.getItem(K)||'{}')}}catch(_){d={...D}}
  const h={d,get st(){return d.st},pon(o){Object.assign(d,o);try{localStorage.setItem(K,JSON.stringify(d))}catch(_){}},on:o=>!!(o.fin||o.dev||/[?&]historia/.test(location.search)),borra(){h.pon({...D,resto:{}})}};return h})();
 (window.CIUZS=window.CIUZS||{}).distrito={nombre:'El Distrito',frases:{}};
 window.CIUDISTRITO=o=>{'use strict';const Hh=window.CIUH,on=Hh.on(o),st=()=>on?Hh.st:-1,esc=(A,n)=>{A.S_.ambNo&&A.S_.ambNo();return CIUESCENA(n,{snd:A.S_}).then(()=>{A.S_.ambSi&&A.S_.ambSi()})};
@@ -14,7 +14,10 @@ const resto=(A,k)=>{if(st()!==3||Hh.d.resto[k])return;Hh.pon({resto:{...Hh.d.res
 /* despierto, en casa esta la cama (ciudad/escenas/cama.js). En el paso 5 no hay quien duerma */
 const casa=async A=>{A.ocupa(true);const s=st(),n=s>=8?3:s>=5?2:1;if(o.desp&&o.dormir&&s!==5){const z=await CIUCAMA(n,{snd:A.S_});if(z){o.dormir(z);return}A.pon(966,2166,'acera_casa');A.cara('S');A.alCaballo();A.ocupa(false);return}await esc(A,'cuarto'+n);A.pon(966,2166,'acera_casa');A.cara('S');A.alCaballo();A.ocupa(false);if(s===5){Hh.pon({st:6});A.habla([['yo','Si cierro los ojos, oigo la sirena del puerto.']]);guia(A)}};
 /* la puerta giratoria: dentro esta la Oficina (ciudad/oficina/oficina.js); al salir se vuelve a este mismo sitio */
-const torre=A=>{window.CIUPUERTA_OFI={x:A.K.x,y:A.K.y,zona:A.zona()};A.ocupa(true);o.irZona('ofent',...A.PA(4110,1950))};
+const torre=async A=>{
+ /* paso 1, la primera vez: Hora punta (ciudad/retos.js) antes de poder entrar. Si se sale, se queda en la puerta */
+ if(st()===1&&!Hh.d.punta){A.ocupa(true);const g=await CIURETO('punta','facil',{snd:A.S_});if(!g){A.ocupa(false);A.habla([['yo','Es hora punta. No hay quien entre.']]);return}Hh.pon({punta:1})}
+ window.CIUPUERTA_OFI={x:A.K.x,y:A.K.y,zona:A.zona()};A.ocupa(true);o.irZona('ofent',...A.PA(4110,1950))};
 /* de dia en los pasos 0 y 1; mismo json */
 const C={nombre:'El Distrito',dir:'ciudad/distrito/',pre:EMP||on&&Hh.st===1?'dia-':'',musica:'ciudad-noche',nav:'distrito-nav.json',v:'?v=1',alto:112,vecinos:14,sinIntro:EMP||!!DES,intro:[3500,2050],frases:((window.CIUZS||{}).centro||{}).frases||{},
 palomas:[['plaza',2140,2450,5,0],['terraza',3420,1800,5,1],['plaza_norte',2300,1150,4,2]],
