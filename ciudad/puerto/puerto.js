@@ -7,6 +7,7 @@ const sigue=A=>{if(st()===6&&d.faro&&d.carta==='cerrado')Hh.pon({st:7});guia(A)}
 const haz=async(A,p)=>{A.ocupa(true);if(!await CIURETO('faro','facil',{snd:A.S_,piel:'ciudad/pers/camisa-s.webp'})){A.ocupa(false);A.habla([[p,'El haz no perdona. Prueba otra vez.']]);guia(A);return}
  Hh.pon({faro:1});await CIUTROZOS.ver({n:5,nuevo:5,snd:A.S_,texto:'Teo tapaba con él una rendija del faro.'});A.ocupa(false);A.habla([[p,'Llévate el papel. Ya entraba luz de todas formas.']],()=>sigue(A));guia(A)};
 const pideHaz=p=>[[p,'El haz se me escapa por una rendija. La tapé con un papel viejo.'],['yo','Ese papel es un trozo de mapa.'],[p,'Tráeme la llave de la linterna y es tuyo. Que no te pille la luz.']];
+let luz=0;
 const C={nombre:'El Puerto',dir:'ciudad/puerto/',nav:'puerto-nav.json',musica:'puerto',v:'?v=5',alto:170,vecinos:16,intro:[4100,1700],frases:{},
 palomas:[['plaza',2300,1340,5,0],['ciudad',2000,560,4,1],['malecon_bajo',1100,1900,4,2]],piensa:['Huele a sal.','Aquí se respira.','¿Y si me voy?'],
 objeto:{x:1070,y:1470,zona:'patio_grua',ve:()=>!d.llave,coge:A=>{Hh.pon({llave:1});A.dice('Has encontrado una llave oxidada');A.habla([['yo','Una llave oxidada. De un candado de barca.']]);guia(A)}},
@@ -17,7 +18,9 @@ pers:[{id:'alba',x:2280,y:1405,zona:'plaza',alto:92,aviso:()=>d.carta==='sin'||d
 {id:'bruno',x:930,y:1480,zona:'patio_grua',alto:94,frases:['Llevo un contenedor colgado desde el martes. No preguntes.','¿Albarán? Sin albarán no hay caballo.']},
 {id:'rosa',x:1420,y:1890,zona:'malecon_bajo',alto:90,frases:['Castañas calientes. Queman, pero consuelan.','Por esa escalera se baja a los pantalanes.']},
 {id:'gato',gato:1,x:1760,y:1360,zona:'plaza',alto:44,frases:['Miau.'],sigue:()=>!d.llave,cam:[[1560,1500,'plaza'],[1420,1545,'plaza'],[1250,1510,'patio_grua'],[1150,1505,'patio_grua']]}],
-puertas:[],
+/* el almacen de la grua (ciudad/sitios/sitios.js) */
+puertas:[{r:[295,1575,425,1735],x:400,y:1745,f:A=>CIUSITIOS.entra('almacen',A)}],
+cada(A,dt){luz+=dt;if(luz%3<1.3&&!CIUSITIOS.hecho('almacen'))A.brillo(362,1650,'255,210,110')},
 toca(A,p){
  if(p.id==='alba'){if(d.carta==='sin'){A.habla([[p,'Dijo que volvía antes de la marea. No dijo cuál.'],...(st()===6?[[p,'A veces creo que me lo inventé.'],['yo','A mí me pasa con todo un viaje.']]:[]),[p,'¿Le llevas esta carta? Está en el faro.']],()=>{Hh.pon({carta:'llevando'});A.S_.mone&&A.S_.mone();guia(A)});return 1}
   if(d.carta==='llevando'){A.habla([[p,'El puente es curvo. Tú puedes.']]);return 1}

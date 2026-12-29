@@ -1,6 +1,6 @@
 # CONTEXT: The Knight's Journey
 
-**Actualizado el 29-12-2026, 23:30. Lee solo este archivo para empezar.** `main` lo lleva todo menos la FASE 5B, que está en la rama `fase-5b` (hecha y probada en simulador; falta el vale de Oier para subirla y meterla). El detalle antiguo (cómo se hizo cada cosa, El Puerto, ideas descartadas) está en `HISTORIAL.md`: ábrelo solo si lo necesitas, y si algo choca, manda este archivo.
+**Actualizado el 29-12-2026, 23:30. Lee solo este archivo para empezar.** El `main` **local** lleva ya la FASE 5B (vale de Oier, 29-12-2026), **sin subir a GitHub**: allí `main` sigue sin ella. Los sitios escondidos están aparte, en la rama local `cuevas`, pendientes de su vale. El detalle antiguo (cómo se hizo cada cosa, El Puerto, ideas descartadas) está en `HISTORIAL.md`: ábrelo solo si lo necesitas, y si algo choca, manda este archivo.
 
 ## 1. Reglas de Oier
 - Responde en español, corto y directo. Cambia solo lo que pida.
@@ -30,6 +30,7 @@
 | `ciudad/intro/intro.js` | el traveling (`CIUINTRO`) |
 | `ciudad/atico/` | el ático del Hermano (`CIUATICO`, zona `atico`); los `vacio-*` son el mapa con el marco vacío, desde el paso 5 |
 | `ciudad/trozos.js` | los cinco trozos del mapa: `CIUTROZOS.ver({n,nuevo,texto})` y el botón pequeño de arriba a la izquierda |
+| `ciudad/sitios/sitios.js` | sitios escondidos (rama `cuevas`): reglas, dibujo y puerta (`CIUSITIOS.entra(nombre,A)`) |
 | `ciudad/retos.js` | los puzles (`CIURETO(nombre,nivel,{snd,piel})`, promesa con `true` si se gana) |
 | `ciudad/parque/niveles.js`, `dibujos.js` | reglas y dibujo de las chapas del Parque |
 | `editor/s/<zona>/` + `editor/herramientas/mapa_hd.py` | fuentes de cada mapa: `datos.py` (alturas y choques) y `oclu.py` (transparencia) generan `salida/` |
@@ -55,7 +56,7 @@ Campaña → última partida → «The End» → se cierran los ojos → **¿seg
 
 ## 4. Qué falta, por orden
 1. **Que Oier lo pruebe en un móvil de verdad y escuche el sonido.** Nada de esto se ha probado así: fluidez, tacto, memoria, las canciones y sus bucles, la nana y el despertador.
-2. **FASE 5B: HECHA en la rama `fase-5b`**, pendiente del vale de Oier. Los seis puzles, el ático, los cinco trozos y las partidas viejas (`v:2` en `tkj_ciudad`). Los niveles medio y difícil existen en `retos.js`, pero la historia solo abre el fácil.
+2. **FASE 5B: HECHA y en el `main` local.** Falta subirla cuando Oier lo diga. Los seis puzles, el ático, los cinco trozos y las partidas viejas (`v:2` en `tkj_ciudad`). Los niveles medio y difícil existen en `retos.js`, pero la historia solo abre el fácil.
    - El botón de los trozos no sale en El Centro (no se toca ese mapa).
    - `monta.py` ya no reproduce el `plaza.js` de ahora: `peli()` se cambió a mano, igual, en `motor.js` y en `plaza.js`. No regenerar sin comparar antes.
 3. **Tres chapas del Parque sin dibujo:** `flores`, `tiovivo` y `turno`. Las reglas están hechas y comprobadas; falta pintarlas en `dibujos.js`. Hoy no abren nada, y como van en orden, no se pasa de la 2. En `tiovivo` caes y DESPUÉS gira todo contigo encima. En `turno` se toca un caballo y luego la casilla: la jugada es `[desde, hasta]`. El perro del nivel 4 es un emoji provisional.
@@ -69,7 +70,7 @@ Campaña → última partida → «The End» → se cierran los ojos → **¿seg
 - Personajes dibujados y sin usar: Martita, Tino, Nereida y el caballo negro (`editor/s/personajes/nuevos/`).
 
 ## 5. Historia v2: «El mapa de los saltos» (aprobada por Oier, 29-12-2026)
-Está hecha en la rama `fase-5b`. El borrador anterior está en `HISTORIAL.md`.
+Está hecha. El borrador anterior está en `HISTORIAL.md`.
 
 **Pasos en el código** (`CIUH.st`): 0 aún no ha despertado · 1 oficina (`punta` en la puerta, `sello` en la mesa) · 2 cine y `jaque` · 3 Eusebio, `mesas` · 4 ático, `espejo` · 5 casa · 6 Puerto: carta y `faro`, en cualquier orden · 7 llave y Salitre · 8 zarpar. Marcas sueltas: `punta`, `peli` (película ya vista) y `faro`. `CIUH.trozos` dice cuántos trozos llevas.
 
@@ -117,8 +118,15 @@ Ninguno es de rellenar figuras. Todos: solo te mueves en L; se tocan las casilla
    - Medio, 12 saltos: agua en (0,3)(1,1)(2,0)(2,1)(2,3)(2,5)(3,3)(3,5)(4,3)(5,1).
    - Difícil, 16 saltos: agua en (0,4)(1,1)(2,1)(2,3)(3,2)(3,3)(3,5)(4,1)(5,0)(5,5).
 
+## 6b. Sitios escondidos (rama `cuevas`, pendientes del vale de Oier)
+No hacen falta para la historia. Brillan hasta que los pasas; dan 40 monedas la primera vez y una pista de la corona. Se guardan en `tkj_sitios`.
+- **La cueva** (El Parque, detrás del tiovivo): el número de cada casilla dice cuántos abismos hay a un salto. Se saca sin adivinar. 7 saltos.
+- **El invernadero** (El Parque): la enredadera crece una casilla por salto; las tijeras la cortan. 3 orquídeas y la puerta. 8 saltos.
+- **El almacén** (El Puerto, junto a la grúa): si caes en una caja, se corre hacia la pata corta de la L. 7 saltos.
+- **Ideas sin hacer:** la torre en ruinas y la caseta de barcas (Parque), el hotel de Nico y el paso bajo la vía (Distrito), los arcos del ancla y el barco de vapor (Puerto).
+
 ## 7. Cómo probar
-- Reglas: `node editor/herramientas/prueba_retos.js` y `node editor/herramientas/prueba_parque.js` (todo «bien»).
+- Reglas: `node editor/herramientas/prueba_retos.js` y `node editor/herramientas/prueba_parque.js` y `node editor/herramientas/prueba_sitios.js` (todo «bien»).
 - Puzles sueltos: abre `editor/retos.html` con Live Server.
 - En el navegador, con Playwright: `editor/herramientas/prueba.py`. Sin acceso al CDN, `THREE=/ruta/three.min.js`.
 - En la consola: `CIUH.st` (paso), `CIUH.pon({st:3})` (saltar a un paso), `ciuGran(null,0,'parque')` (abrir una zona: `centro`, `distrito`, `parque`, `puerto`, `ofent`, `ofpiso`, `atico`), `CIMAP.dbg` (posición, zonas, transparencia).

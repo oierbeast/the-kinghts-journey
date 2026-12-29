@@ -29,9 +29,10 @@ pers:[{id:'eusebio',x:2400,y:1310,zona:'glorieta',alto:80,aviso:()=>st()===3,fra
 {id:'pq-gris',im:'caballo-gris',x:2230,y:690,zona:'mirador',alto:80,frases:['Salí a las cinco. No sé qué se hace ahora.','Este banco es mío hasta las seis. Luego cambiamos.','¿Tú también oyes la fuente? Pensaba que era el fax.']},
 {id:'pq-marron',im:'caballo-marron',x:3312,y:1310,zona:'valle',alto:80,frases:['He bajado a ver la cascada. Nadie me ha pedido un formulario.','Por las piedras se cruza. De una en una.','Si un perro te sigue, dale la espalda a un seto.']},
 ...HER.map(([k,x,y,zona])=>({id:'her-'+k,her:k,im:'herradura',gato:1,x,y,zona,alto:34,ve:()=>!D.h[k],frases:['']}))],
-puertas:[],
+/* la cueva de detras del tiovivo y el invernadero (ciudad/sitios/sitios.js) */
+puertas:[{r:[2575,1590,2750,1765],x:2665,y:1800,f:A=>CIUSITIOS.entra('cueva',A)},{r:[900,1160,1035,1340],x:1010,y:1350,f:A=>CIUSITIOS.entra('invernadero',A)}],
 entra:guia,vuelve:guia,
 toca(A,p){if(p.id==='eusebio'&&st()===3){mesa(A,p);return 1}if(p.her){coge(A,p.her);return 1}},
 /* se cogen al pasar; cerca de una, un brillo la delata aunque este tapada */
-cada(A,dt){luz+=dt;for(const p of A.PERS)if(p.her&&!D.h[p.her]){const d=Math.hypot(p.x-A.K.x,(p.y-A.K.y)*1.5);if(d<62)coge(A,p.her);else if(d<520&&luz%2.4<1)A.brillo(p.x,p.y-20,'255,214,110')}}};
+cada(A,dt){luz+=dt;if(luz%3<1.3){if(!CIUSITIOS.hecho('cueva'))A.brillo(2662,1690,'120,220,255');if(!CIUSITIOS.hecho('invernadero'))A.brillo(965,1255,'255,170,235')}for(const p of A.PERS)if(p.her&&!D.h[p.her]){const d=Math.hypot(p.x-A.K.x,(p.y-A.K.y)*1.5);if(d<62)coge(A,p.her);else if(d<520&&luz%2.4<1)A.brillo(p.x,p.y-20,'255,214,110')}}};
 return CIUHD(C,op)};
