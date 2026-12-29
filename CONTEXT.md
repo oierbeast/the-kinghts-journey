@@ -1,13 +1,56 @@
 # CONTEXT: The Knight's Journey (29-12-2026)
 
+## 0. LEE ESTO PRIMERO: fusión de la leyenda y el sueño (29-12-2026, noche)
+Dos chats trabajan a la vez. Este bloque lo escribe el chat de la **historia** (leyenda y sueño) para el chat de la **ciudad**.
+
+> **FUSIONADO el 29-12-2026 en la rama `ciudad-v2`** (la ciudad de la copia `-prueba` + `leyenda-y-sueno`), sin choques: `index.html` conserva todos los cambios de los dos lados. Falta el «Ya» de Oier para llevarlo a `main`. Probado en Chrome simulando 390×844 y 1280×800: leyenda → Jardín, luna, sueño → despertar → El Centro y las siete pantallas de la ciudad con su música; no en móvil real. Quien siga trabajando debe partir de esta rama, no de la carpeta suelta. `UNION.md` ya está cumplido y queda como referencia.
+
+### Reparto
+- **Historia:** `inicio/leyenda.js`, `inicio/ley-*.webp`, `audio/leyenda.mp3`, `cine/sueno.js` y sus enganches en `index.html`.
+- **Ciudad:** todo `ciudad/` y `editor/`. El chat de la historia no ha cambiado ningún archivo de esas carpetas.
+
+### Lo que se ha hecho (Oier dio el visto bueno y está en el artifact)
+1. **La leyenda** (27,4 s): primera vez que se pulsa Campaña en una partida nueva (`SET.ley`). El Rey Viejo dice su secreto y muere; la sombra de un caballo persigue la corona sobre el mapa. Al acabar sale la introducción del Jardín y el jugador toca el nivel 1. Letra Almendra incrustada en `leyenda.js`. Se adapta a pantalla ancha.
+2. **¿Seguir soñando o despertar?** (`cine/sueno.js`): sale tras los créditos la primera vez, al tocar la luna del Jardín (`#lunaB`, solo con `SET.fin`) y en Developer > «Sueño». Al despertar se abren los párpados sobre El Centro.
+3. «Reiniciar a 0» también borra `SET.ley`, `SET.desp` y `SET.cre`.
+
+### Cambios en `index.html` (búscalos por nombre, no por número de línea)
+- Nuevo: `leyCarga`, `leyenda()` (justo antes de `startMode`); `sueCarga`, `suenoVer()`, `sueLuna()` (justo antes de `ciuGran`); CSS `#lunaB`; botón `lvSue`.
+- Tocado: `startMode` (una línea al principio), `mapBase` (última línea: `sueLuna(g)`), la llamada a `creditos(...)` del final, y el `onclick` de `lvReset`.
+- **No uses el nombre `lunaMap` para nada nuevo:** ya existe y es el nivel de Laika.
+
+### Cómo fusionar
+Todo está en la rama `leyenda-y-sueno`, que sale de `0d9d29c` (`main`) y ya lleva dentro El Centro y El Puerto de ese commit.
+1. Guarda y haz commit de lo tuyo en tu rama. No trabajes con cambios sueltos.
+2. `git fetch origin` y `git merge origin/leyenda-y-sueno`. En un clon con `--depth`, antes `git fetch --unshallow`.
+3. Solo puede chocar `index.html` (cerca de `ciugCarga`/`ciuGran`) y este archivo. **Quédate con los dos lados:** tu carga de la ciudad y el bloque «El sueño». No elijas un `index.html` entero y no lo abras en un editor que reformatee: tiene líneas de 1,9 MB.
+4. Comprueba que no falta nada: `grep -c "function leyenda()\|function suenoVer(\|function sueLuna(\|function lunaMap(\|function ciuGran(" index.html` tiene que dar 5.
+5. Prueba con Live Server, en ventana de incógnito: Campaña > leyenda > Jardín > nivel 1; Developer > «Sueño» > Despertar > El Centro; y tus zonas.
+6. A `main` solo cuando Oier diga «Ya», «vale» o similar.
+
+### Lo que `sueno.js` espera de la ciudad (si lo cambias, avisa o ajústalo)
+- `ciugCarga()` devuelve una promesa, y `ciuGran(null, cb, 'centro')` abre El Centro y llama a `cb` cuando ya se ve. `window.CIMAP` existe mientras la ciudad está abierta.
+- Si a los 16 s no se ha abierto, se cancela y se vuelve al mapa.
+
+### Pendiente para la ciudad (decisión de Oier: esto lo hace el chat de la ciudad)
+- Al despertar queda `SET.desp=1` guardado. Hoy no lo usa nadie.
+- El aviso dice «cuando despiertes, no podrás volver aquí en un largo tiempo», pero al salir de la ciudad **sí** se vuelve al mapa del sueño. Falta decidir cómo se vuelve. Propuesta sin aprobar: dormir en una cama de la ciudad que se gana avanzando su historia, sin esperar días reales ni borrar el progreso.
+- También habría que decidir con `SET.desp=1`: qué hacen los taxis (llevan al Jardín, la Lava, la Luna y la Sabana, que son el sueño) y si la alcantarilla abre toda la ciudad antes de despertar.
+
+### Sin probar
+- Móvil real: fluidez del mapa alejándose (final de la leyenda) y de los párpados sobre El Centro.
+- El sonido solo se ha medido, no escuchado.
+
 ## 1. Proyecto
 - Juego móvil del recorrido del caballo: campaña por mundos, Arcade, Contrarreloj, Jaque al Rey, jefes, skins y una ciudad con taxis y tienda.
 - Stack: HTML + JS sin frameworks ni build. three.js r128 por CDN para tableros y escenas 3D; canvas 2D para mapas y ciudad. Progreso en `localStorage` (`tkj_set`, `tkj_best`).
 - `index.html` (5,9 MB, con líneas de hasta 1,9 MB) lleva menús, niveles y mapa de campaña. Cada escena extra es un `.js` que se carga al entrar en ella.
-- Repo: `oierbeast/the-kinghts-journey`, rama `main`. Juego en línea: https://claude.ai/artifact/DQYS1zdWVTkYLCJcQ7MbuT (versión `1798503032-6f36`: va por detrás de este repo, no tiene los cambios del último punto 3). Desde otra cuenta no se puede editar ese artifact: trabaja en el repo.
+- Repo: `oierbeast/the-kinghts-journey`, rama `main`. Juego en línea: https://claude.ai/artifact/DQYS1zdWVTkYLCJcQ7MbuT (versión `1798570123-82c9`: tiene la leyenda y el sueño, pero NO los cambios de El Centro y El Puerto del punto 3). Desde otra cuenta no se puede editar ese artifact: trabaja en el repo.
 
 ## 2. Hecho (probado en móvil y ordenador simulados, no en un móvil real)
 - Niveles: `index.html` línea 3562 (`LEVELS`). Skins: línea 1359. Lista de niveles: línea 5109. Carga de la ciudad: líneas 4129-4159.
+- Leyenda `inicio/leyenda.js` · sueño `cine/sueno.js` (ver punto 0).
+- Los números de línea de abajo son aproximados: han subido unas pocas líneas desde la leyenda.
 - Inicio animado `inicio/` · Rey Viejo `jefes/` · observatorio `obs/` · luna `luna/` · supernova `nova/` · película y bandidos `cine/` · Sabana y Rey León `sabana/`.
 - Ciudad: mapa general `ciudad/mapa.js` + `edificios.js`; niveles con coches `ciudad/ciudad.js`; tienda `ciudad/tienda.js`.
 - El Centro nuevo: `ciudad/plaza/plaza.js` (GENERADO, no editar a mano) y sus `.webp`. Cine, pizzería, tienda, taxis, tren, monedas, 4 niveles y alcantarilla.
@@ -40,7 +83,7 @@
 - NO leas todo el repo: abre solo los archivos de arriba que toquen. En `index.html`, `grep -n` con `cut -c1-200` y rangos cortos; nada de regex sobre el archivo entero (se cuelga).
 - Español, directo y corto. Cambia solo lo pedido, en una copia de prueba, enséñalo y no lo metas en el juego ni en GitHub hasta que Oier diga «Ya», «vale» o similar. Di qué no has probado.
 - Descartado, no repetir: fondos en espejo, modo Pixel Art, modo 8×16, skins dibujadas genéricas, Centro grande con calles en cruz, cruzar la carretera a caballo, edificios todos iguales o todos muy apagados, botones «Entrar/Volver» en el mapa.
-- El artifact admite 512 archivos (hay 500): si añades dibujos, júntalos o borra los que no se usen.
+- El artifact admite 512 archivos y está LLENO (512). Es un límite solo del artifact: en VS Code y en GitHub no existe. Para llevar allí la ciudad nueva hay que juntar dibujos en hojas o borrar los que no se usen.
 
 ## Pendiente / Próxima sesión
 (Escrito el 29-12-2026. Ejecutar los prompts de uno en uno, en orden, y parar tras cada uno hasta que Oier lo vea.)
