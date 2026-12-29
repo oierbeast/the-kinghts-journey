@@ -1,3 +1,5 @@
+> **Cumplido, solo de referencia.** Lo que manda ahora es `CONTEXT.md`.
+
 # Unir la ciudad con el otro proyecto (el del mapa principal)
 
 Reparto: el **mapa principal** (`mapa/` y su código en `index.html`) es del otro proyecto y manda su versión. La **ciudad** (`ciudad/`) es de este y manda la nuestra.

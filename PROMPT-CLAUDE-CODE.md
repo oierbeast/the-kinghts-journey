@@ -1,3 +1,5 @@
+> **Cumplido, solo de referencia.** Lo que manda ahora es `CONTEXT.md`.
+
 # Prompt para Claude Code (VS Code)
 
 Abre VS Code en la carpeta `the-kinghts-journey-main` y pega esto:
