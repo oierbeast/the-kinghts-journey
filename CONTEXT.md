@@ -30,7 +30,7 @@
 | `ciudad/intro/intro.js` | el traveling (`CIUINTRO`) |
 | `ciudad/atico/` | el ático del Hermano (`CIUATICO`, zona `atico`); los `vacio-*` son el mapa con el marco vacío, desde el paso 5 |
 | `ciudad/trozos.js` | los cinco trozos del mapa: `CIUTROZOS.ver({n,nuevo,texto})` y el botón pequeño de arriba a la izquierda |
-| `ciudad/sitios/sitios.js` | sitios escondidos (rama `cuevas`): reglas, dibujo y puerta (`CIUSITIOS.entra(nombre,A)`) |
+| `ciudad/sitios/sitios.js` | los puzles de los sitios escondidos (rama `cuevas`): `CIUSITIOS.entra(nombre,A)`. Los mapas por dentro, en `ciudad/sitios/lugares.js` |
 | `ciudad/retos.js` | los puzles (`CIURETO(nombre,nivel,{snd,piel})`, promesa con `true` si se gana) |
 | `ciudad/parque/niveles.js`, `dibujos.js` | reglas y dibujo de las chapas del Parque |
 | `editor/s/<zona>/` + `editor/herramientas/mapa_hd.py` | fuentes de cada mapa: `datos.py` (alturas y choques) y `oclu.py` (transparencia) generan `salida/` |
@@ -67,7 +67,7 @@ Campaña → última partida → «The End» → se cierran los ojos → **¿seg
 - La escena `calle` (los oficinistas de frente) ya no sale. Propuesta: la primera vez que vas a la oficina.
 - ¿Acortar la escena de la cama (7 s) y el traveling (9 s)? Las dos se pueden saltar.
 - ¿Salitre es de fiar? ¿Cómo llegó la corona a la isla? ¿Final con tres opciones?
-- Personajes dibujados y sin usar: Martita, Tino, Nereida y el caballo negro (`editor/s/personajes/nuevos/`).
+- Personaje dibujado y sin usar: el caballo negro (Martita, Tino y Nereida están en los sitios de la rama `cuevas`) (`editor/s/personajes/nuevos/`).
 
 ## 5. Historia v2: «El mapa de los saltos» (aprobada por Oier, 29-12-2026)
 Está hecha. El borrador anterior está en `HISTORIAL.md`.
@@ -119,10 +119,10 @@ Ninguno es de rellenar figuras. Todos: solo te mueves en L; se tocan las casilla
    - Difícil, 16 saltos: agua en (0,4)(1,1)(2,1)(2,3)(3,2)(3,3)(3,5)(4,1)(5,0)(5,5).
 
 ## 6b. Sitios escondidos (rama `cuevas`, pendientes del vale de Oier)
-No hacen falta para la historia. Brillan hasta que los pasas; dan 40 monedas la primera vez y una pista de la corona. Se guardan en `tkj_sitios`.
-- **La cueva** (El Parque, detrás del tiovivo): el número de cada casilla dice cuántos abismos hay a un salto. Se saca sin adivinar. 7 saltos.
-- **El invernadero** (El Parque): la enredadera crece una casilla por salto; las tijeras la cortan. 3 orquídeas y la puerta. 8 saltos.
-- **El almacén** (El Puerto, junto a la grúa): si caes en una caja, se corre hacia la pata corta de la L. 7 saltos.
+Mapas pequeños por los que se anda, como la Oficina (`ciudad/sitios/lugares.js`; zonas `cueva`, `invernadero` y `almacen`). No hacen falta para la historia. Se entra tocando la puerta en la calle; el puzle se abre al tocar lo del centro (`ciudad/sitios/sitios.js`). Brillan hasta que se pasan; 40 monedas la primera vez. Se guardan en `tkj_sitios`. Fuentes en `editor/s/<sitio>/` (pintura de Gemini, `datos.py`, `oclu.py`).
+- **La cueva** (El Parque, detrás del tiovivo; dentro, Tino): el número de cada casilla dice cuántos abismos hay a un salto. Se saca sin adivinar. 7 saltos.
+- **El invernadero** (El Parque; dentro, Martita): la enredadera crece una casilla por salto; las tijeras la cortan. 3 orquídeas y la puerta. 8 saltos.
+- **El almacén** (El Puerto, junto a la grúa; dentro, Nereida): si caes en una caja, se corre hacia la pata corta de la L. 7 saltos.
 - **Ideas sin hacer:** la torre en ruinas y la caseta de barcas (Parque), el hotel de Nico y el paso bajo la vía (Distrito), los arcos del ancla y el barco de vapor (Puerto).
 
 ## 7. Cómo probar

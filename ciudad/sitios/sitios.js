@@ -123,11 +123,11 @@ const almacen_={fondo:'#1a1512',pinta(e){const{x,C,X0,Y0,W,H,T,s,anim,u,G,nivel,
 return{cueva,invernadero:invernadero_,almacen:almacen_}})();
 /* ---------- la puerta: que pasa al entrar y al ganar. Se guarda en tkj_sitios = {cueva:1,...} ---------- */
 const K='tkj_sitios',leeG=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(_){return{}}};
-const TXT={cueva:{antes:['Dentro no se ve nada. Llevo un farol.'],despues:['En la pared hay un caballo pintado. Con corona.','La pintura es más vieja que la ciudad.']},
-invernadero:{antes:['Hace calor. Y algo se mueve ahí dentro.'],despues:['Una orquídea que crece en L.','No soy el único que anda así.']},
-almacen:{antes:['Huele a sal y a cuerda mojada.'],despues:['La última caja está vacía. Solo hay paja.','Y la marca redonda de algo que pesaba mucho.']}};
+const TXT={cueva:{antes:['Bajo las losas hay huecos. Necesito cabeza, no prisa.'],despues:['Ahora se ve bien la pared. Un caballo. Con corona.','La pintura es más vieja que la ciudad.']},
+invernadero:{antes:['Crece más rápido que yo. Otra vez.'],despues:['Una orquídea que crece en L.','No soy el único que anda así.']},
+almacen:{antes:['Pesan. Hay que caerles encima bien.'],despues:['La última caja está vacía. Solo hay paja.','Y la marca redonda de algo que pesaba mucho.']}};
 window.CIUSITIOS={hecho:k=>!!leeG()[k],
- async entra(k,A){const yo=l=>l.map(t=>['yo',t]);A.ocupa(true);A.S_.edif&&A.S_.edif();window.CIUPARQUEN=window.CIUPARQUEN||{};window.CIUPARQUED=window.CIUPARQUED||{};window.CIUPARQUEN[k]=N[k];window.CIUPARQUED[k]=D[k];
+ async entra(k,A){const yo=l=>l.map(t=>['yo',t]);A.ocupa(true);A.S_.toca&&A.S_.toca();window.CIUPARQUEN=window.CIUPARQUEN||{};window.CIUPARQUED=window.CIUPARQUED||{};window.CIUPARQUEN[k]=N[k];window.CIUPARQUED[k]=D[k];
   const h=window.CIUH,s=h&&h.on(A.o)?h.st:0,piel='ciudad/pers/'+(s>=5?'camisa':s>=3?'floja':'traje')+'-s.webp',g=await window.CIURETO(k,'facil',{snd:A.S_,piel});A.ocupa(false);
   if(!g){A.habla(yo(TXT[k].antes));return}
   const d=leeG();if(!d[k]){d[k]=1;try{localStorage.setItem(K,JSON.stringify(d))}catch(_){}A.o.moneda&&A.o.moneda(40);const m=A.R.querySelector('.mon span');if(m&&A.o.monedas)m.textContent=A.o.monedas();A.dice('+40 monedas')}A.habla(yo(TXT[k].despues))}};

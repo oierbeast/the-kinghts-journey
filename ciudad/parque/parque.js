@@ -29,8 +29,9 @@ pers:[{id:'eusebio',x:2400,y:1310,zona:'glorieta',alto:80,aviso:()=>st()===3,fra
 {id:'pq-gris',im:'caballo-gris',x:2230,y:690,zona:'mirador',alto:80,frases:['Salí a las cinco. No sé qué se hace ahora.','Este banco es mío hasta las seis. Luego cambiamos.','¿Tú también oyes la fuente? Pensaba que era el fax.']},
 {id:'pq-marron',im:'caballo-marron',x:3312,y:1310,zona:'valle',alto:80,frases:['He bajado a ver la cascada. Nadie me ha pedido un formulario.','Por las piedras se cruza. De una en una.','Si un perro te sigue, dale la espalda a un seto.']},
 ...HER.map(([k,x,y,zona])=>({id:'her-'+k,her:k,im:'herradura',gato:1,x,y,zona,alto:34,ve:()=>!D.h[k],frases:['']}))],
-/* la cueva de detras del tiovivo y el invernadero (ciudad/sitios/sitios.js) */
-puertas:[{r:[2575,1590,2750,1765],x:2665,y:1800,f:A=>CIUSITIOS.entra('cueva',A)},{r:[900,1160,1035,1340],x:1010,y:1350,f:A=>CIUSITIOS.entra('invernadero',A)}],
+llega:CIULUGARES.llega('parque'),
+/* la cueva de detras del tiovivo y el invernadero: se entra andando (ciudad/sitios/lugares.js) */
+puertas:[{r:[2575,1590,2750,1765],x:2665,y:1800,f:A=>CIULUGARES.dentro(o,'cueva',A)},{r:[900,1160,1035,1340],x:1010,y:1350,f:A=>CIULUGARES.dentro(o,'invernadero',A)}],
 entra:guia,vuelve:guia,
 toca(A,p){if(p.id==='eusebio'&&st()===3){mesa(A,p);return 1}if(p.her){coge(A,p.her);return 1}},
 /* se cogen al pasar; cerca de una, un brillo la delata aunque este tapada */

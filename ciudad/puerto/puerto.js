@@ -18,8 +18,9 @@ pers:[{id:'alba',x:2280,y:1405,zona:'plaza',alto:92,aviso:()=>d.carta==='sin'||d
 {id:'bruno',x:930,y:1480,zona:'patio_grua',alto:94,frases:['Llevo un contenedor colgado desde el martes. No preguntes.','¿Albarán? Sin albarán no hay caballo.']},
 {id:'rosa',x:1420,y:1890,zona:'malecon_bajo',alto:90,frases:['Castañas calientes. Queman, pero consuelan.','Por esa escalera se baja a los pantalanes.']},
 {id:'gato',gato:1,x:1760,y:1360,zona:'plaza',alto:44,frases:['Miau.'],sigue:()=>!d.llave,cam:[[1560,1500,'plaza'],[1420,1545,'plaza'],[1250,1510,'patio_grua'],[1150,1505,'patio_grua']]}],
-/* el almacen de la grua (ciudad/sitios/sitios.js) */
-puertas:[{r:[295,1575,425,1735],x:400,y:1745,f:A=>CIUSITIOS.entra('almacen',A)}],
+llega:CIULUGARES.llega('puerto'),
+/* el almacen de la grua: se entra andando (ciudad/sitios/lugares.js) */
+puertas:[{r:[295,1575,425,1735],x:400,y:1745,f:A=>CIULUGARES.dentro(o,'almacen',A)}],
 cada(A,dt){luz+=dt;if(luz%3<1.3&&!CIUSITIOS.hecho('almacen'))A.brillo(362,1650,'255,210,110')},
 toca(A,p){
  if(p.id==='alba'){if(d.carta==='sin'){A.habla([[p,'Dijo que volvía antes de la marea. No dijo cuál.'],...(st()===6?[[p,'A veces creo que me lo inventé.'],['yo','A mí me pasa con todo un viaje.']]:[]),[p,'¿Le llevas esta carta? Está en el faro.']],()=>{Hh.pon({carta:'llevando'});A.S_.mone&&A.S_.mone();guia(A)});return 1}
