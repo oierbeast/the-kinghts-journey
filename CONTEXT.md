@@ -4,6 +4,7 @@
 Dos chats trabajan a la vez. Este bloque lo escribe el chat de la **historia** (leyenda y sueño) para el chat de la **ciudad**.
 
 > **FUSIONADO el 29-12-2026 en la rama `ciudad-v2`** (la ciudad de la copia `-prueba` + `leyenda-y-sueno`), sin choques: `index.html` conserva todos los cambios de los dos lados. Falta el «Ya» de Oier para llevarlo a `main`. Probado en Chrome simulando 390×844 y 1280×800: leyenda → Jardín, luna, sueño → despertar → El Centro y las siete pantallas de la ciudad con su música; no en móvil real. Quien siga trabajando debe partir de esta rama, no de la carpeta suelta. `UNION.md` ya está cumplido y queda como referencia.
+> **Puzles, comprobados en la fusión:** se abren y se ganan los seis de la ciudad (`punta`, `jaque`, `sello`, `mesas`, `espejo`, `faro`) y dos chapas de El Parque (`nenufares`, `perro`). **Faltan por dibujar** `flores`, `tiovivo` y `turno`: hoy la chapa no abre nada, así que en El Parque no se pasa de la 2. Los seis de la ciudad aún no están enganchados a la historia (FASE 5).
 
 ### Reparto
 - **Historia:** `inicio/leyenda.js`, `inicio/ley-*.webp`, `audio/leyenda.mp3`, `cine/sueno.js` y sus enganches en `index.html`.
