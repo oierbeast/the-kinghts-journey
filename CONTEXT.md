@@ -277,6 +277,7 @@ La primera versión ya está hecha (sección anterior); esto es la idea de parti
 - La llave, la carta y el faro siguen igual. Antes del prompt 1, preguntar a Oier si las frases del pirata cambian para hablar del mapa y la corona.
 
 ## Fases de PROMPT-CLAUDE-CODE.md (se trabaja en esta copia `-prueba`; no hay git)
+- **2026-12-29: Oier dio el «vale»; lo de las fases de abajo ya está en el juego normal** (carpeta `the-kinghts-journey-main` de su ordenador, igual que la rama `ciudad-v2`, con la leyenda y el sueño). Copia de cómo estaba antes: `../the-kinghts-journey-main-antes-2026-12-29`. No está en `main` de GitHub.
 - **FASE 1 · El Parque: hecha, pendiente de «vale».** `ciudad/parque/` (`parque.js` + copia de `editor/s/parque/salida/`), abierto en el selector, Eusebio junto al quiosco, primera visita en `SET.cgk`. Corregida la base del oclusor `caseta` (en `oclu.py` y en los dos json). `index.html` 4129/4137/4139 y `ciudad/mapa.js` línea 13. Probado en Chrome simulando 390×844 y 1280×800; no en móvil real.
 - Eusebio sigue también en El Distrito (decidir si se quita de allí).
 - El juego suma 667 archivos (sin `editor/`); el artifact admite 512.
