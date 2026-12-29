@@ -63,7 +63,7 @@ Empieza por la FASE 1.
 
 Se trabaja en una rama nueva sacada de `main`, por ejemplo `fase-5`. Un commit por parte y PARAR tras cada una hasta el «vale» de Oier. Sin push ni `main` sin permiso.
 
-**5A · La cama.** Hacer SOLO lo que pone en «FALTA» en `CONTEXT.md`, punto 0, «Dormir y despertar». El despertar, el traveling y los créditos ya están hechos: no tocarlos.
+**5A · La cama. HECHA en la rama `fase-5`.** (Era: hacer SOLO lo que pone en «FALTA» en `CONTEXT.md`, punto 0, «Dormir y despertar». El despertar, el traveling y los créditos ya están hechos: no tocarlos.)
 - Puntos de entrada: `casa` en `ciudad/distrito/distrito.js`; `startMode`, `salir`/`fuera` de `ciuGran` y `txMenu` en `index.html`; la frase del aviso en `cine/sueno.js`.
 - Probar: despertar, dormir y volver a despertar; cerrar y abrir el juego despierto; entrar por la alcantarilla sin despertar.
 

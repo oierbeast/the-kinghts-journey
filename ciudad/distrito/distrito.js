@@ -11,7 +11,8 @@ const DES=window.CIUDES||null,EMP=on&&Hh.st===0&&!!(DES||o.desp);window.CIUDES=n
 const guia=A=>{const s=st(),r=Hh.d.resto,n=['vapor','viejo','cartel'].filter(k=>r[k]).length;const T={1:['Ve a la oficina, en la torre',OF],2:['El cine está en El Centro. Baja al metro',ME],3:['Algo en la ciudad te recuerda al viaje · '+n+' de 3',null],4:['Tu hermano te espera en la torre',null],5:['Vuelve a casa',CA],6:['No puedes dormir. Baja al puerto en metro',ME]}[s];A.objetivo(T?T[0]:'');A.meta(T&&T[1]?{x:T[1][0],y:T[1][1]}:null)};
 const RES=[{k:'vapor',x:3190,y:2125,b:[3165,1975],c:'255,80,50',r:[3080,1880,3250,2090],t:[['yo','Ese vapor. Huele a la Lava.'],['yo','Son las calderas del metro. Claro. Las calderas.']],n:'Vapor de las calderas del metro.'},{k:'cartel',x:2035,y:2335,b:[1945,2190],c:'120,235,190',r:[1885,2120,2005,2262],t:[['yo','El plano del metro. La línea verde gira en L.'],['yo','Todas giran en L. Como yo en aquel viaje.']],n:'El plano del metro. Hay que transbordar.'}];
 const resto=(A,k)=>{if(st()!==3||Hh.d.resto[k])return;Hh.pon({resto:{...Hh.d.resto,[k]:1}});A.S_.mone&&A.S_.mone();if(['vapor','viejo','cartel'].every(k=>Hh.d.resto[k]))A.habla([['yo','No puede ser casualidad.']],()=>{Hh.pon({st:4});guia(A)});guia(A)};
-const casa=async A=>{A.ocupa(true);const s=st(),n=s>=8?3:s>=5?2:1;await esc(A,'cuarto'+n);A.pon(966,2166,'acera_casa');A.cara('S');A.alCaballo();A.ocupa(false);if(s===5){Hh.pon({st:6});A.habla([['yo','Si cierro los ojos, oigo la sirena del puerto.']]);guia(A)}};
+/* despierto, en casa esta la cama (ciudad/escenas/cama.js). En el paso 5 no hay quien duerma */
+const casa=async A=>{A.ocupa(true);const s=st(),n=s>=8?3:s>=5?2:1;if(o.desp&&o.dormir&&s!==5){const z=await CIUCAMA(n,{snd:A.S_});if(z){o.dormir(z);return}A.pon(966,2166,'acera_casa');A.cara('S');A.alCaballo();A.ocupa(false);return}await esc(A,'cuarto'+n);A.pon(966,2166,'acera_casa');A.cara('S');A.alCaballo();A.ocupa(false);if(s===5){Hh.pon({st:6});A.habla([['yo','Si cierro los ojos, oigo la sirena del puerto.']]);guia(A)}};
 /* la puerta giratoria: dentro esta la Oficina (ciudad/oficina/oficina.js); al salir se vuelve a este mismo sitio */
 const torre=A=>{window.CIUPUERTA_OFI={x:A.K.x,y:A.K.y,zona:A.zona()};A.ocupa(true);o.irZona('ofent',...A.PA(4110,1950))};
 /* de dia en los pasos 0 y 1; mismo json */
@@ -35,15 +36,11 @@ toca(A,p){if(p.id==='viejo'&&st()===3&&!Hh.d.resto.viejo){A.habla([[p,'¡Bu!'],[
  if(p.id==='hermano'&&st()===4){A.habla([[p,'Me ha llamado el Primo. Está preocupado.'],['yo','Vi un desierto. Y una luna. Y gané a un rey.'],[p,'Nunca saliste de la ciudad. Yo te habría visto.'],[p,'Descansa. El lunes tienes un despacho a mi lado.'],['yo','(Casi me lo creo.)']],()=>{Hh.pon({st:5});guia(A)});return 1}},
 cada(A,dt){if(st()!==3)return;for(const q of RES)if(!Hh.d.resto[q.k])A.brillo&&A.brillo(...q.b,q.c)},
 vuelve(A){guia(A)},
-/* al despertar la primera vez: del cielo a tu ventana (ciudad/intro/intro.js), picado hasta la claraboya, el cuarto, la calle en primera persona y la grua que descubre la riada */
+/* al despertar la primera vez: abres los ojos en la cama, el traveling del cielo a tu casa mientras amanece (ciudad/intro/intro.js), negro y El Distrito */
 async entra(A){
  if(DES&&!EMP){A.CINE();A.pon(966,2166,'acera_casa');await DES;const s=st();await esc(A,'cuarto'+(s>=8?3:s>=5?2:1));A.cara('S');A.FCINE();A.alCaballo();guia(A);return}
  if(!EMP){guia(A);return}
- A.CINE();const[W,H,MW,MH]=A.dim,z0=A.zMin(),z1=max_(W,H)/150,ease=p=>p*p*p*(p*(6*p-15)+10);A.pon(908,2035,'porche_casa');
- if(DES)await DES;await CIUINTRO(A);const c={x:A.cam.x,y:A.cam.y,z:A.cam.z};
- await A.plano(2.4,p=>{const e=ease(p),q=Math.min(1,e*1.6);return{x:c.x+(960-c.x)*q,y:c.y+(1375-c.y)*q,z:c.z*Math.pow(z1/c.z,e),g:e*.9}});
- await esc(A,'cuarto1');await esc(A,'calle');A.pon(966,2166,'acera_casa');A.cara('S');
- const zb=A.zBase();await A.plano(6.5,p=>{const e=ease(p);return{x:966+(MW*.54-966)*e,y:2050+(MH*.5-2050)*e,z:zb*1.7*Math.pow(z0/(zb*1.7),e),g:-.05*Math.sin(e*3.14)}});
- await A.plano(1.8,p=>{const e=ease(p);return{x:MW*.54+(966-MW*.54)*e,y:MH*.5+(2090-MH*.5)*e,z:z0*Math.pow(zb/z0,e)}});
- A.FCINE();A.alCaballo();Hh.pon({st:1});guia(A)}};
-const max_=Math.max;return CIUHD(C,o)};
+ A.CINE();A.pon(966,2166,'acera_casa');if(DES)await DES;await esc(A,'cuarto1');await CIUINTRO(A);
+ const n=document.createElement('div'),es=t=>new Promise(r=>setTimeout(r,t));n.className='negro';n.style.cssText='position:absolute;inset:0;z-index:30;background:#04030e;opacity:0;transition:opacity .8s';A.R.appendChild(n);n.offsetWidth;await es(350);n.style.opacity=1;await es(1350);
+ A.cara('S');A.cam.z=A.zBase();A.alCaballo();Hh.pon({st:1});n.style.opacity=0;await es(800);n.remove();A.FCINE();A.alCaballo();guia(A)}};
+return CIUHD(C,o)};

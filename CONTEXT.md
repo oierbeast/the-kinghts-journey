@@ -40,16 +40,18 @@ Todo está en la rama `leyenda-y-sueno`, que sale de `0d9d29c` (`main`) y ya lle
 
 HECHO:
 - La pregunta sale al acabar el final, una sola vez (`SET.prg`), sin créditos delante. La luna del Jardín la repite.
-- Al despertar se abre El Distrito, no El Centro. `suenoVer` deja una promesa en `window.CIUDES`, que se cumple cuando se aparta el negro. Con `st` 0: `CIUINTRO`, despertador, cuarto, calle y riada, y la historia pasa a 1. Con `st` mayor: se abren los párpados sobre tu cuarto y sales a la calle.
+- **Los ojos:** se cierran sobre el mapa antes de la pregunta. «Seguir soñando» los abre otra vez en el mapa; «Despertar» los abre en tu cama (`ojos`/`parpado` en `cine/sueno.js`). `window.CIUDES` es una promesa que se cumple cuando se abren.
+- **Primer despertar (`st` 0):** ojos abiertos en la cama → despertador → traveling (`CIUINTRO`) → negro → El Distrito de día, y la historia pasa a 1. Ya no salen ahí la escena `calle` ni la grúa de la riada; `calle` sigue en `escenas.js`, sin usar. Con `st` mayor: ojos, cuarto y a la calle.
 - La historia solo empieza si has despertado (`SET.desp`). Entrar en El Distrito por la alcantarilla o por Developer > «Ciudad» ya no la arranca: se ve de noche y sin traveling.
 - Créditos: `o.creditos()` en `ciuGran`, lo llama `puerto.js` tras la escena `zarpar`. El botón de Ajustes y el de Developer siguen igual.
 - Developer > **«Pasar todo y ver el final»** (`lvPas`): niveles 1-28 pasados de verdad, historia a 0 y a la escena final. «Reiniciar a 0» borra también la historia y El Parque.
 
-FALTA (FASE 5A):
-- **La cama:** al entrar en casa, «Dormir» o «Salir». Al dormir se cierran los párpados, `SET.desp=0` y se vuelve al Jardín. En el paso 5 no puede dormir.
-- Despierto, el botón de atrás de La Ciudad no lleva al mapa principal: «Solo se vuelve durmiendo». Los taxis al Jardín, la Lava, la Luna y la Sabana no funcionan despierto.
-- Si cierra el juego despierto, Campaña vuelve a la ciudad.
-- Cuando la cama funcione, el aviso de `cine/sueno.js` pasa a: «cuando despiertes, solo volverás aquí si te duermes.»
+HECHO en la rama `fase-5` (FASE 5A · La cama):
+- **La cama** (`ciudad/escenas/cama.js`, `CIUCAMA`): despierto, al tocar tu portal sale tu cuarto con la cama vacía, «Dormir» y «Salir». Al dormir se cierran los ojos y se abren en el Jardín (`o.dormir` en `ciuGran`; `SET.desp=0`). En el paso 5 no hay cama: sigue la escena de siempre. La almohada vacía se saca de `cuarto-3.webp`, sin archivos nuevos.
+- **Salir de La Ciudad despierto** (`ciuQueda`): «Solo se vuelve durmiendo», con «Seguir en la ciudad» y «Menú principal», para no quedarse sin ajustes ni Arcade. En Developer hay además «Mapa».
+- **Taxis:** despierto, los cuatro destinos salen con candado y responden «Eso no está en el plano, amigo».
+- **Campaña** despierto abre La Ciudad (`ciuSigue`); si la historia no había empezado, El Distrito.
+- El aviso dice: «cuando despiertes, solo volverás aquí si te duermes.»
 
 ### Sin probar
 - Móvil real: fluidez del mapa alejándose (final de la leyenda) y de los párpados sobre El Centro.
