@@ -1,5 +1,5 @@
 /* El final: ¿seguir soñando o despertar? (sale al ganar la última partida y al tocar la luna del Jardín)
-   SUENO({ac,out,snd,vib,sigue(),despierta(listo),empieza()}) -> {el,fin}. Al salir la pregunta se cierran los ojos sobre el mapa; al seguir soñando se vuelven a abrir ahí, y al despertar se abren en tu cama. empieza(): avisa de que los ojos se abren. despierta(listo): el juego prepara la ciudad debajo y llama a listo() cuando se ve. */
+   SUENO({ac,out,snd,vib,sigue(),despierta(listo),empieza()}) -> {el,fin}. Al salir la pregunta se cierran los ojos sobre el mapa; al seguir soñando se vuelven a abrir ahí, y al despertar se abren en tu cama. cerrado(): los ojos ya están cerrados (para cambiar lo de debajo). empieza(): avisa de que los ojos se abren. despierta(listo): el juego prepara la ciudad debajo y llama a listo() cuando se ve. */
 (function(){
 'use strict';
 const {min,max,sin,cos,PI,floor,pow}=Math,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,tr=(t,a,b)=>cl((t-a)/(b-a)),sv=k=>k*k*(3-2*k),sale=k=>1-pow(1-k,3),az=n=>{const v=sin(n*127.1+11.7)*43758.5453;return v-floor(v)};
@@ -29,9 +29,9 @@ window.SUENO=function(o){
  const luego=(f,ms)=>{const i=setTimeout(()=>vivo&&f(),ms);ev.push(i)};
  imgs().then(q=>{im=q}).catch(()=>{});
  const NT=[523,659,784,659,880,784,659,587,523,659,784,1047,880,784,659,0];
- const pinta=n=>{if(!vivo)return;raf=requestAnimationFrame(pinta);if(!t0)t0=n;const t=(n-t0)/1000,{g,W,H}=m,U=min(W/390,H/760),en=sv(tr(t,.5,2.2)),ap=apagada?sale(tr(n,apagada,apagada+700)):0;
-  if(!fase&&t>1.2+nota*.62){const f=NT[nota++%16];if(f)S.caja(f)}
-  if(hold){car=min(1,(n-hold)/1700);const b=BT.querySelector('.s i');b&&(b.style.transform='scaleX('+car+')');if(car>=1){hold=0;despierta();}}else if(car&&fase<2){car=max(0,car-.04);const b=BT.querySelector('.s i');b&&(b.style.transform='scaleX('+car+')')}
+ const pinta=n=>{if(!vivo)return;raf=requestAnimationFrame(pinta);if(!t0)t0=n;const t=(n-t0)/1000,{g,W,H}=m,U=min(W/390,H/760),en=sv(tr(t,.05,.8)),ap=apagada?sale(tr(n,apagada,apagada+350)):0;
+  if(!fase&&t>.6+nota*.62){const f=NT[nota++%16];if(f)S.caja(f)}
+  if(hold){car=min(1,(n-hold)/1200);const b=BT.querySelector('.s i');b&&(b.style.transform='scaleX('+car+')');if(car>=1){hold=0;despierta();}}else if(car&&fase<2){car=max(0,car-.04);const b=BT.querySelector('.s i');b&&(b.style.transform='scaleX('+car+')')}
   g.fillStyle='#04040a';g.fillRect(0,0,W,H);const lu=en*(1-ap)*(1-car*.45*(1+sin(t*31)*.5)),cx=W/2,yS=H*.7,cy=H*.435+sin(t*1.5)*7*U,s=104*U;
   for(let i=0;i<54;i++){g.fillStyle=`rgba(200,214,255,${.5*en*(1-ap)*(.45+.55*sin(t*1.6+i*2.1))})`;g.beginPath();g.arc(az(i)*W,az(i+90)*H*.62,(.7+az(i+180))*U,0,7);g.fill()}
   g.save();g.translate(cx,yS);g.scale(1,.3);let q=g.createRadialGradient(0,0,0,0,0,210*U);q.addColorStop(0,`rgba(255,206,110,${.5*lu})`);q.addColorStop(.5,`rgba(200,130,60,${.17*lu})`);q.addColorStop(1,'rgba(160,90,40,0)');g.fillStyle=q;g.beginPath();g.arc(0,0,210*U,0,7);g.fill();g.restore();
@@ -44,17 +44,17 @@ window.SUENO=function(o){
  const di=(L,p)=>{TX.innerHTML=L.map(x=>'<span>'+x+'</span>').join('');[...TX.children].forEach((e,i)=>luego(()=>e.classList.add('on'),p[i]))};
  const boton=(t,c,f)=>{const b=document.createElement('button');b.type='button';if(c)b.className=c;b.innerHTML='<i></i><b>'+t+'</b>';if(f)b.onclick=f;return b};
  const muestra=ms=>{BT.classList.remove('on');luego(()=>BT.classList.add('on'),ms)};
- const pregunta=q=>{fase=0;car=0;hold=0;di(['¿Quieres seguir soñando…','…o quieres despertar?'],q?[60,700]:[1900,4100]);BT.replaceChildren(boton('Seguir soñando','',sigue),boton('Despertar','s',aviso));muestra(q?1100:5400)};
- const aviso=()=>{if(fase)return;fase=1;S.caja(392,.09);di(['Recuerda:','<small>cuando despiertes, solo volverás aquí si te duermes.</small>'],[80,800]);
-  const b=boton('Mantén pulsado para despertar','s'),on=e=>{if(fase!==1||hold)return;e.preventDefault();hold=performance.now()-car*1700},off=()=>{hold=0};b.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave','blur'].forEach(k=>b.addEventListener(k,off));b.addEventListener('contextmenu',e=>e.preventDefault());
+ const pregunta=q=>{fase=0;car=0;hold=0;di(['¿Quieres seguir soñando…','…o quieres despertar?'],q?[60,400]:[350,1000]);BT.replaceChildren(boton('Seguir soñando','',sigue),boton('Despertar','s',aviso));muestra(q?700:1500)};
+ const aviso=()=>{if(fase)return;fase=1;S.caja(392,.09);di(['Recuerda:','<small>cuando despiertes, solo volverás aquí si te duermes.</small>'],[60,450]);
+  const b=boton('Mantén pulsado para despertar','s'),on=e=>{if(fase!==1||hold)return;e.preventDefault();hold=performance.now()-car*1200},off=()=>{hold=0};b.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave','blur'].forEach(k=>b.addEventListener(k,off));b.addEventListener('contextmenu',e=>e.preventDefault());
   b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)on(e)});b.addEventListener('keyup',off);
-  BT.replaceChildren(boton('Mejor sigo soñando','',()=>pregunta(1)),b);muestra(1900)};
+  BT.replaceChildren(boton('Mejor sigo soñando','',()=>pregunta(1)),b);muestra(950)};
  const fin=()=>{vivo=0;cancelAnimationFrame(raf);ev.forEach(clearTimeout);removeEventListener('resize',m.mide);R.remove()};
- const sigue=()=>{if(fase>1)return;fase=3;BT.classList.remove('on');TX.style.opacity=0;S.nana();apagada=performance.now();luego(()=>{cancelAnimationFrame(raf);raf=0;R.style.background='none';R.removeAttribute('id');parpado(m.g,m.W,m.H,0);ojos(R,m,MRM()?[[0,0],[.8,1]]:[[0,0],[.45,.3],[.75,.05],[1,.05],[2.3,1]],()=>{fin();o.sigue()})},800)};
+ const sigue=()=>{if(fase>1)return;fase=3;BT.classList.remove('on');TX.style.opacity=0;S.nana();apagada=performance.now();luego(()=>{cancelAnimationFrame(raf);raf=0;R.style.background='none';R.removeAttribute('id');parpado(m.g,m.W,m.H,0);ojos(R,m,MRM()?[[0,0],[.8,1]]:[[0,0],[.25,.3],[.42,.06],[1.05,1]],()=>{fin();o.sigue()})},380)};
  const despierta=()=>{fase=2;apagada=performance.now();BT.classList.remove('on');TX.style.opacity=0;S.apaga();let toca=0,lista=0;
-  const abre=()=>{if(!toca||!lista||!vivo)return;cancelAnimationFrame(raf);raf=0;o.empieza&&o.empieza();R.style.background='none';R.removeAttribute('id');parpado(m.g,m.W,m.H,0);o.musica&&o.musica();ojos(R,m,MRM()?[[0,0],[.8,1]]:[[0,0],[.45,.13],[.75,0],[1.15,0],[1.6,.3],[1.85,.05],[2.2,.05],[3.6,1]],()=>{fin();o.hecho&&o.hecho()})};
-  luego(()=>o.despierta(()=>{lista=1;abre()}),900);luego(()=>{if(o.empieza)return;S.rin();o.vib&&navigator.vibrate&&navigator.vibrate([90,60,90,300,90,60,90])},1500);luego(()=>{toca=1;abre()},2600)};
+  const abre=()=>{if(!toca||!lista||!vivo)return;cancelAnimationFrame(raf);raf=0;o.empieza&&o.empieza();R.style.background='none';R.removeAttribute('id');parpado(m.g,m.W,m.H,0);o.musica&&o.musica();ojos(R,m,MRM()?[[0,0],[.8,1]]:[[0,0],[.25,.25],[.45,.04],[1.2,1]],()=>{fin();o.hecho&&o.hecho()})};
+  luego(()=>o.despierta(()=>{lista=1;abre()}),380);luego(()=>{if(o.empieza)return;S.rin();o.vib&&navigator.vibrate&&navigator.vibrate([90,60,90,300,90,60,90])},1500);luego(()=>{toca=1;abre()},900)};
  addEventListener('resize',m.mide);R.removeAttribute('id');R.style.background='none';parpado(m.g,m.W,m.H,1);document.body.appendChild(R);
  /* se te cierran los ojos sobre el mapa y, ya en negro, sale la pregunta */
- ojos(R,m,MRM()?[[0,1],[.8,0]]:[[0,1],[.35,1],[.95,.3],[1.4,.55],[2.1,.1],[2.4,.16],[3,0]],()=>{if(!vivo)return;R.id='luna';R.style.background='';vaho(R,0);o.musica&&o.musica();pregunta(0);raf=requestAnimationFrame(pinta)});return{el:R,fin}};
+ ojos(R,m,MRM()?[[0,1],[.8,0]]:[[0,1],[.1,1],[.45,.25],[.65,.42],[1.1,0]],()=>{if(!vivo)return;o.cerrado&&o.cerrado();R.id='luna';R.style.background='';vaho(R,0);o.musica&&o.musica();pregunta(0);raf=requestAnimationFrame(pinta)});return{el:R,fin}};
 })();

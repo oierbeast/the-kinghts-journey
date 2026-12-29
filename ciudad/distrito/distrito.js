@@ -41,6 +41,6 @@ async entra(A){
  if(DES&&!EMP){A.CINE();A.pon(966,2166,'acera_casa');await DES;const s=st();await esc(A,'cuarto'+(s>=8?3:s>=5?2:1));A.cara('S');A.FCINE();A.alCaballo();guia(A);return}
  if(!EMP){guia(A);return}
  A.CINE();A.pon(966,2166,'acera_casa');if(DES)await DES;await esc(A,'cuarto1');await CIUINTRO(A);
- const n=document.createElement('div'),es=t=>new Promise(r=>setTimeout(r,t));n.className='negro';n.style.cssText='position:absolute;inset:0;z-index:30;background:#04030e;opacity:0;transition:opacity .8s';A.R.appendChild(n);n.offsetWidth;await es(350);n.style.opacity=1;await es(1350);
- A.cara('S');A.cam.z=A.zBase();A.alCaballo();Hh.pon({st:1});n.style.opacity=0;await es(800);n.remove();A.FCINE();A.alCaballo();guia(A)}};
+ const n=document.createElement('div'),es=t=>new Promise(r=>setTimeout(r,t));n.className='negro';n.style.cssText='position:absolute;inset:0;z-index:30;background:#04030e;opacity:0;transition:opacity .35s';A.R.appendChild(n);n.offsetWidth;await es(100);n.style.opacity=1;await es(650);
+ A.cara('S');A.cam.z=A.zBase();A.alCaballo();Hh.pon({st:1});n.style.opacity=0;await es(380);n.remove();A.FCINE();A.alCaballo();guia(A)}};
 return CIUHD(C,o)};

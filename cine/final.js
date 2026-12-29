@@ -1,5 +1,5 @@
 /* El final de la Pelicula: con la esfera en el proyector, la pantalla ensena el Jardin a color. El caballo sale del disfraz de Dibujo, cruza la pantalla
-   y la pelicula se quema: por el agujero se ve ya el mapa de verdad. FINALC({raiz,ac,out,snd,mus,piel,monta,fin}) */
+   y la pelicula se quema: por el agujero se ve ya el mapa de verdad. FINALC({raiz,ac,out,snd,mus,piel,monta,fin,ojos}) (ojos: sin quemar la pelicula) */
 window.FINALC=function(o){
 'use strict';const R_=o.raiz;R_.innerHTML='<canvas class="L-c"></canvas><div class="L-sal">saltar</div>';
 const cv=R_.querySelector('.L-c'),sal=R_.querySelector('.L-sal'),x=cv.getContext('2d'),{sin,cos,PI,abs,floor,min,max,hypot,random:rnd}=Math;
@@ -65,11 +65,13 @@ async function guion(){const g=gen,ok=()=>{if(g!==gen)throw 0};esta='va';sal.cla
   SO.musica(0);SO.cruza();tie=.2;an(.9,p=>{anillo=p});an(.3,p=>{B.col=p});await esp(.08);ok();dentro={t:0};A.k='2';
   an(1.5,p=>{dentro.t=su(p)});an(1.15,p=>{dentro.s=p});await esp(1.12);ok();SO.cae();dentro.pof=T;dentro.k='S';an(.3,p=>{dentro.q=sin(p*PI)});await esp(.45);ok();dentro.k='E';await esp(.32);dentro.k='W';await esp(.32);ok();dentro.k='V';SO.salto();an(.7,p=>{dentro.b=abs(sin(p*PI*2));if(p>=1)dentro.k='S'});await esp(.4);ok();
   SO.fin();an(.9,p=>{txt=p});SO.aplauso(2.2,.035);await esp(2.5);ok();sal.classList.remove('on');
+  // la primera vez no se quema: se cierran los ojos sobre «The End» (cine/sueno.js)
+  if(o.ojos){acaba();return}
   // la pelicula se atasca y se quema
   esta='quema';SO.atasca();an(.62,p=>{atas=p});await esp(.62);ok();o.monta();SO.quema();await an(1.75,p=>{que=p});ok();acaba()
  }catch(e){if(e!==0)throw e}}
 function acaba(){if(esta==='fin')return;esta='fin';o.fin(true)}
-function salta(){if(esta!=='va')return;gen++;AN=[];esta='corta';sal.classList.remove('on');SO.musica(0);if(!dentro){dentro={t:1,s:1,k:'S'}}dentro.t=1;dentro.s=1;SO.atasca();an(.25,p=>{atas=p*.6}).then(()=>{o.monta();SO.quema();return an(1.1,p=>{que=p})}).then(acaba)}
+function salta(){if(esta!=='va')return;gen++;AN=[];esta='corta';sal.classList.remove('on');SO.musica(0);if(!dentro){dentro={t:1,s:1,k:'S'}}dentro.t=1;dentro.s=1;if(o.ojos){acaba();return}SO.atasca();an(.25,p=>{atas=p*.6}).then(()=>{o.monta();SO.quema();return an(1.1,p=>{que=p})}).then(acaba)}
 /* ---------- pintar ---------- */
 function yo(k,col,X,Y,h,sx,sy,ro){const v=vista(k);x.save();x.translate(X,Y);x.rotate(ro||0);x.scale(sx,sy);const f=(q,a)=>{if(a<=0)return;x.globalAlpha=a;if(pl.k)x.drawImage(q.h,pl.k.indexOf(v)*340,0,340,384,-h*.443,-h*.965,h*.885,h);else{const i=q[v],w=h*(i.width/i.height);x.drawImage(i,-w/2,-h*.965,w,h)}};if(col<1)f(GR,1);f(CO,col);x.restore()}
 function pintaM(m){const[X,Y]=P(m.c,m.f),z=cen()[2],h=alto(m.f)*z*m.es*(m.t==='toon'?1.1:.84),q=1+sin(T*3.1+(m.t==='yo'))*.01,s=min(.7,m.y*.5);x.save();x.globalAlpha=.42*(1-s);x.fillStyle='#000';x.beginPath();x.ellipse(X,Y,h*.24*(1-s*.4),h*.07*(1-s*.4),0,0,7);x.fill();x.restore();

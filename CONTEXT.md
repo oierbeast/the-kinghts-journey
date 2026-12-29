@@ -39,7 +39,7 @@ Todo está en la rama `leyenda-y-sueno`, que sale de `0d9d29c` (`main`) y ya lle
 **Orden del juego:** ganar la última partida → «The End» → ¿seguir soñando o despertar? → **traveling y tu cama** → la historia de la ciudad → zarpar en el barco de Salitre → **créditos** → La Ciudad.
 
 HECHO:
-- La pregunta sale al acabar el final, una sola vez (`SET.prg`), sin créditos delante. La luna del Jardín la repite.
+- La pregunta sale al acabar el final, una sola vez (`SET.prg`), sin créditos delante. Los ojos se cierran **sobre «The End»**: esa primera vez no se quema la película ni caen el caballo y la tele (`ojos` en `finEscena` y en `cine/final.js`); el Jardín se prepara debajo, ya en negro. Cerrar y abrir los ojos dura algo más de 1 s (Oier lo quiere rápido). La luna del Jardín la repite.
 - **Los ojos:** se cierran sobre el mapa antes de la pregunta. «Seguir soñando» los abre otra vez en el mapa; «Despertar» los abre en tu cama (`ojos`/`parpado` en `cine/sueno.js`). `window.CIUDES` es una promesa que se cumple cuando se abren.
 - **Primer despertar (`st` 0):** ojos abiertos en la cama → despertador → traveling (`CIUINTRO`) → negro → El Distrito de día, y la historia pasa a 1. Ya no salen ahí la escena `calle` ni la grúa de la riada; `calle` sigue en `escenas.js`, sin usar. Con `st` mayor: ojos, cuarto y a la calle.
 - La historia solo empieza si has despertado (`SET.desp`). Entrar en El Distrito por la alcantarilla o por Developer > «Ciudad» ya no la arranca: se ve de noche y sin traveling.
