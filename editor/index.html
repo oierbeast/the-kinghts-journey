@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Editor de El Centro</title>
+<style>
+:root{--n:#15122a;--n2:#221d40;--n3:#322b5a;--o:#f4c451;--t:#f3eefc;--g:#a79fc8;--r:#ff6b6b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#0d0b1c;color:var(--t);font:500 14px/1.35 ui-rounded,"SF Pro Rounded",Nunito,"Segoe UI",system-ui,sans-serif;overscroll-behavior:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:var(--n2);border-radius:12px;min-height:44px;padding:0 12px}
+button:focus-visible{outline:2px solid var(--o);outline-offset:2px}button:disabled{opacity:.35}
+#top{position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));display:flex;gap:6px;pointer-events:none}#top>*{pointer-events:auto}#top .e{flex:1;pointer-events:none}
+#top button{background:rgba(21,18,42,.92);min-width:44px}
+#av{position:fixed;left:50%;top:calc(62px + env(safe-area-inset-top));transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);background:var(--t);color:#1b1733;padding:9px 14px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center;text-wrap:balance}#av.v{opacity:1}
+#pie{position:fixed;left:0;right:0;bottom:0;background:var(--n);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+#tab{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}#tab button{padding:0 2px;font-size:13px}#tab .s{background:var(--o);color:#1b1733;font-weight:700}
+#op{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;align-items:stretch}#op::-webkit-scrollbar{display:none}#op:empty{display:none}
+#op button{flex:none;min-width:74px;padding:5px 7px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;font-size:12px;border:2px solid transparent}#op button.s{border-color:var(--o);background:var(--n3)}#op img,#op canvas{height:52px;width:66px;object-fit:contain;display:block}
+#ay{color:var(--g);font-size:13px;padding:0 2px}
+#nor{position:fixed;inset:auto 0 0 0;max-height:82%;overflow:auto;background:var(--n);border-radius:18px 18px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom));z-index:5}
+@media(min-width:760px){#nor{left:auto;right:12px;bottom:12px;width:400px;border-radius:18px}#pie{left:50%;right:auto;transform:translateX(-50%);width:740px;bottom:12px;border-radius:18px;padding-bottom:8px}}
+#nor h2{margin:0 0 4px;font-size:19px}#nor p{margin:0 0 12px;color:var(--g)}
+.no{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;align-items:center;border-top:1px solid var(--n3)}.no b{font-weight:650}.no small{color:var(--g);font-size:13px;grid-column:1}.no input[type=checkbox]{width:24px;height:24px;accent-color:var(--o);grid-column:2;grid-row:1/3}
+.cu{display:flex;align-items:center;gap:6px;grid-column:2;grid-row:1/3}.cu button{width:44px;padding:0;font-size:18px}.cu span{min-width:20px;text-align:center;font-variant-numeric:tabular-nums}
+.bo{display:flex;gap:8px;margin-top:12px}.bo button{flex:1}.pr{background:var(--o)!important;color:#1b1733;font-weight:700}
+#pas{background:var(--o)!important;color:#1b1733;font-weight:700}.pas #pie,.pas #des,.pas #reh,.pas #map,.pas #mas{display:none}
+.ma{width:100%;display:flex;gap:12px;align-items:center;text-align:left;padding:8px;margin-bottom:8px;border:2px solid transparent}.ma.s{border-color:var(--o)}.ma .im{width:84px;height:84px;object-fit:cover;border-radius:8px;flex:none;background:var(--n3)}.ma b{display:block;font-weight:700}.ma small{color:var(--g);font-size:13px}
+#car{position:fixed;inset:0;display:grid;place-items:center;background:#0d0b1c;z-index:9}
+textarea{width:100%;height:90px;background:var(--n2);color:var(--t);border:1px solid var(--n3);border-radius:10px;font:12px ui-monospace,monospace;padding:8px}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="top"><button id="des" aria-label="Deshacer">↶</button><button id="reh" aria-label="Rehacer">↷</button><span class="e"></span><button id="pas">Pasear</button><button id="map">Mapas</button><button id="mas">Guardar</button></div>
+<div id="av" role="status"></div>
+<div id="pie"><div id="ay"></div><div id="op"></div><div id="tab"></div></div>
+<div id="nor" hidden></div><div id="car">Cargando la ciudad…</div>
+<script src="piezas.js"></script><script src="fachadas.js"></script><script src="feria.js"></script><script src="disenos.js"></script><script src="editor.js"></script></body></html>

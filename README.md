@@ -27,7 +27,15 @@ Mármol (el protagonista), Potro (él mismo, de joven), Oro, Pixel, Unicornio, S
 | `jefes/` | El Rey Viejo |
 | `obs/` | El observatorio y el profesor |
 | `luna/` | La escena de la luna |
+| `inicio/` | La animación de la pantalla de inicio |
+| `cine/` | La película antigua, los bandidos y los créditos |
+| `nova/` | La supernova |
+| `sabana/` | La Sabana y el Rey León |
+| `ciudad/` | La gran ciudad, El Centro, la tienda y los taxis |
+| `editor/` | El editor de mapas de El Centro y las herramientas que montan la plaza |
 | `audio/` | Canciones |
+
+Para retomar el proyecto en otra conversación, empieza por `CONTEXT.md`.
 
 ## Probarlo en el ordenador
 Hace falta un servidor local, porque carga archivos aparte:
