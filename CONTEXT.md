@@ -1,6 +1,6 @@
 # CONTEXT: The Knight's Journey
 
-**Actualizado el 29-12-2026, 23:30. Lee solo este archivo para empezar.** El `main` **local** lleva ya la FASE 5B (vale de Oier, 29-12-2026), **sin subir a GitHub**: allí `main` sigue sin ella. Los sitios escondidos están aparte, en la rama local `cuevas`, pendientes de su vale. El detalle antiguo (cómo se hizo cada cosa, El Puerto, ideas descartadas) está en `HISTORIAL.md`: ábrelo solo si lo necesitas, y si algo choca, manda este archivo.
+**Actualizado el 30-12-2026, 01:30. Lee solo este archivo para empezar.** El `main` **local** lleva ya la FASE 5B (vale de Oier, 29-12-2026), **sin subir a GitHub**: allí `main` sigue sin ella. También lleva ya la cueva, el invernadero y el almacén. Las tres tiendas del Distrito están aparte, en la rama local `tiendas`, pendientes de su vale. El detalle antiguo (cómo se hizo cada cosa, El Puerto, ideas descartadas) está en `HISTORIAL.md`: ábrelo solo si lo necesitas, y si algo choca, manda este archivo.
 
 ## 1. Reglas de Oier
 - Responde en español, corto y directo. Cambia solo lo que pida.
@@ -30,7 +30,7 @@
 | `ciudad/intro/intro.js` | el traveling (`CIUINTRO`) |
 | `ciudad/atico/` | el ático del Hermano (`CIUATICO`, zona `atico`); los `vacio-*` son el mapa con el marco vacío, desde el paso 5 |
 | `ciudad/trozos.js` | los cinco trozos del mapa: `CIUTROZOS.ver({n,nuevo,texto})` y el botón pequeño de arriba a la izquierda |
-| `ciudad/sitios/sitios.js` | los puzles de los sitios escondidos (rama `cuevas`): `CIUSITIOS.entra(nombre,A)`. Los mapas por dentro, en `ciudad/sitios/lugares.js` |
+| `ciudad/sitios/sitios.js` | los puzles de los sitios escondidos: `CIUSITIOS.entra(nombre,A)`. Los mapas por dentro, en `ciudad/sitios/lugares.js` |
 | `ciudad/retos.js` | los puzles (`CIURETO(nombre,nivel,{snd,piel})`, promesa con `true` si se gana) |
 | `ciudad/parque/niveles.js`, `dibujos.js` | reglas y dibujo de las chapas del Parque |
 | `editor/s/<zona>/` + `editor/herramientas/mapa_hd.py` | fuentes de cada mapa: `datos.py` (alturas y choques) y `oclu.py` (transparencia) generan `salida/` |
@@ -67,7 +67,7 @@ Campaña → última partida → «The End» → se cierran los ojos → **¿seg
 - La escena `calle` (los oficinistas de frente) ya no sale. Propuesta: la primera vez que vas a la oficina.
 - ¿Acortar la escena de la cama (7 s) y el traveling (9 s)? Las dos se pueden saltar.
 - ¿Salitre es de fiar? ¿Cómo llegó la corona a la isla? ¿Final con tres opciones?
-- Personaje dibujado y sin usar: el caballo negro (Martita, Tino y Nereida están en los sitios de la rama `cuevas`) (`editor/s/personajes/nuevos/`).
+- Personajes en los sitios: Martita, Tino, Nereida, Paquita, Paloma, Silvio y el caballo negro (`editor/s/personajes/nuevos/`).
 
 ## 5. Historia v2: «El mapa de los saltos» (aprobada por Oier, 29-12-2026)
 Está hecha. El borrador anterior está en `HISTORIAL.md`.
@@ -118,12 +118,17 @@ Ninguno es de rellenar figuras. Todos: solo te mueves en L; se tocan las casilla
    - Medio, 12 saltos: agua en (0,3)(1,1)(2,0)(2,1)(2,3)(2,5)(3,3)(3,5)(4,3)(5,1).
    - Difícil, 16 saltos: agua en (0,4)(1,1)(2,1)(2,3)(3,2)(3,3)(3,5)(4,1)(5,0)(5,5).
 
-## 6b. Sitios escondidos (rama `cuevas`, pendientes del vale de Oier)
+## 6b. Sitios escondidos y tiendas
 Mapas pequeños por los que se anda, como la Oficina (`ciudad/sitios/lugares.js`; zonas `cueva`, `invernadero` y `almacen`). No hacen falta para la historia. Se entra tocando la puerta en la calle; el puzle se abre al tocar lo del centro (`ciudad/sitios/sitios.js`). Brillan hasta que se pasan; 40 monedas la primera vez. Se guardan en `tkj_sitios`. Fuentes en `editor/s/<sitio>/` (pintura de Gemini, `datos.py`, `oclu.py`).
 - **La cueva** (El Parque, detrás del tiovivo; dentro, Tino): el número de cada casilla dice cuántos abismos hay a un salto. Se saca sin adivinar. 7 saltos.
 - **El invernadero** (El Parque; dentro, Martita): la enredadera crece una casilla por salto; las tijeras la cortan. 3 orquídeas y la puerta. 8 saltos.
 - **El almacén** (El Puerto, junto a la grúa; dentro, Nereida): si caes en una caja, se corre hacia la pata corta de la L. 7 saltos.
-- **Ideas sin hacer:** la torre en ruinas y la caseta de barcas (Parque), el hotel de Nico y el paso bajo la vía (Distrito), los arcos del ancla y el barco de vapor (Puerto).
+- **Rama `tiendas`, pendiente del vale de Oier.** Puzles en `ciudad/sitios/tiendas.js`, 9 saltos cada uno:
+  - **El café** (El Distrito, junto a tu casa; Paquita): lleva cada taza a la mesa de su color, de una en una.
+  - **El hotel** (El Distrito, donde Nico; Paloma y el caballo negro): cada llave abre las puertas de su color; llega a la 64.
+  - **La relojería** (El Distrito, tienda de la esquina; Silvio): toca las campanas 1 a 4 en orden; el péndulo barre una columna por salto.
+- **Para añadir otro sitio:** pintura en `editor/s/<sitio>/<sitio>-hd.webp`, `datos.py`, `oclu.py`, `mapa_hd.py`; copiar `salida/` a `ciudad/sitios/<sitio>/`; entrada en `L` y `SALE` de `lugares.js`; reglas, dibujo y textos en `tiendas.js`; la puerta en su zona; y su nombre en la expresión `/^(of|atico|…)/` de `index.html` (sale dos veces).
+- **Ideas sin hacer:** la torre en ruinas y la caseta de barcas (Parque), el paso bajo la vía (Distrito), los arcos del ancla y el barco de vapor (Puerto).
 
 ## 7. Cómo probar
 - Reglas: `node editor/herramientas/prueba_retos.js` y `node editor/herramientas/prueba_parque.js` y `node editor/herramientas/prueba_sitios.js` (todo «bien»).
