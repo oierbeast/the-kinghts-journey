@@ -26,6 +26,7 @@
 | `ciudad/hd.js` | **motor común** de los mapas pintados: `CIUHD(C,o)`. Cada zona es un `.js` con su configuración `C` |
 | `ciudad/distrito/`, `parque/`, `puerto/`, `oficina/` + `oficina-entrada/` + `oficina-piso/` | las zonas: su `.js`, 4 trozos, `foreground.webp` y `-nav.json` |
 | `ciudad/plaza/` | El Centro. `plaza.js` está GENERADO: se cambia en `editor/herramientas/motor.js` y luego `monta.py` |
+| `ciudad/charlas.js`, `ciudad/charlas/` | charlas de cerca (`CIUCHARLA`): ficha, voz y pose de cada frase de 10 personajes. La abre `habla()` de `hd.js`; sin ficha o sin dibujo, bocadillos. Frase nueva: apuntar su pose en `PO` |
 | `ciudad/escenas/escenas.js`, `cama.js` | escenas (`CIUESCENA`) y la cama (`CIUCAMA`) |
 | `ciudad/intro/intro.js` | el traveling (`CIUINTRO`) |
 | `ciudad/retos.js` | los puzles (`CIURETO(nombre,nivel,{snd,piel})`, promesa con `true` si se gana) |
