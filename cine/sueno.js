@@ -1,5 +1,5 @@
-/* El final: ¿seguir soñando o despertar? (sale tras los créditos y al tocar la luna del Jardín)
-   SUENO({ac,out,snd,vib,sigue(),despierta(listo)}) -> {el,fin}. despierta(listo): el juego prepara la ciudad debajo y llama a listo() cuando se ve. */
+/* El final: ¿seguir soñando o despertar? (sale al ganar la última partida y al tocar la luna del Jardín)
+   SUENO({ac,out,snd,vib,sigue(),despierta(listo),viaje(),empieza()}) -> {el,fin}. viaje(): true = el negro se funde con el traveling; si no, se abren los párpados sobre tu cuarto. empieza(): avisa de que ya se ve. despierta(listo): el juego prepara la ciudad debajo y llama a listo() cuando se ve. */
 (function(){
 'use strict';
 const {min,max,sin,cos,PI,floor,pow}=Math,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,tr=(t,a,b)=>cl((t-a)/(b-a)),sv=k=>k*k*(3-2*k),sale=k=>1-pow(1-k,3),az=n=>{const v=sin(n*127.1+11.7)*43758.5453;return v-floor(v)};
@@ -51,8 +51,8 @@ window.SUENO=function(o){
   BT.replaceChildren(boton('Mejor sigo soñando','',()=>pregunta(1)),b);muestra(1900)};
  const fin=()=>{vivo=0;cancelAnimationFrame(raf);ev.forEach(clearTimeout);removeEventListener('resize',m.mide);R.remove()};
  const sigue=()=>{if(fase>1)return;fase=3;BT.classList.remove('on');TX.style.opacity=0;S.nana();R.style.transition='opacity 1.1s';luego(()=>{R.style.opacity=0},500);luego(()=>{fin();o.sigue()},1650)};
- const despierta=()=>{fase=2;apagada=performance.now();BT.classList.remove('on');TX.style.opacity=0;S.apaga();let toca=0,lista=0;
-  const abre=()=>{if(!toca||!lista||!vivo)return;cancelAnimationFrame(raf);raf=0;R.style.background='none';R.removeAttribute('id');parpado(m.g,m.W,m.H,0);o.musica&&o.musica();ojos(R,m,MRM()?[[0,0],[.8,1]]:[[0,0],[.45,.13],[.75,0],[1.15,0],[1.6,.3],[1.85,.05],[2.2,.05],[3.6,1]],()=>{fin();o.hecho&&o.hecho()})};
-  luego(()=>o.despierta(()=>{lista=1;abre()}),900);luego(()=>{S.rin();o.vib&&navigator.vibrate&&navigator.vibrate([90,60,90,300,90,60,90])},1500);luego(()=>{toca=1;abre()},4100)};
+ const despierta=()=>{fase=2;apagada=performance.now();BT.classList.remove('on');TX.style.opacity=0;S.apaga();let toca=0,lista=0;const viaje=!!(o.viaje&&o.viaje());
+  const abre=()=>{if(!toca||!lista||!vivo)return;cancelAnimationFrame(raf);raf=0;o.empieza&&o.empieza();if(viaje){o.musica&&o.musica();R.style.transition='opacity 1.6s';R.style.opacity=0;setTimeout(()=>{fin();o.hecho&&o.hecho()},1650);return}R.style.background='none';R.removeAttribute('id');parpado(m.g,m.W,m.H,0);o.musica&&o.musica();ojos(R,m,MRM()?[[0,0],[.8,1]]:[[0,0],[.45,.13],[.75,0],[1.15,0],[1.6,.3],[1.85,.05],[2.2,.05],[3.6,1]],()=>{fin();o.hecho&&o.hecho()})};
+  luego(()=>o.despierta(()=>{lista=1;abre()}),900);luego(()=>{if(o.empieza)return;S.rin();o.vib&&navigator.vibrate&&navigator.vibrate([90,60,90,300,90,60,90])},1500);luego(()=>{toca=1;abre()},viaje?2200:2600)};
  addEventListener('resize',m.mide);document.body.appendChild(R);pregunta(0);raf=requestAnimationFrame(pinta);return{el:R,fin}};
 })();

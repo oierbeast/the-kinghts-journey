@@ -61,12 +61,11 @@ Empieza por la FASE 1.
 
 # FASE 5 (versión del 29-12-2026, noche; sustituye a la FASE 5 de arriba)
 
-Se trabaja en la rama `ciudad-v2`. Un commit por parte y PARAR tras cada una hasta el «vale» de Oier. Sin push ni `main` sin permiso.
+Se trabaja en una rama nueva sacada de `main`, por ejemplo `fase-5`. Un commit por parte y PARAR tras cada una hasta el «vale» de Oier. Sin push ni `main` sin permiso.
 
-**5A · Dormir y despertar.** Hacer lo que dice `CONTEXT.md`, punto 0, «Dormir y despertar».
-- Puntos de entrada: `suenoVer` (hoy abre siempre `centro`), `startMode`, `salir`/`fuera` de `ciuGran` y `txMenu`, en `index.html`; `casa` y `entra` en `ciudad/distrito/distrito.js`; `CIUH` para `sue`.
-- Al entrar en casa: dos botones grandes, «Dormir» y «Salir». Sin texto de más.
-- Probar: partida nueva hasta el segundo despertar; cerrar y abrir el juego estando despierto; entrar por la alcantarilla sin despertar; partida vieja con `st` 3.
+**5A · La cama.** Hacer SOLO lo que pone en «FALTA» en `CONTEXT.md`, punto 0, «Dormir y despertar». El despertar, el traveling y los créditos ya están hechos: no tocarlos.
+- Puntos de entrada: `casa` en `ciudad/distrito/distrito.js`; `startMode`, `salir`/`fuera` de `ciuGran` y `txMenu` en `index.html`; la frase del aviso en `cine/sueno.js`.
+- Probar: despertar, dormir y volver a despertar; cerrar y abrir el juego despierto; entrar por la alcantarilla sin despertar.
 
 **5B · Los puzles en la historia.** La tabla de «Historia v2».
 - `punta` al llegar a la puerta de la oficina (paso 0→1); `sello` en tu mesa del piso 27; `jaque` al acabar la película; `mesas` con Eusebio en El Parque; `espejo` en el ático; `faro` con Teo en El Puerto. Solo el nivel fácil es obligatorio.

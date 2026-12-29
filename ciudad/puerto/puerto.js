@@ -21,7 +21,7 @@ toca(A,p){
  if(p.id==='teo'&&d.carta==='cerrado'){A.habla([[p,'Voy en cuanto pongan el puente recto.']]);return 1}
  if(p.id==='salitre'){const s=st(),trato=[[p,'En la isla hay una corona enterrada. Quien se la ponga, es rey.'],[p,'Mi mapa va a saltos raros. Veinte años y no hay quien lo ande.'],[p,'Y vas tú y entras por la puerta andando así.'],[p,'Yo pongo la barca. El tesoro para mí, la corona para ti.']];
   if(s===7&&!d.trato&&!d.llave){A.habla([...trato,[p,'Solo me falta la llave del candado.']],()=>{Hh.pon({trato:1});guia(A)});return 1}
-  if(d.llave&&s===7){A.habla([...(d.trato?[]:trato),[p,'¡Mi llave! Sube, que sopla bueno.']],async()=>{Hh.pon({trato:1,entregada:1,st:8});A.objetivo('');A.ocupa(true);A.S_.ambNo&&A.S_.ambNo();await CIUESCENA('zarpar',{snd:A.S_});A.sale()});return 1}
+  if(d.llave&&s===7){A.habla([...(d.trato?[]:trato),[p,'¡Mi llave! Sube, que sopla bueno.']],async()=>{Hh.pon({trato:1,entregada:1,st:8});A.objetivo('');A.ocupa(true);A.S_.ambNo&&A.S_.ambNo();await CIUESCENA('zarpar',{snd:A.S_});if(o.creditos)o.creditos();else A.sale()});return 1}
   if(d.llave&&!d.entregada&&!on){A.habla([[p,'¡Mi llave! Cuando sople bueno, te guardo sitio.']],()=>Hh.pon({entregada:1}));return 1}
   if(d.entregada){A.habla([[p,s>=8?'La isla sigue ahí. Paciencia, majestad.':'La isla sigue ahí. Paciencia, grumete.']]);return 1}}},
 entra:guia,vuelve:guia};

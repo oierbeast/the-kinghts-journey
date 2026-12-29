@@ -3,7 +3,9 @@
 ## 0. LEE ESTO PRIMERO: fusión de la leyenda y el sueño (29-12-2026, noche)
 Dos chats trabajan a la vez. Este bloque lo escribe el chat de la **historia** (leyenda y sueño) para el chat de la **ciudad**.
 
-> **FUSIONADO el 29-12-2026 en la rama `ciudad-v2`** (la ciudad de la copia `-prueba` + `leyenda-y-sueno`), sin choques: `index.html` conserva todos los cambios de los dos lados. Falta el «Ya» de Oier para llevarlo a `main`. Probado en Chrome simulando 390×844 y 1280×800: leyenda → Jardín, luna, sueño → despertar → El Centro y las siete pantallas de la ciudad con su música; no en móvil real. Quien siga trabajando debe partir de esta rama, no de la carpeta suelta. `UNION.md` ya está cumplido y queda como referencia.
+> **Desde el 29-12-2026, `main` ya lleva todo** (ciudad, leyenda y sueño). Lo que había antes está en la rama `main-antiguo`.
+>
+> **FUSIONADO el 29-12-2026 en la rama `ciudad-v2`** (la ciudad de la copia `-prueba` + `leyenda-y-sueno`), sin choques: `index.html` conserva todos los cambios de los dos lados. Probado en Chrome simulando 390×844 y 1280×800: leyenda → Jardín, luna, sueño → despertar → El Centro y las siete pantallas de la ciudad con su música; no en móvil real. Quien siga trabajando debe partir de esta rama, no de la carpeta suelta. `UNION.md` ya está cumplido y queda como referencia.
 > **Puzles, comprobados en la fusión:** se abren y se ganan los seis de la ciudad (`punta`, `jaque`, `sello`, `mesas`, `espejo`, `faro`) y dos chapas de El Parque (`nenufares`, `perro`). **Faltan por dibujar** `flores`, `tiovivo` y `turno`: hoy la chapa no abre nada, así que en El Parque no se pasa de la 2. Los seis de la ciudad aún no están enganchados a la historia (FASE 5).
 
 ### Reparto
@@ -33,22 +35,21 @@ Todo está en la rama `leyenda-y-sueno`, que sale de `0d9d29c` (`main`) y ya lle
 - `ciugCarga()` devuelve una promesa, y `ciuGran(null, cb, 'centro')` abre El Centro y llama a `cb` cuando ya se ve. `window.CIMAP` existe mientras la ciudad está abierta.
 - Si a los 16 s no se ha abierto, se cancela y se vuelve al mapa.
 
-### Dormir y despertar (APROBADO por Oier el 29-12-2026; sin hacer todavía: FASE 5A)
-El mapa principal es el sueño; la ciudad, estar despierto. Se pasa de uno a otro despertando (luna o créditos) y durmiendo en la cama de casa, en El Distrito.
-1. **Primer despertar:** como ahora. Se abren los párpados en El Centro, de noche. No empieza la historia: `CIUH.st` sigue en 0. Objetivo: «Estás agotado. Vuelve a casa», con flecha al metro y luego al portal.
-2. **La cama:** al entrar en casa se puede dormir. Se cierran los párpados y se vuelve al Jardín. Se puede desde la primera vez, sin haber avanzado nada.
-3. **Segundo despertar:** el traveling. `CIUINTRO` (del cielo a tu ventana mientras amanece), despertador, cuarto, calle y riada. **Aquí empieza la historia** (`st` 0 → 1, de día).
-4. **Despertares siguientes:** párpados y apareces en tu cuarto, con la historia donde la dejaste. Sin repetir el traveling.
+### Dormir y despertar (decidido por Oier el 29-12-2026, 20:23; sustituye a lo anterior)
+**Orden del juego:** ganar la última partida → «The End» → ¿seguir soñando o despertar? → **traveling y tu cama** → la historia de la ciudad → zarpar en el barco de Salitre → **créditos** → La Ciudad.
 
-Reglas:
-- `SET.desp=1` es «está despierto»; al dormir vuelve a 0. Las veces que ha dormido se guardan en `tkj_ciudad` como `sue`. No se borra progreso de ningún lado.
-- El traveling ya no sale por entrar en El Distrito con `st` 0: solo si `st` es 0 y `sue` es 1 o más. En el primer despertar El Distrito es de noche (`pre` vacío) y sin intro.
-- Despierto, el botón de atrás de La Ciudad no lleva al mapa principal: dice «Solo se vuelve durmiendo». Los taxis que van a mundos del sueño (Jardín, Lava, Luna, Sabana) responden «¿El Jardín? Eso no está en el plano, amigo».
-- Si cierra el juego despierto, al pulsar Campaña vuelve a la ciudad, no al mapa principal. Arcade, Contrarreloj y Jaque al Rey siguen igual.
-- Quien entra por la alcantarilla sin haber despertado (`SET.desp` 0) sigue saliendo como hoy: es una visita dentro del sueño. No ve la cama ni empieza la historia.
-- En el paso 5 de la historia no puede dormir («No duermes»): va directo al Puerto, como dice la tabla.
-- El aviso de `cine/sueno.js` pasa a: «cuando despiertes, solo volverás aquí si te duermes.»
-- Partidas viejas con `tkj_ciudad` y `st` mayor que 0: `sue` empieza en 1, para no obligarles a ver la primera noche.
+HECHO:
+- La pregunta sale al acabar el final, una sola vez (`SET.prg`), sin créditos delante. La luna del Jardín la repite.
+- Al despertar se abre El Distrito, no El Centro. `suenoVer` deja una promesa en `window.CIUDES`, que se cumple cuando se aparta el negro. Con `st` 0: `CIUINTRO`, despertador, cuarto, calle y riada, y la historia pasa a 1. Con `st` mayor: se abren los párpados sobre tu cuarto y sales a la calle.
+- La historia solo empieza si has despertado (`SET.desp`). Entrar en El Distrito por la alcantarilla o por Developer > «Ciudad» ya no la arranca: se ve de noche y sin traveling.
+- Créditos: `o.creditos()` en `ciuGran`, lo llama `puerto.js` tras la escena `zarpar`. El botón de Ajustes y el de Developer siguen igual.
+- Developer > **«Pasar todo y ver el final»** (`lvPas`): niveles 1-28 pasados de verdad, historia a 0 y a la escena final. «Reiniciar a 0» borra también la historia y El Parque.
+
+FALTA (FASE 5A):
+- **La cama:** al entrar en casa, «Dormir» o «Salir». Al dormir se cierran los párpados, `SET.desp=0` y se vuelve al Jardín. En el paso 5 no puede dormir.
+- Despierto, el botón de atrás de La Ciudad no lleva al mapa principal: «Solo se vuelve durmiendo». Los taxis al Jardín, la Lava, la Luna y la Sabana no funcionan despierto.
+- Si cierra el juego despierto, Campaña vuelve a la ciudad.
+- Cuando la cama funcione, el aviso de `cine/sueno.js` pasa a: «cuando despiertes, solo volverás aquí si te duermes.»
 
 ### Sin probar
 - Móvil real: fluidez del mapa alejándose (final de la leyenda) y de los párpados sobre El Centro.
@@ -178,7 +179,7 @@ Sustituye al borrador de más abajo, que se conserva como referencia.
 
 | `st` | Zona (luz) | Qué pasa | Puzle | Trozo |
 |---|---|---|---|---|
-| 0 | Distrito (**día**) | En el **segundo** despertar (ver punto 0, «Dormir y despertar»): intro desde el cielo hasta tu ventana. Despertador, traje, riada de oficinistas grises. | **Hora punta** | - |
+| 0 | Distrito (**día**) | Al despertar del sueño (ver punto 0, «Dormir y despertar»): intro desde el cielo hasta tu ventana. Despertador, traje, riada de oficinistas grises. | **Hora punta** | - |
 | 1 | Oficina (**día**) | Vestíbulo, torno, ascensor (solo Entrada y Piso 27), tu mesa. El 27-B está impreso en papel reciclado: por detrás hay un trozo de mapa. El Primo: «¿Otra vez con lo del viaje? Si estuviste tres semanas con fiebre.» | **Formulario 27-B** | 1, dibuja un cine |
 | 2 | El Centro (noche) | Vera lo usa de marcapáginas. Ves la película: el caballo de la pantalla eres tú. «Esa película tiene cien años, cielo.» | **Jaque al Rey** | 2, dibuja un tiovivo |
 | 3 | El Parque (noche) | Eusebio juega al ajedrez junto al quiosco y calza la mesa con el trozo: «Si me ganas, te llevas la mesa coja.» | **Mesas de Eusebio** | 3, dibuja una torre |
