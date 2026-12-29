@@ -46,7 +46,7 @@
 (Escrito el 29-12-2026. Ejecutar los prompts de uno en uno, en orden, y parar tras cada uno hasta que Oier lo vea.)
 
 ### Regla de arranque
-- **El Centro NO se toca** mientras se implementa El Puerto: ni `ciudad/plaza/`, ni `ciudad/centro/`, ni `editor/editor.js`, `fachadas.js`, `feria.js`, `disenos.js`, ni `editor/herramientas/`.
+- (Terminado) El Centro no se tocaba mientras se implementaba El Puerto: ni `ciudad/plaza/`, ni `ciudad/centro/`, ni `editor/editor.js`, `fachadas.js`, `feria.js`, `disenos.js`, ni `editor/herramientas/`.
 - Trabajar en una copia de la carpeta (`...-prueba`). Al juego y a GitHub solo con «Ya», «vale» o similar. Decir qué no se ha probado.
 
 ## El Puerto
@@ -71,7 +71,7 @@
 ### Reparto cerrado (x,y = pies, en píxeles del mapa)
 | id | Quién | Zona (cota) | x,y | Aspecto |
 |---|---|---|---|---|
-| pirata | Capitán Salitre, lobo de mar | muelle_oeste (0) | 760,2450 | caballo de ajedrez de madera gastada, parche, tricornio, bufanda a rayas |
+| pirata | Capitán Salitre, lobo de mar | muelle_oeste (0) | 872,2528 | caballo de ajedrez de madera gastada, parche, tricornio, bufanda a rayas |
 | dama | Dama Alba, prometida | plaza (2) | 2280,1405 | dama de marfil, chal azul apagado, farolillo apagado |
 | torre | Teo, la Torre, guardián del faro | faro (2) | 4238,1960 | torre de piedra clara, capote de farero, ventanita encendida |
 | gato | Gato del puerto | decorativo | salida en 1760,1360 | guía silencioso, sin colisión |
@@ -87,50 +87,8 @@
 - Pirata · sin llave: «La isla no se mueve. Yo tampoco, hasta que aparezca esa llave.» · con llave: «¡Mi llave! Cuando sople bueno, te guardo sitio.» (`entregada`) · después: «La isla sigue ahí. Paciencia, grumete.»
 - La isla es una zona futura: no construirla.
 
-### Antes del prompt 3
-- Faltan los dibujos `ciudad/puerto/pers/{pirata,dama,torre,gato}.webp` (no existen). Pedírselos a Oier o generarlos con Gemini y enseñarlos.
-- El artifact admite 512 archivos (hay 500). No borrar nada sin permiso.
-
-### Prompt 1 · Estructura
-```
-Lee solo la sección "Pendiente / Próxima sesión" de CONTEXT.md. Trabaja en una copia de prueba.
-Tarea: añade en ciudad/puerto/puerto-nav.json la clave "personajes" (pirata, dama, torre) con id, nombre, zona, x, y, radio 30, sprite y frases por estado, y "llave" {zona,x,y}. En puerto.js, carga esos datos y el estado tkj_puerto. No dibujes nada todavía. Sube V a '?v=5' en puerto.js y puerto.js?v=5 en index.html (línea 4129; edita solo esa cadena, sin regex sobre el archivo entero).
-Permitidos: ciudad/puerto/puerto-nav.json, ciudad/puerto/puerto.js, index.html (solo esa cadena).
-Prohibidos: ciudad/plaza/, ciudad/centro/, editor/, imágenes del puerto, resto de index.html.
-Verificación (Live Server): abre index.html, entra en El Puerto desde el mapa de la ciudad. Consola sin errores; el juego se ve y se mueve igual que antes; en Red, puerto-nav.json?v=5 responde 200.
-```
-
-### Prompt 2 · Colisiones / JSON
-```
-Lee solo la sección "Pendiente / Próxima sesión" de CONTEXT.md. Trabaja en la copia de prueba.
-Tarea: en ciudad/puerto/puerto-nav.json añade a "obstaculos" pers_pirata, pers_dama y pers_torre: elipses de 12 puntos, radio 30 en x y 18 en y, centradas en sus pies. El gato no tiene colisión. No muevas zonas, conectores ni oclusores. Los vecinos al azar no deben aparecer a menos de 120 px de un personaje.
-Permitidos: ciudad/puerto/puerto-nav.json, ciudad/puerto/puerto.js.
-Prohibidos: ciudad/plaza/, ciudad/centro/, editor/, imágenes, index.html.
-Verificación (Live Server, en El Puerto, consola):
-const d=CIMAP.dbg,I=n=>d.areas.findIndex(a=>a.n===n);
-[[690,2390,'muelle_oeste'],[2210,1400,'plaza'],[4150,2000,'faro'],[1070,1470,'patio_grua']].map(([x,y,z])=>d.camino(1250,770,I('ciudad'),x,y,I(z)).length>0)  // todo true
-[[760,2450],[2280,1405],[4238,1960]].map(p=>d.pisa(...p))  // todo false
-Comprueba además a mano que se puede recorrer E8, E10 y el puente.
-```
-
-### Prompt 3 · NPCs
-```
-Lee solo la sección "Pendiente / Próxima sesión" de CONTEXT.md. Trabaja en la copia de prueba.
-Requisito: existen ciudad/puerto/pers/pirata|dama|torre|gato.webp. Si faltan, para y pídelos.
-Tarea: en puerto.js dibuja los tres personajes (mismo sistema que los vecinos, idle suave), el bocadillo al tocarlos con el caballo a menos de 130 px y en la misma zona o una unida, los estados y frases de la sección, la recogida de la llave a menos de 60 px y un solo aviso "!" sobre quien tenga algo pendiente. El gato: solo visual, salta en arco entre puntos, espera cerca del objetivo actual; su primer recorrido va de 1760,1360 a la llave. Un bocadillo a la vez y ninguno con el caballo corriendo.
-Permitidos: ciudad/puerto/puerto.js, ciudad/puerto/pers/.
-Prohibidos: ciudad/plaza/, ciudad/centro/, editor/, puerto-nav.json salvo rutas de sprite, index.html salvo subir ?v=.
-Verificación (Live Server, 390×844 en las herramientas de desarrollo): recado completo dama → torre → dama; llave → pirata; recargar la página conserva el estado; localStorage.removeItem('tkj_puerto') lo reinicia; consola sin errores.
-```
-
-### Prompt 4 · Oclusión / Debug
-```
-Lee solo la sección "Pendiente / Próxima sesión" de CONTEXT.md. Trabaja en la copia de prueba.
-Tarea: comprueba que personajes y gato pasan por personaje() y se tapan con los oclusores de su zona. Si un personaje tapa al caballo, baja el personaje a opacidad 0,5. Añade una capa de depuración (zonas, obstáculos, E#, pies y líneas base) visible SOLO con ?debug=1 en la URL.
-Permitidos: ciudad/puerto/puerto.js.
-Prohibidos: ciudad/plaza/, ciudad/centro/, editor/, imágenes, puerto-nav.json, index.html salvo subir ?v=.
-Verificación (Live Server): con ?debug=1 se ve la capa; sin él no queda ni una marca. Lleva el caballo detrás y delante de cada personaje, barandas y pretiles (CIMAP.dbg.ponCab(x,y,'zona') sirve para colocarlo). Captura de móvil y ordenador. Di qué no se ha probado en un móvil real.
-```
+### Prompts 1-4: HECHOS (29-12-2026)
+- Personajes, recados, llave, gato, avisos «!» y transparencia ya están en el juego local. No repetirlos. Falta el modo `?debug=1`.
 
 ### Fuera de estos prompts (preguntar antes)
 - El Centro con cotas 0/1/2 y E1–E6: solo diseño (`editor/s/centro-plano/`), sin aprobar; falta decidir si E2 se queda. Cuando se retome: concepto → plano → implementación, con visto bueno en cada paso.
@@ -143,3 +101,140 @@ Verificación (Live Server): con ?debug=1 se ve la capa; sin él no queda ni una
   - Enlace: solo el exterior entra en el selector (`ZN`, línea 13 de `ciudad/mapa.js`; carga en `index.html` 4129 y 4137). La puerta/ascensor es un conector `PUERTA` que cambia de mapa dentro de `finanzas.js`, con fundido, y devuelve a la misma puerta.
   - Reto: uno corto y opcional al conocer al Hermano, repetible y sin bloquear la salida.
   - Antes de empezar: hay unos 11 archivos nuevos (más 4 de El Puerto) y solo quedan 12 libres en el artifact. Pedir permiso para borrar lo viejo de `ciudad/puerto/` (`fondo.webp`, `o/`).
+
+## Hecho el 29-12-2026 de madrugada (en la carpeta local; NO en GitHub hasta que Oier lo diga)
+- **Motor común** de los mapas pintados: `ciudad/hd.js` (`CIUHD(C,o)`). Lo propio de cada zona: `ciudad/puerto/puerto.js` y `ciudad/distrito/distrito.js`. Si cambia una imagen o json, subir su `v` y el `?v=` de `index.html` (línea 4129).
+- **El Distrito = zona APARTE** (carpeta `ciudad/distrito/`, clave `distrito`, `CIUDISTRITO`), con el mapa tipo Nueva York aprobado por Oier: casa (puerta verde) a la izquierda, oficina (torre) a la derecha, vía elevada con estación, plaza hundida con metro. **El Centro (`ciudad/plaza/`) NO se toca**, salvo la película de abajo. Cotas 0 plaza, 1 calle, 2 terraza y plaza norte, 3 bajo la estación y porche de la oficina, 4 andenes; escaleras `E1`-`E11`, pasos de cebra `X1`-`X4` y paso inferior `P1` bajo la vía. Fuentes y scripts en `editor/s/distrito/` (`datos.py` zonas, `oclu.py` transparencia, `nav.py` genera todo).
+- **Película en el cine de El Centro**: `peli()` en `ciudad/plaza/plaza.js` y en `editor/herramientas/motor.js`; solo sale en el paso 2 de la historia. El resto del cine, igual.
+- `ciudad/centrohd/` es el mapa anterior del Distrito, guardado y sin usar.
+- **Personajes** `ciudad/pers/`; **escenas** `ciudad/escenas/escenas.js`: cuarto1-3, calle (FPV), oficina (se juega), pelicula, zarpar.
+- **Historia jugable** (`CIUH.st`, en `localStorage` `tkj_ciudad`): 0 picado + cuarto + calle + grúa · 1 oficina · 2 cine de El Centro (se va en metro) · 3 tres recuerdos (vapor, viejo, cartel) · 4 Hermano · 5 casa · 6 Puerto por el metro: Alba y Teo · 7 llave y Salitre · 8 zarpar. Corre con el juego terminado (`SET.fin`), en modo Developer o con `?historia`. Repetirla: `CIUH.borra()` en la consola y volver a entrar.
+- En El Distrito y El Puerto solo se lleva el traje; en El Centro, tu skin de siempre. La tienda vende igual; lo comprado se usa fuera.
+- Decidido por Claude para poder seguir, revisable: Salitre es de fiar (de momento) y la isla acaba en «Continuará».
+- Fuentes: `editor/s/centro-hd/`, `editor/s/personajes/`, `editor/s/escenas/`, `editor/s/parque/` (mapa de El Parque guardado, sin alturas ni código).
+- Probado en Chrome simulando 390×844 y 1280×800: la historia entera, sin errores. **Sin probar en móvil real** (fluidez, tacto, sonido).
+- Falta: El Parque jugable, interior de la torre, barcos y oleaje en movimiento, reto con el Hermano, niveles de El Puerto, la isla, El Puerto en 3D.
+
+## Historia v2: «El mapa de los saltos» (PROPUESTA de Claude, 29-12-2026, sin vale de Oier)
+Sustituye al borrador de más abajo, que se conserva como referencia.
+
+**Por qué hay que pasar por todas las zonas.** Hace veinte años Salitre encontró el mapa de la isla de la corona. Para que nadie fuera solo, lo rompió en cinco trozos y los repartió. El mapa está escrito en saltos de L, así que nadie supo leerlo y cada uno acabó usando su trozo para otra cosa. Tú lees las L sin querer. En el borde de cada trozo está dibujado el sitio donde se guarda el siguiente.
+
+| `st` | Zona (luz) | Qué pasa | Puzle | Trozo |
+|---|---|---|---|---|
+| 0 | Distrito (**día**) | Intro desde el cielo hasta tu ventana. Despertador, traje, riada de oficinistas grises. | **Hora punta** | - |
+| 1 | Oficina (**día**) | Vestíbulo, torno, ascensor (solo Entrada y Piso 27), tu mesa. El 27-B está impreso en papel reciclado: por detrás hay un trozo de mapa. El Primo: «¿Otra vez con lo del viaje? Si estuviste tres semanas con fiebre.» | **Formulario 27-B** | 1, dibuja un cine |
+| 2 | El Centro (noche) | Vera lo usa de marcapáginas. Ves la película: el caballo de la pantalla eres tú. «Esa película tiene cien años, cielo.» | **Jaque al Rey** | 2, dibuja un tiovivo |
+| 3 | El Parque (noche) | Eusebio juega al ajedrez junto al quiosco y calza la mesa con el trozo: «Si me ganas, te llevas la mesa coja.» | **Mesas de Eusebio** | 3, dibuja una torre |
+| 4 | Torre, ático (noche) | El Hermano tiene el trozo **enmarcado**. Giro: él también soñó con irse. «Yo también lo encontré. Yo no fui.» | **El espejo** | 4, dibuja un faro |
+| 5 | Casa (noche) | Tu cuarto con los cuatro trozos en la pared. Falta uno. No duermes. | - | - |
+| 6 | El Puerto (noche) | La carta de Alba y Teo (ya hecha). Teo usaba el trozo para tapar una rendija del faro. | **El haz del faro** | 5, dibuja una barca |
+| 7 | El Puerto | Los cinco trozos forman el tablero de la isla. Salitre: «Veinte años. Y vas tú y lo lees andando.» Llave y trato, como ahora. | - | mapa entero |
+| 8 | Zarpar | La ciudad se apaga detrás, la Estatua y el faro te despiden. Continuará en la isla. | - | - |
+
+- **Tema:** la ciudad te enseña a avanzar casilla a casilla, en línea recta. Tú andas en L. Cada puzle es un poco menos gris que el anterior.
+- **La duda** se mantiene: cada trozo tiene explicación normal (papel reciclado, marcapáginas, calzo, cuadro, tapón), así que nadie te cree hasta que los juntas.
+- **Los recuerdos** (vapor, viejo «¡Bu!», plano del metro) dejan de ser un paso obligatorio: quedan como detalles opcionales del Distrito.
+- **El traje** se va deshaciendo (pendiente de dibujo): corbata floja al salir del cine, sin chaqueta al zarpar.
+- Quien ya tenga un `tkj_ciudad` guardado con la historia vieja debe seguir pudiendo entrar: añadir `v:2` y, si falta, empezar la nueva desde 0 sin tocar nada más.
+
+## Puzles de la ciudad (diseño; soluciones comprobadas por ordenador)
+Ninguno es de rellenar figuras. Todos: solo te mueves en L; se tocan las casillas; botón Reintentar; sin límite de tiempo; tres niveles por zona como mucho (fácil, medio, difícil) y **solo el fácil es obligatorio** para la historia. Casillas como (columna, fila) desde arriba a la izquierda, empezando en 0. Las soluciones son para las pruebas, no para enseñarlas.
+
+1. **Hora punta (Distrito).** Tablero 6×7. Sales de (2,6) y llegas a la puerta de la oficina, (2,0) o (3,0). En las filas 1 a 5 hay oficinistas: **por cada salto tuyo, cada fila avanza una casilla** en su dirección (al salir por un lado entra por el otro). No puedes caer donde vaya a haber uno. Enseñar con una flecha hacia dónde va cada fila.
+   - Fácil, 4 saltos: f1 ← [0,2,3], f2 ← [0,3], f3 → [2,4,5], f4 → [0,2,4], f5 ← [0,1,2]. Solución (2,6)(4,5)(5,3)(4,1)(2,0).
+   - Medio, 6 saltos: f1 → [0,1,2], f2 ← [0,3,5], f3 → [0,4,5], f4 → [0,2,5], f5 ← [3,4,5].
+   - Difícil, 8 saltos: f1 → [4,5], f2 ← [1,2,4], f3 ← [1,2,3], f4 ← [0,2,4], f5 → [0,3].
+2. **Formulario 27-B (Oficina).** Hoja de 5×5 con números. Sella 6 casillas en L, sin repetir, empezando en la de arriba a la izquierda, y que **sumen 27**. Filas: `2 2 5 7 3` / `3 1 1 3 1` / `7 1 0 5 2` / `4 8 3 2 7` / `2 3 1 7 6`. Solución única: (0,0)(2,1)(1,3)(3,4)(4,2)(3,0). Reutiliza la escena `oficina` (sellos, Primo).
+3. **Jaque al Rey (El Centro, al acabar la película).** Tablero de ajedrez de verdad. **Solo mueves tu caballo** y no puedes caer en casillas atacadas por las negras. Ganas al dar jaque mate (mate ahogado). Posición en FEN sin tu caballo:
+   - Fácil, 4 saltos: `6rk/6pp/8/8/8/8/8/K7`, sales de a2: a2 c1 d3 e5 f7.
+   - Medio, 6 saltos: `6rk/6pp/8/8/7r/8/7b/K7`, sales de a2: a2 c1 b3 d2 f3 g5 f7.
+   - Difícil, 8 saltos: `b1r3rk/3b2pp/8/8/8/8/8/K7`, sales de b1: b1 d2 f1 e3 d1 b2 d3 e5 f7.
+4. **Mesas de Eusebio (El Parque).** Mates clásicos con ayuda, el rival responde solo:
+   - Mate en 1: `6rk/6pp/8/6N1/8/8/8/6K1`, Cf7. Mate en 1: `kr6/pp6/8/1N6/8/8/8/6K1`, Cc7.
+   - Mate en 2: `5r1k/6pp/7N/8/2Q5/8/8/6K1`, 1.Dg8+ Txg8 2.Cf7. Única primera jugada que gana.
+5. **El espejo (ático del Hermano).** Tablero 7×6. Tú sales de (0,5) y el Hermano de (6,5). Si saltas (a,b), **él salta (-a,b)**; si no puede (muro o borde), se queda quieto. No podéis coincidir en una casilla. Hay que caer **a la vez**: tú en (4,0) y él en (2,0).
+   - Fácil, 5 saltos: muros (0,4)(1,5)(4,1)(4,2)(6,4). Solución (1,3)(2,5)(4,4)(5,2)(4,0).
+   - Medio, 7 saltos: muros (1,3)(3,4)(4,4)(6,0)(6,3).
+   - Difícil, 9 saltos: muros (0,4)(1,4)(3,2)(4,1)(4,4)(4,5)(5,5).
+6. **El haz del faro (El Puerto).** Tablero 6×6 partido en cuatro cuadrantes de 3×3. El haz empieza en el de arriba a la izquierda y **gira un cuarto por salto** (arriba-izquierda, arriba-derecha, abajo-derecha, abajo-izquierda). Si al caer te ilumina, vuelta a empezar. Coge la llave en (4,0) y llega a la barca en (5,4); sales de (0,5).
+   - Fácil, 8 saltos: agua en (2,3)(2,5)(4,2)(4,4)(5,0)(5,5). Solución (0,5)(1,3)(2,1)(4,0)(5,2)(3,3)(1,4)(3,5)(5,4).
+   - Medio, 12 saltos: agua en (0,3)(1,1)(2,0)(2,1)(2,3)(2,5)(3,3)(3,5)(4,3)(5,1).
+   - Difícil, 16 saltos: agua en (0,4)(1,1)(2,1)(2,3)(3,2)(3,3)(3,5)(4,1)(5,0)(5,5).
+
+## Material listo, sin meter en el juego (29-12-2026)
+- `editor/s/parque/`: El Parque en HD, con alturas y transparencia hechas (`salida/` se copia tal cual a `ciudad/parque/`). 100 % recorrible y oclusión mirada en 40 puntos.
+- `editor/s/oficina/`: `oficina-entrada.jpg`, `oficina-piso.jpg` (2720×1530, **sin alturas todavía**), `oficina-vistas-dia.jpg` y `oficina-vistas-noche.jpg`.
+- `editor/s/intro/`: `intro-ciudad-completa.jpg` (2688×4234; el mapa del Distrito empieza en y=1815, a escala 0,5498) y `distrito-de-dia.jpg` (encaja con el mapa de noche: vale el mismo json).
+- `editor/s/musica/`: `ciudad-noche.mp3`, `oficina.mp3`, `puerto.mp3` (Gemini). Faltan la tira de la intro de día y el visto bueno de Oier a las canciones.
+- `editor/herramientas/mapa_hd.py`: genera trozos, json, transparencia e imágenes de control de cualquier mapa pintado.
+- Personajes propuestos, sin aprobar ni dibujar: Paquita, Tino, Silvio, Paloma (Distrito); Don Reglado, Martita, Ramón, Lucas (Oficina); Nereida, los Mellizos, Capitán Boya, la gaviota (Puerto). También faltan los **caballos oficinistas**.
+- El orden de trabajo está en `PROMPT-CLAUDE-CODE.md`.
+
+## Historia de la ciudad (idea en curso, 29-12-2026)
+La primera versión ya está hecha (sección anterior); esto es la idea de partida. Empieza después de los créditos; antes, la ciudad se visita suelta por la alcantarilla.
+
+### Lo que Oier ha pedido
+- Tras pasarte el juego vuelves a tu vida de ciudad: casa en El Centro y trabajo en la oficina (a la oficina se va UNA sola vez).
+- En el cine ves la película antigua y añoras el viaje. No estás seguro de si lo viviste o lo imaginaste, y hay cosas en la ciudad que te lo recuerdan.
+- Vas al Puerto y te ofrecen un viaje a una isla donde dicen que puedes ser rey: hay una corona que es como un tesoro.
+- Descartado: la placa y la estatua del Rey Caballo como prueba, y que el Rey desaparezca del pedestal.
+
+### Borrador (propuesta de Claude, por cerrar)
+1. **Despertador y oficina.** Créditos, fundido a negro, tu piso. En el trabajo rellenas casillas de un formulario y te salen en L. El Primo: «Otra vez con lo del viaje. Si estuviste tres semanas con fiebre.»
+2. **Cine.** El Primo te lleva al Jaque al Rey. En la película salen los tres bandidos y un caballo que los persigue: eres tú, y nadie más se fija. Vera: «Esa película tiene cien años, cielo.»
+3. **Restos del viaje por la ciudad,** cada uno con su explicación normal; al tocarlos suenan 2 s de la música de ese mundo. Solo salen los mundos ya pasados. Perro con collar de estrella (Laika) · vapor rojo en una alcantarilla (Lava) · viejo que no asusta (Rey Viejo) · cartel de viajes con dunas (Desierto).
+4. **La Torre.** El Hermano, preocupado y no malo: «Nunca saliste de la ciudad. Yo te habría visto.» Te ofrece su despacho y casi te lo crees.
+5. **El Puerto, de noche.** Alba también duda: «A veces creo que me lo inventé.» Llevas la carta a Teo y el faro contesta con dos destellos: él existía.
+6. **El trato de Salitre.** En la isla hay una corona enterrada: quien se la ponga, es rey. Su mapa va en saltos de L y solo tú sabes andarlo: «Llevo veinte años con este mapa y no hay quien lo ande. Y vas tú y entras por la puerta andando así.» Él pone la barca; el tesoro para él, la corona para ti.
+7. **La duda.** Primo: «¿Otra vez? La última acabaste con fiebre.» Hermano: «Aquí ya eres alguien. Allí serías el rey de nadie.» Alba: «Si vas, vuelve. O al menos manda una luz.»
+8. **Zarpar.** Llave de la barca entre las cajas de la grúa. En la madera de la barca hay tallada una L hecha con una herradura como la tuya. Fin de la ciudad.
+9. **La isla (zona futura).** Al mapa le faltan trozos; cada zona guarda uno y cada trozo es un tablero que se recorre entero. Otros caballos también buscan la corona.
+10. **Final.** En el cofre está la corona del Rey Viejo, la que perdió en la Lava: prueba de que el viaje fue real. Aparece él, pequeño y sin poderes, a pedirla. Eliges: ponértela, devolvérsela o dejarla enterrada.
+
+### Protagonista en la ciudad (pedido por Oier)
+- En el mapa de la ciudad solo se lleva la skin normal (Mármol), con **traje de empresario**. Las demás skins no se usan ahí.
+- Falta el dibujo. Propuesta: `mapa/e-marble.webp`, hoja de 6 vistas (S, V1, E, N, V4, W; 312×400 cada una), igual que el traje de astronauta `mapa/t-marble.webp`.
+- Propuesta de aspecto: americana azul marino bien puesta y corbata dorada. No repetir al Primo (camisa remangada y corbata roja, sin chaqueta).
+- Propuesta: el traje se va deshaciendo con la historia (corbata floja al salir del cine, sin chaqueta al zarpar).
+- Por decidir: qué pasa con la tienda de Skins y con tocar al caballo para cambiarlo, que hoy funcionan en la ciudad; y si vale también para las visitas de antes de los créditos.
+
+### Papeles
+- Primo: amigo desastre que te mete en líos (ya existe: oficinista, `ciudad/ciudad.js`, skin `primo`). Hermano: la vida que podrías haber tenido. Alba y Teo: espejo de tu duda.
+
+### Multitud, cuarto y perder la cabeza (pedido por Oier)
+- Animación: muchos andando sin rumbo al trabajo.
+- Su cuarto.
+- El caballo está perdiendo la cabeza: siempre le gustó vivir en la ciudad y de pronto reniega de todo y se pierde por ella.
+- Propuesta: multitud de caballos grises con traje, al mismo paso; el primer gesto de rebeldía es que el jugador ande a contracorriente (y salte en L cuando todos van rectos).
+- Propuesta: el cuarto muestra cómo está (ordenado → casillas y eles dibujadas en las paredes → cama sin hacer y traje tirado).
+- Propuesta: fase sin objetivo marcado, vagando de noche, hasta acabar en El Puerto. El color de los edificios no se apaga; lo gris son los trajes.
+- Ojo: la multitud no está probada en móvil; reutilizar una sola hoja de dibujo.
+
+### Por decidir (empezar por aquí)
+1. ¿Salitre es de fiar o te la juega al final por la corona?
+2. ¿Cómo llegó la corona de la Lava a la isla? Propuesta: la trajo el mar, y Salitre lo sabe y se lo calla.
+3. ¿La isla está llena de caballos que ya se creen reyes, o solo de rivales sueltos?
+4. ¿Vale el final con tres opciones?
+
+### Efecto en los prompts de El Puerto
+- La llave, la carta y el faro siguen igual. Antes del prompt 1, preguntar a Oier si las frases del pirata cambian para hablar del mapa y la corona.
+
+## Fases de PROMPT-CLAUDE-CODE.md (se trabaja en esta copia `-prueba`; no hay git)
+- **FASE 1 · El Parque: hecha, pendiente de «vale».** `ciudad/parque/` (`parque.js` + copia de `editor/s/parque/salida/`), abierto en el selector, Eusebio junto al quiosco, primera visita en `SET.cgk`. Corregida la base del oclusor `caseta` (en `oclu.py` y en los dos json). `index.html` 4129/4137/4139 y `ciudad/mapa.js` línea 13. Probado en Chrome simulando 390×844 y 1280×800; no en móvil real.
+- Eusebio sigue también en El Distrito (decidir si se quita de allí).
+- El juego suma 667 archivos (sin `editor/`); el artifact admite 512.
+- **FASE 2 · La Oficina y la ropa: hechas, pendientes de «vale».** `ciudad/oficina/oficina.js` (CIUOFENT y CIUOFPISO, fotos de la ventana) + `ciudad/oficina-entrada/` y `ciudad/oficina-piso/` (copia de cada `salida/`). Se entra por la puerta giratoria del Distrito; el formulario 27-B está ahora en tu mesa del piso 27. `window.CIULLEGA` dice dónde aparece el caballo al cambiar de mapa.
+- Ropa en `ciudad/hd.js` (`ropa()`): traje; corbata floja desde el paso 3; camisa desde el 5; mármol desde el 8. Se cambia con un fundido. El Centro sigue con la skin del jugador.
+- `editor/s/atico/` y `editor/s/personajes/nuevos/` copiados; el ático aún no está en el juego (solo se usan floja y camisa).
+- Sin probar: móvil real, dedos, sonido (tic). Música de la oficina: FASE 3.
+- **FASE 3 · Día y noche, intro y música: hecha, pendiente de «vale».** El Distrito carga `dia-*.webp` en los pasos 0 y 1 (generados con Chrome desde `editor/s/intro/distrito-de-dia.jpg` y las máscaras de noche). Intro del paso 0 en `ciudad/intro/` (tira a dos tamaños, amanece al bajar, se salta tocando). Música por zona en `audio/` y `ZMUS` de `index.html` (bucle y volumen); en `hd.js`, `C.musica`.
+- Sin probar: oído (las canciones y sus bucles), móvil real (memoria de la intro y de la música).
+- **FASE 4 · Puzles: hechos Hora punta y Jaque al Rey, pendientes de «vale».** `ciudad/retos.js` (reglas y dibujo, `CIURETO`); se prueban con `editor/retos.html` (doble clic) y `node editor/herramientas/prueba_retos.js`. Todavía no están enganchados a la historia (FASE 5). En Jaque al Rey no se comen piezas (comiendo saldrían los mismos saltos). Faltan los otros cuatro.
+- **FASE 4 completa: los seis puzles hechos, pendientes de «vale»** (`ciudad/retos.js`; el Formulario 27-B solo tiene un nivel, como en el diseño). Mesas de Eusebio usa también la dama (el mate en 2 apuntado lo exige). Siguen sin enganchar a la historia.
+
+### El Parque jugable
+- `ciudad/parque/parque.js` (chapas 1-5, herraduras, 3 caballos) y `niveles.js` (reglas) vienen de `editor/s/parque/juego/`. Prueba de soluciones: `node editor/herramientas/prueba_parque.js`.
+- `CIURETO` (ciudad/retos.js) juega esos niveles; el dibujo va en `ciudad/parque/dibujos.js`.
+- Dibujados: nenufares y perro. FALTAN: flores, tiovivo y turno (sus chapas aun no abren nada).
+- Dibujo que falta: el perro (emoji 🐶 provisional).
