@@ -10,7 +10,8 @@
 - **Completar un nivel:** de unos 7 s a unos 4 s; arreglados el caballo que tapaba el título, el «%» ilegible, el dorado de golpe en el cine y el velo al volver al mapa.
 - **Dentro de los niveles:** salto de 0,42 a 0,30 s (Galaxia de 0,82 a 0,60; el cine se queda en 0,42 por la melodía) y se recuerda el toque en pleno salto.
 - **Rey Viejo:** en simulación, un jugador cuidadoso ganaba el 43 % y ahora casi siempre; reglas al empezar.
-- **Los pulpos de la luna, en 2D**: `luna/pulpo.webp`, `rey.webp` y el platillo de `cosas.webp` ya no son 3D; hojas en `editor/s/luna/`, recorte con `recorta_luna.py`. Siguen en 3D: Laika y los trastos del circo.
+- **Intro del Rey Viejo**: el rey y las torres quedan detrás de la barandilla (`inicio/ley-reja.webp`, capa con transparencia, `reja()` en `leyenda.js`); las torres empiezan con la espada en alto.
+- **Los pulpos de la luna, en 2D**: `luna/pulpo.webp`, `rey.webp` y el platillo de `cosas.webp` ya no son 3D; tampoco Laika (más sencilla) ni los trastos del circo. Hojas en `editor/s/luna/`, recorte con `recorta_luna.py`.
 - **El Faraón** (primero en el lago del Desierto; Oier lo quiso en el lago helado de la Nieve, rompiendo el hielo), las 8 caras nuevas del Principal, el Principal como único en escenas, jefes y ciudad, la tienda bloqueada y la música de los niveles de 0,1 a 0,3.
 
 ## 0. LEE ESTO PRIMERO: fusión de la leyenda y el sueño (29-12-2026, noche)

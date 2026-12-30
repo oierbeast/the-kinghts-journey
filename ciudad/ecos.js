@@ -32,7 +32,7 @@ const alta=()=>{const C=window.CIUCHARLA;if(C&&!C.fichas['e-viejo'])for(const k 
 /* aviso de arriba: cuantos llevas */
 function chapa(){const d=document.createElement('div'),n=van();d.setAttribute('role','status');d.textContent=n<NT?'Recuerdo '+n+' de '+NT:'Los recuerdas a todos';d.style.cssText='position:fixed!important;z-index:8950;left:50%;top:calc(150px + env(safe-area-inset-top,0px));transform:translateX(-50%);padding:11px 20px;border-radius:22px;background:#fdf6e2;border:3px solid #3a2a1c;color:#3a2a1c;font:800 17px/1.1 Nunito,system-ui,sans-serif;box-shadow:0 5px 16px #000a;pointer-events:none;white-space:nowrap';document.body.appendChild(d);d.animate([{opacity:0,transform:'translateX(-50%) translateY(-12px)'},{opacity:1,transform:'translateX(-50%)',offset:.1},{opacity:1,transform:'translateX(-50%)',offset:.85},{opacity:0,transform:'translateX(-50%)'}],{duration:2600}).finished.then(()=>d.remove(),()=>d.remove())}
 /* habla(k,{snd,moneda}) -> promesa: true si se ha visto */
-async function habla(k,{snd,moneda}={}){const C=alta(),e=E[k];if(!C||!e)return false;const nuevo=!D[k],id={id:(nuevo?'e-':'r-')+k},s=e.s,su={r:'r-'+k,im:'ciudad/ecos/s-'+k+'.webp'+V,fo:s[2],y:s[3],n:s[0],m:s[1],e:s[4]};
+async function habla(k,{snd,moneda}={}){const C=alta(),e=E[k];if(!C||!e)return false;const nuevo=!D[k],id={id:(nuevo?'e-':'r-')+k},s=e.s,su={r:'r-'+k,im:'ciudad/ecos/s-'+k+'.webp'+V+(k==='laika'?'b':''),fo:s[2],y:s[3],n:s[0],m:s[1],e:s[4]};
  let L=e.L;if(!nuevo){const i=turno[k]=((turno[k]===undefined?-1:turno[k])+1)%e.R.length;L=[e.R[i]]}
  const ok=await C({L:L.map(([q,t,p])=>q?['yo',t,0,q===2?su:null]:[id,t,p]),snd});if(!ok||!nuevo)return ok;
  D[k]=1;guarda();moneda&&moneda(10);snd&&snd.mone&&snd.mone();chapa();
