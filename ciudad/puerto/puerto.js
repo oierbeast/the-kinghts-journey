@@ -11,7 +11,7 @@ let luz=0;
 const C={nombre:'El Puerto',dir:'ciudad/puerto/',nav:'puerto-nav.json',musica:'puerto',v:'?v=5',alto:170,vecinos:16,intro:[4100,1700],frases:{},
 palomas:[['plaza',2300,1340,5,0],['ciudad',2000,560,4,1],['malecon_bajo',1100,1900,4,2]],piensa:['Huele a sal.','Aquí se respira.','¿Y si me voy?'],
 objeto:{x:1070,y:1470,zona:'patio_grua',ve:()=>!d.llave,coge:A=>{Hh.pon({llave:1});A.dice('Has encontrado una llave oxidada');A.habla([['yo','Una llave oxidada. De un candado de barca.']]);guia(A)}},
-pers:[{id:'alba',x:2280,y:1405,zona:'plaza',alto:92,aviso:()=>d.carta==='sin'||d.carta==='respondido',luz:()=>d.carta==='cerrado',frases:['Si parpadea dos veces, es que cena aquí.','Si te vas, vuelve. O al menos manda una luz.']},
+pers:[...window.CIUECOS?CIUECOS.en('puerto'):[],{id:'alba',x:2280,y:1405,zona:'plaza',alto:92,aviso:()=>d.carta==='sin'||d.carta==='respondido',luz:()=>d.carta==='cerrado',frases:['Si parpadea dos veces, es que cena aquí.','Si te vas, vuelve. O al menos manda una luz.']},
 {id:'teo',x:4238,y:1960,zona:'faro',alto:88,aviso:()=>d.carta==='llevando'||st()===6&&!d.faro&&d.carta!=='sin',frases:['Las torres andamos en línea recta, y ese puente es curvo.','Desde aquí se ve todo, menos lo de abajo.']},
 {id:'salitre',x:872,y:2528,zona:'muelle_oeste',alto:92,aviso:()=>!!d.llave&&!d.entregada||st()===7&&!d.trato,frases:['La isla no se mueve. Yo tampoco, hasta que aparezca esa llave.','Hay mapas que no se leen. Se andan.']},
 {id:'aurora',x:1420,y:728,zona:'ciudad',alto:88,frases:['Enciendo doce farolas. La del faro no me la dejan.','De noche la ciudad hace menos ruido. Un poco.']},

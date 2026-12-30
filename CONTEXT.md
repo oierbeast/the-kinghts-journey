@@ -1,6 +1,6 @@
 # CONTEXT: The Knight's Journey
 
-**Actualizado el 30-12-2026, 04:20. Lee solo este archivo para empezar.** `main` lo lleva todo: campaña, leyenda, sueño y ciudad, con la FASE 5B (los puzles en la historia), los seis sitios por los que se anda y las charlas de cerca. El detalle antiguo (cómo se hizo cada cosa, El Puerto, ideas descartadas) está en `HISTORIAL.md`: ábrelo solo si lo necesitas, y si algo choca, manda este archivo.
+**Actualizado el 30-12-2026 (rama `centro`, sin juntar con `main`). Lee solo este archivo para empezar.** `main` lo lleva todo: campaña, leyenda, sueño y ciudad, con la FASE 5B (los puzles en la historia), los seis sitios por los que se anda y las charlas de cerca. El detalle antiguo (cómo se hizo cada cosa, El Puerto, ideas descartadas) está en `HISTORIAL.md`: ábrelo solo si lo necesitas, y si algo choca, manda este archivo.
 
 ## 1. Reglas de Oier
 - Responde en español, corto y directo. Cambia solo lo que pida.
@@ -28,6 +28,7 @@
 | `ciudad/plaza/` | El Centro. `plaza.js` está GENERADO: se cambia en `editor/herramientas/motor.js` y luego `monta.py` |
 | `ciudad/charlas.js`, `ciudad/charlas/` | charlas de cerca (`CIUCHARLA`): sale solo quien te habla, nuestro caballo no aparece (Oier lo pidió); ficha, voz y pose de cada frase de 10 personajes. La abre `habla()` de `hd.js`; sin ficha o sin dibujo, bocadillos. Frase nueva: apuntar su pose en `PO` |
 | `ciudad/plaza/vecinos.js` | charlas de los 21 vecinos de El Centro, Vera y Don Massimo (el chef): ficha, voz, turnos de charla. Dibujos `ciudad/charlas/v<n>.webp` |
+| `ciudad/ecos.js`, `ciudad/ecos/` | los doce «dobles»: gente de la ciudad que es quien era en el sueño (Don Fausto = Rey Viejo, Señor Alto = Dos Peones, Brasas = Metalero, el mimo, Rayan = Cebra, Pío, Rudi = Gamberro, Leandro = Rey León, Laika, Ojales = Alien, Don Siesto = Bigotes, Tomás = Momia). La primera charla enseña a quién recuerdan (fogonazo y foto). Guardado: `tkj_ecos` |
 | `ciudad/plaza/cartelera.js`, `ciudad/plaza/cine/` | el cine por dentro: cartelera y películas (4 viñetas cada una). Otra película = 4 imágenes 16:9 y una entrada en `F` |
 | `ciudad/plaza/pizza.js`, `ciudad/plaza/pizza/` | HorsePizza: turno de 5 pedidos, 5 monedas por pizza y hasta 5 de propina. Prueba: `editor/herramientas/prueba_pizza.js` |
 | `ciudad/metro/metro.js` | plano del metro: la M de la esquina en las cuatro zonas y la boca de El Distrito. Señala la estación que toca en la historia |
@@ -99,7 +100,7 @@ Está hecha. El borrador anterior está en `HISTORIAL.md`.
 
 - **Tema:** la ciudad te enseña a avanzar casilla a casilla, en línea recta. Tú andas en L. Cada puzle es un poco menos gris que el anterior.
 - **La duda** se mantiene: cada trozo tiene explicación normal (papel reciclado, marcapáginas, calzo, cuadro, tapón), así que nadie te cree hasta que los juntas.
-- **Los recuerdos** (vapor, viejo «¡Bu!», plano del metro) son detalles opcionales del Distrito desde el paso 2.
+- **Los recuerdos** (vapor, Don Fausto «¡Bu!» (antes un fantasma), plano del metro) son detalles opcionales del Distrito desde el paso 2.
 - **El traje** se va deshaciendo (pendiente de dibujo): corbata floja al salir del cine, sin chaqueta al zarpar.
 - Quien ya tenga un `tkj_ciudad` guardado con la historia vieja debe seguir pudiendo entrar: añadir `v:2` y, si falta, empezar la nueva desde 0 sin tocar nada más.
 

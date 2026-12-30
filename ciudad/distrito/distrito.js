@@ -29,7 +29,7 @@ multitud:{n:on&&Hh.st>=5?12:46,im:['g','g','g',1,3,8],frases:['...','Llego tarde
  rutas:[[[1900,2450,'plaza'],[2560,2200,'acera_plaza'],[3150,2170,'acera_oficina'],[4100,2090,'porche_oficina']],[[40,2560,'acera_casa'],[1750,1790,'acera_casa'],[2150,1935,'acera_plaza'],[3150,2170,'acera_oficina'],[4100,2090,'porche_oficina']],[[3800,790,'anden_sur'],[3420,1360,'baja'],[3300,1760,'terraza'],[4100,2090,'porche_oficina']],[[1760,860,'plaza_norte'],[2660,1880,'acera_norte'],[3250,1720,'terraza'],[4100,2090,'porche_oficina']],[[3500,670,'anden_norte'],[2600,1080,'plaza_norte'],[2660,1880,'acera_norte'],[4100,2090,'porche_oficina']],[[4530,2710,'acera_oficina'],[4100,2090,'porche_oficina']],[[2250,2690,'acera_plaza'],[2560,2200,'acera_plaza'],[3150,2170,'acera_oficina'],[4100,2090,'porche_oficina']]]},
 pers:[{id:'nico',x:2225,y:1082,zona:'plaza_norte',alto:78,frases:['Por debajo de la vía hay un paso. Yo no le he dicho nada.','¿Se aloja con nosotros? Tenemos establo. Digo, suite.']},
 {id:'rafa',x:3250,y:1700,zona:'terraza',alto:92,frases:['En este barrio todo son escaleras. La propina es aparte.','No me quites los pedidos y nos llevaremos bien.']},
-{id:'viejo',x:3490,y:1340,zona:'baja',alto:84,frases:['¡Bu!','¿No? ¿Nada? Antes funcionaba.']}],
+...window.CIUECOS?CIUECOS.en('distrito'):[]],
 llega:()=>{const L=window.CIULLEGA;if(L&&L.z==='distrito'){window.CIULLEGA=null;return L}},
 puertas:[...RES.map(q=>({r:q.r,x:q.x,y:q.y,f:A=>{if(rec(q.k))A.habla(q.t,()=>resto(A,q.k));else A.habla([['yo',q.n]])}})),
 {r:[835,1850,1005,2160],x:908,y:2035,f:casa},{r:[4000,1790,4235,2110],x:4110,y:2085,f:torre},
@@ -37,7 +37,8 @@ puertas:[...RES.map(q=>({r:q.r,x:q.x,y:q.y,f:A=>{if(rec(q.k))A.habla(q.t,()=>res
 /* el hotel, el cafe y la relojeria: se entra andando (ciudad/sitios/lugares.js) */
 {r:[2090,820,2200,1000],x:2150,y:1020,f:A=>CIULUGARES.dentro(o,'hotel',A)},{r:[1345,1735,1445,1900],x:1425,y:1950,f:A=>CIULUGARES.dentro(o,'relojeria',A)},
 {r:[510,2110,690,2270],x:600,y:2300,f:A=>CIULUGARES.dentro(o,'cafe',A)},{r:[2540,880,2680,1040],x:2610,y:1065,f:A=>A.habla([['yo','Cerrado. Vuelven el lunes. Todos volvemos el lunes.']])}],
-toca(A,p){if(p.id==='viejo'&&rec('viejo')){A.habla([[p,'¡Bu!'],['yo','Ese susto lo conozco. Es del Rey Viejo.'],[p,'¿Rey? Yo vendía paraguas, joven.']],()=>resto(A,'viejo'));return 1}},
+/* Don Fausto (ciudad/ecos.js) cuenta como el recuerdo «viejo» */
+toca(A,p){if(p.eco==='viejo')p.tras=()=>resto(A,'viejo')},
 cada(A,dt){luz+=dt;if(luz%3<1.3)for(const[k,x,y]of[['cafe',600,2190],['hotel',2145,910],['relojeria',1395,1820]])if(!CIUSITIOS.hecho(k))A.brillo(x,y,'255,214,120');for(const q of RES)if(rec(q.k))A.brillo&&A.brillo(...q.b,q.c)},
 vuelve(A){guia(A)},
 /* al despertar la primera vez: abres los ojos en la cama, el traveling del cielo a tu casa mientras amanece (ciudad/intro/intro.js), negro y El Distrito */

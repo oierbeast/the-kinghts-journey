@@ -24,7 +24,7 @@ const C={nombre:'El Parque',dir:'ciudad/parque/',nav:'parque-nav.json',musica:'c
 palomas:[['glorieta',2350,1340,5,0],['plaza',2560,1900,6,1],['ciudad',2350,560,4,2],['sendero',3900,1800,4,3]],
 piensa:['Huele a hierba mojada.','Aquí no hay líneas rectas.','¿Desde cuándo no paseaba?'],
 pl:[{n:1,k:'nenufares',x:1960,y:2190},{n:2,k:'flores',x:1004,y:1664},{n:3,k:'tiovivo',x:2214,y:2085},{n:4,k:'perro',x:3862,y:1926},{n:5,k:'turno',x:2430,y:640}],
-pers:[{id:'eusebio',x:2400,y:1310,zona:'glorieta',alto:80,aviso:()=>st()===3,frases:['¿Una partida? La mesa cojea, pero aguanta.','Los caballos siempre saltan por donde no miro.','Tú no andas como los demás. Eso es bueno.']},
+pers:[...window.CIUECOS?CIUECOS.en('parque'):[],{id:'eusebio',x:2400,y:1310,zona:'glorieta',alto:80,aviso:()=>st()===3,frases:['¿Una partida? La mesa cojea, pero aguanta.','Los caballos siempre saltan por donde no miro.','Tú no andas como los demás. Eso es bueno.']},
 {id:'pq-viejo',im:'caballo-viejo',x:1935,y:1960,zona:'plaza',alto:84,frases:['Ese tiovivo gira hacia el mismo lado desde que era potro.','Se me cayó una herradura por aquí. O cinco. Ya no me acuerdo.','Los de madera tampoco llegan a ningún sitio, y míralos: contentos.']},
 {id:'pq-gris',im:'caballo-gris',x:2230,y:690,zona:'mirador',alto:80,frases:['Salí a las cinco. No sé qué se hace ahora.','Este banco es mío hasta las seis. Luego cambiamos.','¿Tú también oyes la fuente? Pensaba que era el fax.']},
 {id:'pq-marron',im:'caballo-marron',x:3312,y:1310,zona:'valle',alto:80,frases:['He bajado a ver la cascada. Nadie me ha pedido un formulario.','Por las piedras se cruza. De una en una.','Si un perro te sigue, dale la espalda a un seto.']},
