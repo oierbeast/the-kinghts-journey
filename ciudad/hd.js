@@ -118,7 +118,7 @@ function estela(x){for(const q of PV){const u=q.t/q.d;x.globalAlpha=.5*(1-u);x.f
 /* ---- vecinos: pasean por las mismas zonas que el caballo ---- */
 const GT=new Map,GX=[],DIC=C.frases||{};
 let LLANO=[];const azar=l=>l[floor(rnd()*l.length)];
-function pueblaTodo(){const sp=(C.llega&&C.llega())||NAV.spawn;K.x=sp.x;K.y=sp.y;K.z=(ZON[sp.zona]||CON[sp.zona]).i;cam.x=K.x;cam.y=K.y;
+function pueblaTodo(){const dp=window.CIUDEVP;window.CIUDEVP=null;/* dev/dev.js: caer en un sitio concreto */const sp=dp&&(ZON[dp.zona]||CON[dp.zona])?dp:(C.llega&&C.llega())||NAV.spawn;K.x=sp.x;K.y=sp.y;K.z=(ZON[sp.zona]||CON[sp.zona]).i;cam.x=K.x;cam.y=K.y;
  /* sitios anchos (no escaleras ni bordes) */
  LLANO=[...NX.keys()].filter(k=>!AR[NA_[k]].esc&&ADY[k].length>=8&&hypot(NX[k]-NAV.salida.x,NY[k]-NAV.salida.y)>200);
  for(let q=0;q<900&&GX.length<C.vecinos;q++){const k=azar(LLANO);if(hypot(NX[k]-K.x,NY[k]-K.y)<220||GX.some(e=>hypot(e.x-NX[k],e.y-NY[k])<120)||PERS.some(e=>hypot(e.x-NX[k],e.y-NY[k])<120))continue;GX.push({n:azar(VEC),x:NX[k],y:NY[k],z:NA_[k]})}

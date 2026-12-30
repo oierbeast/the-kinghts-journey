@@ -30,6 +30,7 @@
 | `ciudad/casa/` | tu apartamento (`CIUCASA`): se entra por tu portal, con la cama dentro. Desde el paso 5 usa los trozos `tiza-` |
 | `ciudad/isla/viaje.js`, `isla.js` | la animación del viaje (`CIUVIAJE`), el ruido del mar (`CIUOLAS`) y el mapa de La Isla (`CIUISLA`, sitios en `SI`) |
 | `ciudad/playa/playa.js`, `marea.js` | La Playa (`CIUPLAYA`) y su puzle (`CIUMAREA`, prueba: `node editor/herramientas/prueba_marea.js`). `CIUMUESTRA(A,imagen,texto)` enseña un objeto de cerca |
+| `dev/dev.js` | **Developer (la D)**: hoja para móvil. En el mapa principal, avanzar o elegir nivel; en la ciudad y la isla, pasos de la historia (`PASOS`), sitios (`SITIOS`) y puzles (`PUZ`). Al añadir un paso, un sitio o un puzle, apuntarlo ahí. Guarda tu partida en `SET.dv2` antes del primer cambio. «Ganar»: en `retos.js` (puzles), `window.DVGANA` (niveles grandes y jefes) y `#test` (niveles normales, con «Siguiente») |
 | `ciudad/selva/selva.js`, `reyes.js` | La Selva de los Reyes Caídos (`CIUSELVA`), su sonido (`CIUGRILLOS`) y el puzle de los reyes de piedra (`CIUREYES`, prueba: `node editor/herramientas/prueba_reyes.js`) |
 | `ciudad/escenas/escenas.js`, `cama.js` | escenas (`CIUESCENA`) y la cama (`CIUCAMA`) |
 | `ciudad/intro/intro.js` | el traveling (`CIUINTRO`) |
