@@ -127,6 +127,8 @@ const TXT={cueva:{antes:['Bajo las losas hay huecos. Necesito cabeza, no prisa.'
 invernadero:{antes:['Crece más rápido que yo. Otra vez.'],despues:['Una orquídea que crece en L.','No soy el único que anda así.']},
 almacen:{antes:['Pesan. Hay que caerles encima bien.'],despues:['La última caja está vacía. Solo hay paja.','Y la marca redonda de algo que pesaba mucho.']}};
 window.CIUSITIOS={hecho:k=>!!leeG()[k],
+ /* apunta los seis donde CIURETO los busca, para abrirlos desde el Developer (dev/dev.js) */
+ alta(){const Q=window.CIUTIENDAS||{N:{},D:{}},P=window.CIUPARQUEN=window.CIUPARQUEN||{},B=window.CIUPARQUED=window.CIUPARQUED||{};for(const[a,b]of[[N,D],[Q.N,Q.D]])for(const k in a)if(b[k]){P[k]=a[k];B[k]=b[k]}},
  async entra(k,A){const Q=window.CIUTIENDAS||{N:{},D:{},TXT:{}},tx=TXT[k]||Q.TXT[k],yo=l=>l.map(t=>Array.isArray(t)?[t[0]==='yo'?'yo':A.p(t[0]),t[1]]:['yo',t]);A.ocupa(true);A.S_.toca&&A.S_.toca();window.CIUPARQUEN=window.CIUPARQUEN||{};window.CIUPARQUED=window.CIUPARQUED||{};window.CIUPARQUEN[k]=N[k]||Q.N[k];window.CIUPARQUED[k]=D[k]||Q.D[k];
   const h=window.CIUH,s=h&&h.on(A.o)?h.st:0,piel='ciudad/pers/'+(s>=5?'camisa':s>=3?'floja':'traje')+'-s.webp',g=await window.CIURETO(k,'facil',{snd:A.S_,piel});A.ocupa(false);
   if(!g){A.habla(yo(tx.antes));return}
