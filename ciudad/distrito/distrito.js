@@ -1,6 +1,6 @@
 /* El Distrito (zona aparte; El Centro sigue siendo ciudad/plaza/): mapa pintado con rascacielos, la casa del protagonista y la oficina. El motor esta en ciudad/hd.js; las alturas y colisiones, en distrito-nav.json. La pelicula de la historia se ve en el cine de El Centro (ciudad/plaza/plaza.js, entraC).
    La historia (CIUH.st) solo corre con el juego terminado (SET.fin), en modo Developer o con ?historia en la direccion. */
-window.CIUH=(()=>{const K='tkj_ciudad',D={v:2,st:0,carta:'sin',llave:0,entregada:0,trato:0,punta:0,vista:0,resto:{}};
+window.CIUH=(()=>{const K='tkj_ciudad',D={v:2,st:0,carta:'sin',llave:0,entregada:0,trato:0,punta:0,vista:0,pl:0,mar:0,vio:0,se:0,rk:0,velas:0,si:0,resto:{}};
  /* una partida guardada con la historia vieja (sin v:2) empieza la nueva desde 0 */
  let d;try{const s=JSON.parse(localStorage.getItem(K)||'{}');d=s.v===2?{...D,...s}:{...D,resto:{}}}catch(_){d={...D,resto:{}}}
  const h={d,get st(){return d.st},pon(o){Object.assign(d,o);try{localStorage.setItem(K,JSON.stringify(d))}catch(_){}},on:o=>!!(o.fin||o.dev||/[?&]historia/.test(location.search)),borra(){h.pon({...D,resto:{}})},
@@ -16,8 +16,8 @@ const guia=A=>{const s=st();const T={1:['Ve a la oficina, en la torre',OF],2:['E
 const RES=[{k:'vapor',x:3190,y:2125,b:[3165,1975],c:'255,80,50',r:[3080,1880,3250,2090],t:[['yo','Ese vapor. Huele a la Lava.'],['yo','Son las calderas del metro. Claro. Las calderas.']],n:'Vapor de las calderas del metro.'},{k:'cartel',x:2035,y:2335,b:[1945,2190],c:'120,235,190',r:[1885,2120,2005,2262],t:[['yo','El plano del metro. La línea verde gira en L.'],['yo','Todas giran en L. Como yo en aquel viaje.']],n:'El plano del metro. Hay que transbordar.'}];
 /* los recuerdos del viaje son detalles opcionales: cada uno se comenta una vez */
 const resto=(A,k)=>{if(st()<1||Hh.d.resto[k])return;Hh.pon({resto:{...Hh.d.resto,[k]:1}});A.S_.mone&&A.S_.mone()};
-/* despierto, en casa esta la cama (ciudad/escenas/cama.js). En el paso 5 no hay quien duerma */
-const casa=async A=>{A.ocupa(true);const s=st(),n=s>=8?3:s>=5?2:1;if(o.desp&&o.dormir&&s!==5){const z=await CIUCAMA(n,{snd:A.S_});if(z){o.dormir(z);return}A.pon(966,2166,'acera_casa');A.cara('S');A.alCaballo();A.ocupa(false);return}await esc(A,'cuarto'+n);A.pon(966,2166,'acera_casa');A.cara('S');A.alCaballo();if(s===5)await CIUTROZOS.ver({texto:'Cuatro trozos en la pared. Falta uno. No vas a dormir.'});A.ocupa(false);if(s===5){Hh.pon({st:6});A.habla([['yo','Si cierro los ojos, oigo la sirena del puerto.']]);guia(A)}};
+/* tu portal: dentro esta tu apartamento (ciudad/casa/casa.js), con la cama. Al salir se vuelve a esta acera */
+const casa=A=>{A.ocupa(true);A.S_.edif&&A.S_.edif();o.irZona('casa',...A.PA(908,2000))};
 /* la puerta giratoria: dentro esta la Oficina (ciudad/oficina/oficina.js); al salir se vuelve a este mismo sitio */
 const torre=async A=>{/* para llegar a la puerta hay que cruzar la hora punta */
  if(st()===1&&!Hh.d.punta){A.ocupa(true);const g=await Hh.reto('punta',A.S_);A.ocupa(false);if(!g)return;Hh.pon({punta:1})}

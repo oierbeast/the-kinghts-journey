@@ -5,6 +5,7 @@
 (()=>{'use strict';
 /* n nombre · c color · h encoge (1 = normal) · w ancho de la casilla (alto 728) · x donde pisa (%) · g gesto de cada pose: ri rie, tb tiembla, no nada · v voz: f tono, o onda, t tamano de la boca (menos = mas grave), r ronquera, p prisa, s cuanto canta, vol volumen */
 const V='?v=1',F={
+potro:{n:'Rey Potro',c:'#b3372b',w:484,x:57,h:.8,g:['','ri','tb',''],v:{f:330,vol:.8,o:'triangle',t:1.34,r:0,p:24,s:5}},
 salitre:{n:'Salitre',c:'#a5482b',w:538,x:58,g:['','','','ri'],v:{f:92,vol:1.7,o:'sawtooth',t:.86,r:.75,p:32,s:2}},
 alba:{n:'Alba',c:'#4a79a8',w:466,x:58,g:['','','',''],v:{f:262,vol:0.7,o:'triangle',t:1.16,r:0,p:32,s:2.5}},
 teo:{n:'Teo',c:'#b5830f',w:504,x:58,g:['','','',''],v:{f:124,o:'sawtooth',t:.9,r:.12,vol:1.3,p:34,s:1.5}},
@@ -18,7 +19,7 @@ rosa:{n:'Rosa',c:'#86324f',w:428,x:58,g:['','','ri',''],v:{f:205,vol:1.15,o:'saw
 const YO={n:'Tú',c:'#c0562b',v:{f:215,o:'triangle',t:1.08,r:0,p:26,s:3}};
 /* que pose lleva cada frase (1 a 4, de izquierda a derecha en la hoja). Una frase que no este aqui usa la 1, o la 2 si lleva exclamacion */
 const PO={
-'La isla no se mueve. Yo tampoco, hasta que aparezca esa llave.':1,'Veinte años con este mapa y no hay quien lo ande.':3,'En la isla hay una corona enterrada. Quien se la ponga, es rey.':3,'Mi mapa va a saltos raros. Veinte años y no hay quien lo ande.':1,'Y vas tú y entras por la puerta andando así.':4,'Veinte años. Y vas tú y lo lees andando.':4,'Yo pongo la barca. El tesoro para mí, la corona para ti.':2,'Solo me falta la llave del candado.':3,'¡Mi llave! Sube, que sopla bueno.':2,'¡Mi llave! Cuando sople bueno, te guardo sitio.':4,'La isla sigue ahí. Paciencia, majestad.':4,'La isla sigue ahí. Paciencia, grumete.':2,
+'La isla no se mueve. Yo tampoco, hasta que aparezca esa llave.':1,'Veinte años con este mapa y no hay quien lo ande.':3,'En la isla hay una corona enterrada. Quien se la ponga, es rey.':3,'Mi mapa va a saltos raros. Veinte años y no hay quien lo ande.':1,'Y vas tú y entras por la puerta andando así.':4,'Veinte años. Y vas tú y lo lees andando.':4,'Yo pongo la barca. El tesoro para mí, la corona para ti.':2,'Solo me falta la llave del candado.':3,'¡Mi llave! Sube, que sopla bueno.':2,'¡Mi llave! Cuando sople bueno, te guardo sitio.':4,'La isla sigue ahí. Paciencia, majestad.':4,'Sopla bueno, majestad. ¿Zarpamos?':2,'Agárrate. Y si ves piedras con cara, tú mira al agua.':3,'Pues ya estamos. Huele igual que hace...':3,'Que huele a isla. Eso.':1,'Serán de un cangrejo.':1,'Un cangrejo grande. Tú síguelas, que yo cuido la barca.':2,'Date prisa. Aquí la marea sube a golpes.':3,'Esa escalera ya estaba. Digo yo. No sé. ¿Por qué me preguntas?':3,'Del mar. El mar trae de todo.':1,'...':3,'Sube tú. Yo tengo que vigilar la barca.':2,'Aquí te espero. Siempre espero.':1,'La isla sigue ahí. Paciencia, grumete.':2,
 'Si parpadea dos veces, es que cena aquí.':3,'Si te vas, vuelve. O al menos manda una luz.':1,'Dijo que volvía antes de la marea. No dijo cuál.':3,'A veces creo que me lo inventé.':1,'¿Le llevas esta carta? Está en el faro.':2,'El puente es curvo. Tú puedes.':2,'¿Que encienda el farolillo? Por fin un plan.':4,'Dos destellos. Existe.':4,
 'Las torres andamos en línea recta, y ese puente es curvo.':2,'Desde aquí se ve todo, menos lo de abajo.':1,'¿De Alba? Dile que encienda su farolillo.':3,'Yo contesto con el faro.':4,'Voy en cuanto pongan el puente recto.':1,
 'Enciendo doce farolas. La del faro no me la dejan.':1,'De noche la ciudad hace menos ruido. Un poco.':3,
@@ -40,7 +41,7 @@ function silaba(ac,out,v,q,k,u,preg){const t=ac.currentTime+.005,d=.085,s=ac.cre
  for(const o of L){o.start(t);o.stop(t+d+.02)}s.onended=()=>e.disconnect()}
 /* ---- imagenes ---- */
 const IM=new Map,ima=u=>{if(!IM.has(u))IM.set(u,new Promise(r=>{const i=new Image();i.onload=()=>(i.decode?i.decode():Promise.resolve()).then(()=>r(i),()=>r(i));i.onerror=()=>{IM.delete(u);r(null)};i.src=u}));return IM.get(u)};
-const DI='ciudad/charlas/',pre=id=>F[id]?Promise.all([ima(DI+id+'.webp'+V),ima(DI+'f-'+id+'.webp'+V)]):Promise.resolve([]);
+const DI='ciudad/charlas/',pre=(id,fo)=>F[id]?Promise.all([ima(DI+id+'.webp'+V),ima(DI+'f-'+(fo||id)+'.webp'+V)]):Promise.resolve([]);
 const CSS=`#cha{position:fixed!important;inset:0;z-index:9000;background:#07060d;overflow:hidden;opacity:0;transition:opacity .2s;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;font-family:Nunito,system-ui,sans-serif}#cha.on{opacity:1}
 #cha .bo{position:absolute;inset:-30px;background-size:cover;background-position:50% 40%;filter:blur(20px) brightness(.45)}
 #cha .es{position:absolute;top:0;bottom:0;left:50%;width:100%;max-width:max(62vh,330px);transform:translateX(-50%);overflow:hidden}
@@ -57,8 +58,9 @@ const CSS=`#cha{position:fixed!important;inset:0;z-index:9000;background:#07060d
 #cha button{position:absolute;z-index:6;top:calc(12px + env(safe-area-inset-top,0px));right:12px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#000a;color:#fff;font:700 .95rem Nunito,system-ui,sans-serif;cursor:pointer}
 @media(prefers-reduced-motion:reduce){#cha *{animation:none!important}}`;
 let abierta=0;
+/* p.fondo cambia el fondo del personaje (Salitre en la playa: 'isla-playa') */
 async function charla({L,yo,snd}){const q0=L.find(l=>F[l[0]&&l[0].id]);if(!q0||abierta)return false;const id=q0[0].id,f=F[id];abierta=1;
- const[im,fo]=await Promise.race([pre(id),new Promise(r=>setTimeout(r,2500,[]))]);if(!im||!fo){abierta=0;return false}
+ const[im,fo]=await Promise.race([pre(id,q0[0].fondo),new Promise(r=>setTimeout(r,2500,[]))]);if(!im||!fo){abierta=0;return false}
  return new Promise(res=>{const R=document.createElement('div'),Q=matchMedia('(prefers-reduced-motion:reduce)').matches;R.id='cha';R.setAttribute('role','dialog');R.setAttribute('aria-label','Charla con '+f.n);
  R.innerHTML=`<style>${CSS}</style><div class="bo"></div><div class="es"><div class="fo"></div><div class="vi"></div><div class="fi el no" style="left:${f.x}%;aspect-ratio:${f.w}/728;--h:${f.h||1};--so:${Math.round(30000/f.w)}%"><div><i></i></div></div><div class="fi tu no" style="aspect-ratio:.72;--so:80%"><div><i></i></div></div><div class="ca" aria-live="polite"><b></b><span></span><s>▼</s></div><button type="button">Saltar</button></div>`;
  const $=s=>R.querySelector(s),u=`url("${fo.src}")`,el=$('.el'),tu=$('.tu'),ei=$('.el i'),ca=$('.ca'),tx=$('.ca span'),nb=$('.ca b');$('.bo').style.backgroundImage=$('.fo').style.backgroundImage=u;ei.style.backgroundImage=`url("${im.src}")`;if(yo)$('.tu i').style.backgroundImage=`url("${yo}")`;else tu.style.display='none';

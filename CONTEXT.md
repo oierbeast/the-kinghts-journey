@@ -1,6 +1,6 @@
 # CONTEXT: The Knight's Journey
 
-**Actualizado el 30-12-2026 (FASE 5B y 5C). Lee solo este archivo para empezar.** `main` lleva campaña, leyenda, sueño y ciudad; la FASE 5B está **solo en la carpeta de Oier, sin subir**. El detalle antiguo (cómo se hizo cada cosa, El Puerto, ideas descartadas) está en `HISTORIAL.md`: ábrelo solo si lo necesitas, y si algo choca, manda este archivo.
+**Actualizado el 30-12-2026 (FASE 5B, 5C y la isla). Lee solo este archivo para empezar.** `main` lleva campaña, leyenda, sueño y ciudad; esta carpeta lleva además su propia FASE 5B y la isla. **Ojo: `main` tiene otra FASE 5B distinta, con los sitios escondidos y las tiendas; no mezclarlas**. El detalle antiguo (cómo se hizo cada cosa, El Puerto, ideas descartadas) está en `HISTORIAL.md`: ábrelo solo si lo necesitas, y si algo choca, manda este archivo.
 
 ## 1. Reglas de Oier
 - Responde en español, corto y directo. Cambia solo lo que pida.
@@ -27,6 +27,10 @@
 | `ciudad/distrito/`, `parque/`, `puerto/`, `oficina/` + `oficina-entrada/` + `oficina-piso/` | las zonas: su `.js`, 4 trozos, `foreground.webp` y `-nav.json` |
 | `ciudad/plaza/` | El Centro. `plaza.js` está GENERADO: se cambia en `editor/herramientas/motor.js` y luego `monta.py` |
 | `ciudad/charlas.js`, `ciudad/charlas/` | charlas de cerca (`CIUCHARLA`): ficha, voz y pose de cada frase de 10 personajes. La abre `habla()` de `hd.js`; sin ficha o sin dibujo, bocadillos. Frase nueva: apuntar su pose en `PO` |
+| `ciudad/casa/` | tu apartamento (`CIUCASA`): se entra por tu portal, con la cama dentro. Desde el paso 5 usa los trozos `tiza-` |
+| `ciudad/isla/viaje.js`, `isla.js` | la animación del viaje (`CIUVIAJE`), el ruido del mar (`CIUOLAS`) y el mapa de La Isla (`CIUISLA`, sitios en `SI`) |
+| `ciudad/playa/playa.js`, `marea.js` | La Playa (`CIUPLAYA`) y su puzle (`CIUMAREA`, prueba: `node editor/herramientas/prueba_marea.js`). `CIUMUESTRA(A,imagen,texto)` enseña un objeto de cerca |
+| `ciudad/selva/selva.js`, `reyes.js` | La Selva de los Reyes Caídos (`CIUSELVA`), su sonido (`CIUGRILLOS`) y el puzle de los reyes de piedra (`CIUREYES`, prueba: `node editor/herramientas/prueba_reyes.js`) |
 | `ciudad/escenas/escenas.js`, `cama.js` | escenas (`CIUESCENA`) y la cama (`CIUCAMA`) |
 | `ciudad/intro/intro.js` | el traveling (`CIUINTRO`) |
 | `ciudad/trozos.js` | los trozos del mapa (`CIUTROZOS`): cuántos hay sale de `CIUH.st`; el botón está en `hd.js`. El 4 es `ciudad/atico/trozo-4.png`, los otros se pintan por código |
@@ -59,7 +63,8 @@ Campaña → última partida → «The End» → se cierran los ojos → **¿seg
 2. **FASE 5B y 5C, hechas, pendientes de «vale».** Los seis puzles están en la historia, con ático, trozos del mapa y `v:2`. Un robot la jugó de 0 a 8 en 390×844 y 1280×800 (solo dio 404 `favicon.ico`); cambiaba de zona directamente, sin metro ni selector, y saltaba las escenas. El mapa no tiene botón en El Centro (no se toca). Textos nuevos y dibujos de los trozos 1, 2, 3 y 5 son propuesta de Claude.
 3. **Tres chapas del Parque sin dibujo:** `flores`, `tiovivo` y `turno`. Las reglas están hechas y comprobadas; falta pintarlas en `dibujos.js`. Hoy no abren nada, y como van en orden, no se pasa de la 2. En `tiovivo` caes y DESPUÉS gira todo contigo encima. En `turno` se toca un caballo y luego la casilla: la jugada es `[desde, hasta]`. El perro del nivel 4 es un emoji provisional.
 4. **Charlas de cerca que faltan:** Vera (está en El Centro) y el Primo (sale en una escena). Poses y fondos hechos, en `editor/s/charlas/`.
-5. **Más adelante:** la isla y el final (mapa, ruta, cuatro fondos y cuatro «reyes» dibujados en `editor/s/charlas/`), niveles de El Puerto, barcos y oleaje en movimiento.
+5. **La isla.** Hecho : desde el paso 8, Salitre te lleva en barca (el viaje entero, solo la primera vez: `d.vio`) → mapa de La Isla → **La Playa** (`d.pl` 0 a 5, `d.mar` niveles de marea). La corbata rota es la primera pista de que Salitre ya vino, con su hermano. → **La Selva** (`d.se` 0 a 5, `d.rk` niveles de los reyes, `d.velas` velas para el altar, `d.si` = Salitre ya sabe lo del pedestal). El Rey Potro te da la primera de las cuatro velas; en el pedestal vacío, Simón (el hermano de Salitre) dejó escrito «espérame en la barca, vuelvo rey». Falta, por orden: Pueblo de los Mil Reyes, río de lava y **el altar** (velas de los cuatro reyes y tres finales). Fondos y reyes dibujados en `editor/s/charlas/`. En Developer: «Viaje a la isla».
+6. **Más adelante:** el final, niveles de El Puerto, barcos y oleaje en movimiento.
 
 **Decisiones pendientes de Oier**
 - **Propuestas de Claude, sin aprobar.** Isla: playa con huellas en L; selva con reyes de piedra (el suelo se hunde donde ya has pisado); pueblo donde todos se creen reyes (colocarlos sin que se ataquen); el naufragio es el barco de Salitre, que ya vino y lo calló; puente y lava que sube una fila cada dos saltos; templo con el Rey Viejo y tres finales (ponértela y ser de piedra, devolverla, enterrarla). Ciudad: apagón con Aurora, pizza de Rafa al ático, maleta de Nico, corona falsa en la grúa de Bruno, despedida de Alba y Teo.

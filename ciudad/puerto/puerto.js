@@ -1,18 +1,18 @@
 /* El Puerto: lo propio de la zona. El motor esta en ciudad/hd.js; alturas y colisiones, en puerto-nav.json. El estado de los recados lo guarda CIUH (ciudad/distrito/distrito.js). */
 (window.CIUZS=window.CIUZS||{}).puerto={nombre:'El Puerto',frases:{}};
 window.CIUPUERTO=o=>{'use strict';const Hh=window.CIUH,on=Hh.on(o),d=Hh.d,st=()=>on?Hh.st:-1;
-const guia=A=>{const s=st();let t='';if(d.carta==='llevando')t='Lleva la carta de Alba al faro';else if(d.carta==='respondido')t='Vuelve con Alba';else if(s===6&&d.carta==='cerrado')t='Teo tiene algo en el faro';else if(s===6)t='Alguien espera junto al ancla';else if(s===7&&!d.llave)t='Busca la llave de la barca entre las cajas de la grúa';else if(s===7)t='Llévale la llave a Salitre, en los pantalanes';A.objetivo(t)};
+const guia=A=>{const s=st();let t='';if(d.carta==='llevando')t='Lleva la carta de Alba al faro';else if(d.carta==='respondido')t='Vuelve con Alba';else if(s===6&&d.carta==='cerrado')t='Teo tiene algo en el faro';else if(s===6)t='Alguien espera junto al ancla';else if(s===7&&!d.llave)t='Busca la llave de la barca entre las cajas de la grúa';else if(s===7)t='Llévale la llave a Salitre, en los pantalanes';else if(s>=8&&!d.pl)t='Salitre te espera en los pantalanes para ir a la isla';A.objetivo(t)};
 const C={nombre:'El Puerto',dir:'ciudad/puerto/',nav:'puerto-nav.json',musica:'puerto',v:'?v=5',alto:170,vecinos:16,intro:[4100,1700],frases:{},
 palomas:[['plaza',2300,1340,5,0],['ciudad',2000,560,4,1],['malecon_bajo',1100,1900,4,2]],piensa:['Huele a sal.','Aquí se respira.','¿Y si me voy?'],
 objeto:{x:1070,y:1470,zona:'patio_grua',ve:()=>!d.llave,coge:A=>{Hh.pon({llave:1});A.dice('Has encontrado una llave oxidada');A.habla([['yo','Una llave oxidada. De un candado de barca.']]);guia(A)}},
 pers:[{id:'alba',x:2280,y:1405,zona:'plaza',alto:92,aviso:()=>d.carta==='sin'||d.carta==='respondido',luz:()=>d.carta==='cerrado',frases:['Si parpadea dos veces, es que cena aquí.','Si te vas, vuelve. O al menos manda una luz.']},
 {id:'teo',x:4238,y:1960,zona:'faro',alto:88,aviso:()=>d.carta==='llevando'||st()===6&&d.carta==='cerrado',frases:['Las torres andamos en línea recta, y ese puente es curvo.','Desde aquí se ve todo, menos lo de abajo.']},
-{id:'salitre',x:872,y:2528,zona:'muelle_oeste',alto:92,aviso:()=>!!d.llave&&!d.entregada||st()===7&&!d.trato,frases:['La isla no se mueve. Yo tampoco, hasta que aparezca esa llave.','Veinte años con este mapa y no hay quien lo ande.']},
+{id:'salitre',x:872,y:2528,zona:'muelle_oeste',alto:92,aviso:()=>!!d.llave&&!d.entregada||st()===7&&!d.trato||st()>=8&&!d.pl,frases:['La isla no se mueve. Yo tampoco, hasta que aparezca esa llave.','Veinte años con este mapa y no hay quien lo ande.']},
 {id:'aurora',x:1420,y:728,zona:'ciudad',alto:88,frases:['Enciendo doce farolas. La del faro no me la dejan.','De noche la ciudad hace menos ruido. Un poco.']},
 {id:'bruno',x:930,y:1480,zona:'patio_grua',alto:94,frases:['Llevo un contenedor colgado desde el martes. No preguntes.','¿Albarán? Sin albarán no hay caballo.']},
 {id:'rosa',x:1420,y:1890,zona:'malecon_bajo',alto:90,frases:['Castañas calientes. Queman, pero consuelan.','Por esa escalera se baja a los pantalanes.']},
 {id:'gato',gato:1,x:1760,y:1360,zona:'plaza',alto:44,frases:['Miau.'],sigue:()=>!d.llave,cam:[[1560,1500,'plaza'],[1420,1545,'plaza'],[1250,1510,'patio_grua'],[1150,1505,'patio_grua']]}],
-puertas:[],
+llega:()=>{const L=window.CIULLEGA;if(L&&L.z==='puerto'){window.CIULLEGA=null;return L}},puertas:[],
 toca(A,p){
  if(p.id==='alba'){if(d.carta==='sin'){A.habla([[p,'Dijo que volvía antes de la marea. No dijo cuál.'],...(st()===6?[[p,'A veces creo que me lo inventé.'],['yo','A mí me pasa con todo un viaje.']]:[]),[p,'¿Le llevas esta carta? Está en el faro.']],()=>{Hh.pon({carta:'llevando'});A.S_.mone&&A.S_.mone();guia(A)});return 1}
   if(d.carta==='llevando'){A.habla([[p,'El puente es curvo. Tú puedes.']]);return 1}
@@ -26,6 +26,8 @@ toca(A,p){
   if(s===7&&!d.trato&&!d.llave){A.habla([...trato,[p,'Solo me falta la llave del candado.']],()=>{Hh.pon({trato:1});guia(A)});return 1}
   if(d.llave&&s===7){A.habla([...(d.trato?[]:trato),[p,'¡Mi llave! Sube, que sopla bueno.']],async()=>{Hh.pon({trato:1,entregada:1,st:8});A.objetivo('');A.ocupa(true);A.S_.ambNo&&A.S_.ambNo();await CIUESCENA('zarpar',{snd:A.S_});if(o.creditos)o.creditos();else A.sale()});return 1}
   if(d.llave&&!d.entregada&&!on){A.habla([[p,'¡Mi llave! Cuando sople bueno, te guardo sitio.']],()=>Hh.pon({entregada:1}));return 1}
+  /* ya has zarpado una vez: la barca lleva a la isla. El viaje entero se ve la primera vez */
+  if(s>=8){A.habla(d.vio?[[p,'Sopla bueno, majestad. ¿Zarpamos?']]:[[p,'Sopla bueno, majestad. ¿Zarpamos?'],[p,'Agárrate. Y si ves piedras con cara, tú mira al agua.']],async()=>{A.ocupa(true);A.S_.ambNo&&A.S_.ambNo();if(!d.vio&&window.CIUVIAJE){await CIUVIAJE({snd:A.S_});Hh.pon({vio:1})}o.irZona('isla',...A.PA(p.x,p.y-60))});return 1}
   if(d.entregada){A.habla([[p,s>=8?'La isla sigue ahí. Paciencia, majestad.':'La isla sigue ahí. Paciencia, grumete.']]);return 1}}},
 entra:guia,vuelve:guia};
 return CIUHD(C,o)};
