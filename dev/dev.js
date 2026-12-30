@@ -93,7 +93,7 @@ const mapa=()=>{const n=va(),T=LEVELS.length,fin=n>T,z=Math.min(6,(n-1)>>2);
 function pinta(){if(!ctx)return;const V=(ctx==='ciudad'?ciudad:mapa)();q(E,'.T small').textContent=V.s;q(E,'.T b').textContent=V.b;const g=q(E,'.G');g.textContent='';g.append('▶ '+V.g[0],el('small',V.g[1]));g.onclick=()=>{if(bus)return;son();V.g[2]()};
  q(E,'.B').replaceChildren(...V.f.filter(Boolean));q(E,'.P').replaceChildren(...V.p.map(([t],i)=>{const b=bot(t,()=>{pes[ctx]=i;pinta();q(E,'.C').scrollTop=0;const s=q(E,'.C .s');s&&s.scrollIntoView({block:'center'})},i===pes[ctx]?'s':'');return b}));const c=q(E,'.C'),y=c.scrollTop;c.replaceChildren(...V.p[pes[ctx]][1]());c.scrollTop=y}
 /* ---- cuando se ve: ni en escenas, ni en charlas, ni con otra ventana abierta ---- */
-const TAPA='#ciret,#cha,#ciesc,#ciuq,#txm,#skm,#ske,.viaje,.cama,.irm,#leyN,#jex,#tnd';
+const TAPA='#ciret,#cha,#ciesc,#ciuq,#txm,#skm,#ske,.viaje,.paso,.cama,.irm,#leyN,#jex,#tnd';
 const mira=()=>{let c='',l=false;if(dev()){const L=$('luna');if(L){l=!!(window.DVGANA&&DVGANA.el===L&&!document.querySelector('.irm'))}else if(!document.querySelector(TAPA)){if(window.CIMAP)c=CIMAP.el.isConnected&&!CIMAP.el.hidden&&!bus?'ciudad':'';else if(mapOn()&&!lvBusy&&!LCH&&!INT&&!going)c='mapa'}}
  q(E,'.L').hidden=!l;if(c!==ctx){ctx=c;if(c&&E.classList.contains('on'))pinta();else E.classList.remove('on')}q(E,'.D').style.display=c?'':'none';E.classList.toggle('sim',!!SET.dv2);E.hidden=!c&&!l};
 q(E,'.L').onclick=()=>{const g=window.DVGANA;window.DVGANA=null;son();g&&g.f()};

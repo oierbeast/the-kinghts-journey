@@ -65,3 +65,38 @@ const cuatro=t=>{const v=W<H,u=su(t/6.4),i=I.lleg,m=cuadro_(i,v?.2+.4*u:.5,.52,H
 const AC=[[uno,5.9],[dos,4.9],[tres,6.2],[cuatro,99]];let k=0,t0=0;const cuadro=ms=>{if(!vivo)return;requestAnimationFrame(cuadro);t0=t0||ms;let t=(ms-t0)/1000;if(t>AC[k][1]&&k<3){k++;t0=ms;t=0}try{if(AC[k][0](t))acaba()}catch(e){console.error(e);acaba()}};
 R.dbg={ve:(n,t)=>{k=n;t0=performance.now()-t*1000}};
 Promise.all(['ciudad','barca','pergamino','t-ciudad','t-isla','rey','llegada'].map(img)).then(([ciudad,barca,perg,tc,ti,rey,lleg])=>{if(!vivo)return;if(![ciudad,barca,perg,tc,ti,rey,lleg].every(Boolean)){acaba();return}I={ciudad,barca,perg,tc,ti,rey,lleg};requestAnimationFrame(cuadro)})})})();
+
+/* Pasar de un sitio de la isla a otro: CIUPASA('playa','selva',{x,y,zona}). Se ve la isla desde arriba, el caballo va a saltos en L de uno a otro y se baja entre la niebla.
+   El mapa nuevo se carga debajo mientras tanto; window.CIUESPERA (lo mira ciuGran, en index.html) lo tiene quieto hasta que acaba. Un toque la adelanta.
+   Los botones de los mapas: CIUPASOS(A,[{t,lado:'d'|'i',si,f}]). Sitio nuevo: apuntarlo en PT. */
+(()=>{'use strict';
+const PT={playa:['La Playa',1235,1390],selva:['La Selva de los Reyes Caídos',690,1190]},su=u=>{u=u<0?0:u>1?1:u;return u*u*(3-2*u)},{min,max,sin,cos,abs,hypot}=Math;
+const im=u=>{const i=new Image();i.src=u;return i},ya=i=>i&&i.complete&&i.naturalWidth;let MAPA=null,YO=null;
+window.CIUPASA=(de,a,L)=>{const M=window.CIMAP;if(!M||document.querySelector('.paso'))return;const D0=PT[de],A0=PT[a],Q=matchMedia('(prefers-reduced-motion:reduce)').matches,S=CIUSON_();M.ocupa();
+ MAPA=MAPA||im('ciudad/isla/mapa.webp?v=1');YO=YO||im('mapa/marble-s.webp');const V=document.createElement('div');V.className='paso';V.style.cssText='position:fixed!important;inset:0;z-index:9020;background:#0c2434;opacity:0;transition:opacity .28s;cursor:pointer;overflow:hidden;touch-action:none';
+ V.innerHTML='<canvas style="position:absolute;inset:0;width:100%;height:100%"></canvas><p style="position:absolute;left:16px;right:16px;bottom:calc(13% + env(safe-area-inset-bottom,0px));margin:0;text-align:center;pointer-events:none;color:#f4ead0;font:700 clamp(25px,6.6vw,42px)/1.1 \'Cormorant Garamond\',Georgia,serif;text-shadow:0 3px 10px #000,0 0 3px #000;opacity:0;transition:opacity .45s"></p>';
+ document.body.appendChild(V);V.offsetWidth;V.style.opacity=1;const cv=V.firstChild,x=cv.getContext('2d'),p=V.lastChild;p.textContent=A0[0];
+ /* la niebla del final */const N=document.createElement('canvas');N.width=N.height=256;{const q=N.getContext('2d');for(let i=0;i<16;i++){const c=70+(i*53)%116,d=70+(i*89)%116,r=34+(i*31)%36,g=q.createRadialGradient(c,d,0,c,d,r);g.addColorStop(0,'rgba(196,212,220,.4)');g.addColorStop(1,'rgba(196,212,220,0)');q.fillStyle=g;q.fillRect(0,0,256,256)}}
+ /* tres eles seguidas: P = los puntos donde se cae */const n=3,P=[0,1,2,3].map(k=>[D0[1]+(A0[1]-D0[1])*k/n,D0[2]+(A0[2]-D0[2])*k/n]),esq=k=>abs(A0[1]-D0[1])>=abs(A0[2]-D0[2])?[P[k+1][0],P[k][1]]:[P[k][0],P[k+1][1]];
+ const T0=.45,TS=.5,TV=T0+n*TS,FIN=Q?.7:TV+.85;let t0=0,T=0,vivo=1,suelta,sale=0,sn=-1,listo=0;window.CIUESPERA=new Promise(r=>{suelta=r});
+ const donde=t=>{const u=(t-T0)/TS;if(u<=0)return[...P[0],0,0];if(u>=n)return[...P[n],0,n];const k=Math.floor(u),v=su((u-k)/.86),e=esq(k),c=v<.6?v/.6:(v-.6)/.4,a=v<.6?P[k]:e,b=v<.6?e:P[k+1];return[a[0]+(b[0]-a[0])*c,a[1]+(b[1]-a[1])*c,sin(Math.PI*min(1,(u-k)/.86)),k+v]};
+ const pinta=t=>{if(!vivo)return;t0=t0||t;T=Q?.4:(t-t0)/1000;const W=innerWidth,H=innerHeight,D=min(2,devicePixelRatio||1);if(cv.width!==Math.round(W*D)||cv.height!==Math.round(H*D)){cv.width=Math.round(W*D);cv.height=Math.round(H*D)}
+  const [a,b,al,he]=donde(T),lejos=min(1.05,W*.72/(abs(A0[1]-D0[1])+260)),cerca=lejos*1.9,z=cerca+(lejos-cerca)*su(T/.75)+(cerca*1.5-lejos)*su((T-TV+.1)/.9),mx=(D0[1]+A0[1])/2,my=(D0[2]+A0[2])/2,f=su(T/.75)*(1-su((T-TV+.2)/.7)),X=a+(mx-a)*f,Y=b+(my-b)*f;
+  x.setTransform(D,0,0,D,0,0);x.fillStyle='#0f2b3b';x.fillRect(0,0,W,H);x.translate(W/2,H*.47);x.scale(z,z);x.translate(-X,-Y);x.imageSmoothingQuality='high';if(ya(MAPA)){x.drawImage(MAPA,0,0);for(const[c,d,e,h,l,m,o,r]of[[0,1752,0,1460,-9,1460,2354,300],[0,0,0,220,-9,-9,2354,230],[0,0,220,0,-9,-9,230,1770],[2336,0,2116,0,2115,-9,230,1770]]){const g=x.createLinearGradient(c,d,e,h);g.addColorStop(0,'#0f2b3b');g.addColorStop(1,'rgba(15,43,59,0)');x.fillStyle=g;x.fillRect(l,m,o,r)}}
+  /* el camino: rayas en L por donde ya ha pasado, y un punto en cada caida */
+  x.lineCap=x.lineJoin='round';const linea=(c,w)=>{x.strokeStyle=c;x.lineWidth=w;x.beginPath();x.moveTo(...P[0]);for(let k=0;k<n&&k<=he;k++){const e=esq(k);if(he>=k+1){x.lineTo(...e);x.lineTo(...P[k+1])}else{const v=he-k;v>.6&&x.lineTo(...e);x.lineTo(a,b)}}x.stroke()};x.setLineDash([20,17]);linea('#120c08b0',15);linea('#ffd76a',8);x.setLineDash([]);
+  for(let k=0;k<=n;k++){const on=he>=k-.02;x.fillStyle='#120c08b0';x.beginPath();x.ellipse(...P[k],17,12,0,0,7);x.fill();x.fillStyle=on?'#ffd76a':'#f4ead077';x.beginPath();x.ellipse(...P[k],11,7.5,0,0,7);x.fill()}
+  {const q=(T*1.1)%1;x.strokeStyle='rgba(255,215,106,'+(1-q)+')';x.lineWidth=5;x.beginPath();x.ellipse(...P[n],20+q*46,14+q*32,0,0,7);x.stroke()}
+  if(ya(YO)){const h=132,w=h*YO.naturalWidth/YO.naturalHeight;x.fillStyle='rgba(5,10,18,'+(.5-.25*al)+')';x.beginPath();x.ellipse(a,b,30-8*al,11-3*al,0,0,7);x.fill();x.drawImage(YO,a-w/2,b-h*.96-al*70,w,h)}
+  /* la niebla se cierra al bajar y se abre sobre el mapa nuevo */
+  x.setTransform(D,0,0,D,0,0);const c=Q?0:su((T-TV)/.75);if(c>0){x.fillStyle='rgba(150,170,182,'+c*c+')';x.fillRect(0,0,W,H);const R=max(W,H);for(let k=0;k<11;k++){const g=k*2.4+T*.25,r=R*(.95-.7*c),s=R*(.7+.25*(k%3));x.globalAlpha=c;x.drawImage(N,W/2+cos(g)*r-s/2,H/2+sin(g)*r*.8-s/2,s,s)}x.globalAlpha=1}
+  if(!Q){const k=T<T0?-1:min(n,Math.floor((T-T0)/TS));if(k!==sn){if(sn>=0)S.cae();if(k<n&&k>=0)S.salto();sn=k}}if(T>.35)p.style.opacity=1;
+  if((t-t0)/1000>=FIN&&!listo){listo=1;suelta()}requestAnimationFrame(pinta)};
+ V.onclick=()=>{if(performance.now()-t0<500||listo)return;t0=min(t0,performance.now()-max(TV,.7)*1000)};
+ const quita=()=>{if(sale)return;sale=1;window.CIUESPERA=null;V.style.pointerEvents='none';V.style.transition='opacity .55s';V.style.opacity=0;setTimeout(()=>{vivo=0;V.remove()},600)};
+ requestAnimationFrame(pinta);window.CIULLEGA=L?{z:a,...L}:null;setTimeout(()=>{if(window.CIMAP){CIMAP.fin();window.CIMAP=null}ciuGran({remove:quita},0,a)},300)};
+window.CIUPASOS=(A,B)=>{A.R.querySelectorAll('.pasa').forEach(e=>e.remove());for(const q of B){if(!q.si)continue;const b=document.createElement('button');b.className='pasa';b.setAttribute('aria-label','Ir a '+q.t);b.innerHTML=q.lado==='d'?'<span></span><i>›</i>':'<i>‹</i><span></span>';b.querySelector('span').textContent=q.t;
+ b.style.cssText='position:absolute;'+(q.lado==='d'?'right:0;border-radius:24px 0 0 24px;border-right:0':'left:0;border-radius:0 24px 24px 0;border-left:0')+';top:46%;z-index:6;display:flex;align-items:center;justify-content:center;gap:7px;width:auto;height:auto;min-height:48px;margin:0;padding:0 13px;border-width:2px;border-style:solid;border-color:#e6c878;background:#0b0d1ce0;color:#f4ead0;font:800 15px/1 Nunito,system-ui,sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent';
+ b.querySelector('i').style.cssText='font:700 27px/1 Georgia,serif;margin-top:-4px;color:#e6c878';b.onclick=e=>{e.stopPropagation();if(!window.CIMAP||CIMAP.dbg.est().ocup)return;A.S_.toca&&A.S_.toca();q.f()};A.R.appendChild(b)}};
+const st=document.createElement('style');st.textContent='#cium.ens .pasa{visibility:hidden}';document.head.appendChild(st);
+})();

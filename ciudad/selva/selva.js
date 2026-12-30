@@ -10,7 +10,8 @@ window.CIUGRILLOS=(S,vol=.1)=>{let vivo=1,sal=null,iv=0;S&&S.voz&&S.voz((ac,out)
  return()=>{vivo=0;clearInterval(iv);if(sal)try{const ac=sal.context;sal.gain.cancelScheduledValues(ac.currentTime);sal.gain.setTargetAtTime(0,ac.currentTime,.2);const s=sal;setTimeout(()=>{try{s.r.stop();s.disconnect()}catch(_){}},1200)}catch(_){}}};
 window.CIUSELVA=o=>{'use strict';const Hh=window.CIUH,d=Hh.d,se=()=>d.se||0,{sin,cos,max,min,abs,PI}=Math;window.CIUREYES&&CIUREYES();
 const TAB=[1217,905],ARCO=[1700,640],PEANA=[1648,1312],LUCES=[2037,389];let calla=null,ocu=0,visto=se()>=5;
-const guia=A=>{const T=[['Busca quién anda detrás de la farola',[735,1054]],['Cruza las losas sin que te cojan',TAB],['Mira el pedestal vacío',PEANA],['Habla con el Rey Potro',[1610,1235]],['Pasa el arco, hacia las luces',LUCES],['',null]][min(5,se())];A.objetivo(T[0]);A.meta(T[1]?{x:T[1][0],y:T[1][1]}:null)};
+const guia=A=>{const T=[['Busca quién anda detrás de la farola',[735,1054]],['Cruza las losas sin que te cojan',TAB],['Mira el pedestal vacío',PEANA],['Habla con el Rey Potro',[1610,1235]],['Pasa el arco, hacia las luces',LUCES],['',null]][min(5,se())];A.objetivo(T[0]);A.meta(T[1]?{x:T[1][0],y:T[1][1]}:null);CIUPASOS(A,[{t:'La Playa',lado:'i',si:1,f:()=>playa(A)}])};
+const playa=A=>{A.ocupa(true);CIUPASA('selva','playa',{x:2110,y:405,zona:'selva'})};
 /* el pedestal de cerca: unas letras rayadas a mano en la piedra */
 const lee=A=>new Promise(r=>{const v=document.createElement('div');v.style.cssText='position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#26302cf2,#05080afa 66%);opacity:0;transition:opacity .25s;cursor:pointer';
  v.innerHTML='<div style="width:min(82vw,460px);padding:clamp(28px,8vw,46px) clamp(22px,6vw,40px);border-radius:26px 34px 22px 30px;background:linear-gradient(160deg,#b9b8ac,#86877e 60%,#6c6e68);border:3px solid #1a1d1c;box-shadow:0 22px 50px #000c,inset 0 3px 0 #dddccf,inset 0 -8px 14px #3a3d3a88;text-align:center;color:#33352f;text-shadow:0 1px 0 #d8d7c9;font:700 clamp(25px,7vw,38px)/1.22 \'Cormorant Garamond\',Georgia,serif;transform:rotate(-1.2deg)">Salitre:<br>espérame en la barca.<br>Vuelvo rey.<p style="margin:16px 0 0;text-align:right;font-size:.8em;font-style:italic">Simón</p></div>';
@@ -53,7 +54,7 @@ pinta(x,T){x.globalCompositeOperation='lighter';
 cada(A){if(!visto&&se()>=4&&A.zona()==='camino'&&A.K.x>1960&&!A.K.ruta.length){visto=true;pueblo(A)}},
 llega(){const L=window.CIULLEGA;if(L&&L.z==='selva'){window.CIULLEGA=null;return L}},
 salir(A){A.ocupa(true);window.CIUDE='selva';o.irZona('isla',...A.PA(A.K.x,A.K.y-60))},
-pisaSalida(A){A.ocupa(true);window.CIULLEGA={z:'playa',x:2110,y:405,zona:'selva'};o.irZona('playa',...A.PA(A.K.x,A.K.y-60))},
+pisaSalida(A){playa(A)},
 fin(){calla&&calla();calla=null},
 entra(A){calla=CIUGRILLOS(A.S_);guia(A)},vuelve(A){if(!calla)calla=CIUGRILLOS(A.S_);guia(A)}};
 return CIUHD(C,o)};
