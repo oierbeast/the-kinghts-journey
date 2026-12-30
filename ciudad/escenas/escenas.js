@@ -28,6 +28,8 @@ calle:async()=>{const[i,...I]=await Promise.all([img(E+'calle'+V),img('ciudad/pe
   x.globalAlpha=1;vin(.6);velo(max(1-t*2.4,(t-8.6)/.5));dice(t<.7?'':t<3?'Todos en la misma dirección.':t<5.4?'Todos al mismo paso.':t<8.3?'Yo ya no sé andar recto.':'');if(sal)ya('s',()=>s_('salto'));if(t>9.1)return 1}},
 /* ---- la oficina: hay que rellenar casillas, y salen en L ---- */
 oficina:async()=>{const[i,pr]=await Promise.all([img(E+'oficina'+V),img('mapa/primo-s.webp')]);if(!i)return null;const X0=694,Y0=326,C=106.6,M=[];let tf=0,la=-1,e=1;
+ /* o.hecho: el formulario ya se ha rellenado en CIURETO('sello'); solo sale el Primo */
+ if(o.hecho){M.push(...[[0,0],[2,1],[1,3],[3,4],[4,2],[3,0]].map(q=>[...q,0]));tf=.01}
  const cel=(a,b)=>[(a-W/2)/e+i.width*.5,(b-H/2)/e+i.height*.545],L=(p,q)=>{const a=abs(p[0]-q[0]),b=abs(p[1]-q[1]);return a*b===2};
  R.addEventListener('pointerdown',ev=>{if(M.length>=6||la<0)return;const[a,b]=cel(ev.clientX,ev.clientY),c=(a-X0)/C-.5,f=(b-Y0)/C-.5;if(c<-1||f<-1||c>5||f>5)return;let m=null,d=9;for(let u=0;u<5;u++)for(let w=0;w<5;w++){if(M.some(q=>q[0]===u&&q[1]===w)||M.length&&!L(M[M.length-1],[u,w]))continue;const g=hypot(u-c,w-f);if(g<d){d=g;m=[u,w,la]}}if(m){M.push(m);s_('cae');if(M.length===6)tf=la}});
  return t=>{la=t;const e0=min(max(W/i.width,H/i.height),W*.94/590);x.setTransform(D,0,0,D,0,0);x.fillStyle='#1b1512';x.fillRect(0,0,W,H);e=fondo(i,.5,.545,1,0,e0);if(e0<max(W/i.width,H/i.height)){e=e0;x.setTransform(D,0,0,D,0,0);x.fillStyle='#1b1512';x.fillRect(0,0,W,H);x.translate(W/2,H/2);x.scale(e,e);x.drawImage(i,-.5*i.width,-.545*i.height)}else e=e0;

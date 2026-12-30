@@ -1,6 +1,6 @@
 # CONTEXT: The Knight's Journey
 
-**Actualizado el 30-12-2026, 01:20. Lee solo este archivo para empezar.** `main` lo lleva todo: campaña, leyenda, sueño y ciudad. El detalle antiguo (cómo se hizo cada cosa, El Puerto, ideas descartadas) está en `HISTORIAL.md`: ábrelo solo si lo necesitas, y si algo choca, manda este archivo.
+**Actualizado el 30-12-2026 (FASE 5B y 5C). Lee solo este archivo para empezar.** `main` lleva campaña, leyenda, sueño y ciudad; la FASE 5B está **solo en la carpeta de Oier, sin subir**. El detalle antiguo (cómo se hizo cada cosa, El Puerto, ideas descartadas) está en `HISTORIAL.md`: ábrelo solo si lo necesitas, y si algo choca, manda este archivo.
 
 ## 1. Reglas de Oier
 - Responde en español, corto y directo. Cambia solo lo que pida.
@@ -13,7 +13,7 @@
 
 ## 2. Dónde está cada cosa
 - **Repo** `oierbeast/the-kinghts-journey`. Ramas: `main` (el juego de ahora) · `main-antiguo` (antes de la ciudad y el sueño, `0d9d29c`) · `ciudad-v2`, `leyenda-y-sueno` y `fase-5` (ya dentro de `main`).
-- **Ordenador de Oier:** `Descargas\KNIGHT JOURNEY\the-kinghts-journey-main` es igual que `main`, pero no es un clon de git. `-prueba` y `-antes-2026-12-29` son copias viejas: no trabajar ahí.
+- **Ordenador de Oier:** `Descargas\KNIGHT JOURNEY\the-kinghts-journey-main` es `main` más la FASE 5B (copia de antes: `-antes-5B`); no es un clon de git. `-prueba` y `-antes-2026-12-29` son copias viejas: no trabajar ahí.
 - **Juego en línea** (artifact de Claude): versión vieja, de otra cuenta y con tope de 512 archivos; el juego tiene unos 700 sin `editor/`. Propuesto a Oier: GitHub Pages desde `main`. Sin activar que se sepa.
 - **Stack:** HTML y JS sin frameworks ni build. three.js r128 por CDN; canvas 2D para mapas y ciudad. Se prueba con Live Server (con doble clic no carga la ciudad).
 
@@ -29,6 +29,8 @@
 | `ciudad/charlas.js`, `ciudad/charlas/` | charlas de cerca (`CIUCHARLA`): ficha, voz y pose de cada frase de 10 personajes. La abre `habla()` de `hd.js`; sin ficha o sin dibujo, bocadillos. Frase nueva: apuntar su pose en `PO` |
 | `ciudad/escenas/escenas.js`, `cama.js` | escenas (`CIUESCENA`) y la cama (`CIUCAMA`) |
 | `ciudad/intro/intro.js` | el traveling (`CIUINTRO`) |
+| `ciudad/trozos.js` | los trozos del mapa (`CIUTROZOS`): cuántos hay sale de `CIUH.st`; el botón está en `hd.js`. El 4 es `ciudad/atico/trozo-4.png`, los otros se pintan por código |
+| `ciudad/atico/` | el ático del Hermano (`CIUATICO`, en `oficina.js`); se sube con el botón 30 del ascensor desde el paso 4 |
 | `ciudad/retos.js` | los puzles (`CIURETO(nombre,nivel,{snd,piel})`, promesa con `true` si se gana) |
 | `ciudad/parque/niveles.js`, `dibujos.js` | reglas y dibujo de las chapas del Parque |
 | `editor/s/<zona>/` + `editor/herramientas/mapa_hd.py` | fuentes de cada mapa: `datos.py` (alturas y choques) y `oclu.py` (transparencia) generan `salida/` |
@@ -54,16 +56,10 @@ Campaña → última partida → «The End» → se cierran los ojos → **¿seg
 
 ## 4. Qué falta, por orden
 1. **Que Oier lo pruebe en un móvil de verdad y escuche el sonido.** Nada de esto se ha probado así: fluidez, tacto, memoria, las canciones y sus bucles, la nana y el despertador.
-2. **FASE 5B · Meter los puzles en la historia** (siguiente trabajo). Pasar los pasos del código a la tabla del punto 5.
-   - `punta` en la puerta de la oficina · `sello` en tu mesa del piso 27 · `jaque` al acabar la película (engancharlo toca `peli()` en `motor.js` y `plaza.js`: es lo único permitido en El Centro) · `mesas` con Eusebio en El Parque · `espejo` en el ático · `faro` con Teo en El Puerto. Solo el nivel fácil es obligatorio.
-   - **El ático** ya tiene mapa y transparencia: copiar `editor/s/atico/salida/` a `ciudad/atico/`, alto 165, Hermano en (1880,775), zona `tarima`. Se sube desde el ascensor de la Oficina en el paso 4.
-   - **Trozos del mapa:** tira pequeña que se abre al tocarla. El 4 está dibujado (`editor/s/atico/trozo-4.png`); faltan los otros cuatro, con el mismo estilo.
-   - Partidas viejas: `v:2` en `tkj_ciudad`, sin tocar nada más.
-   - Eusebio está en El Distrito y en El Parque: quitarlo del primero.
+2. **FASE 5B y 5C, hechas, pendientes de «vale».** Los seis puzles están en la historia, con ático, trozos del mapa y `v:2`. Un robot la jugó de 0 a 8 en 390×844 y 1280×800 (solo dio 404 `favicon.ico`); cambiaba de zona directamente, sin metro ni selector, y saltaba las escenas. El mapa no tiene botón en El Centro (no se toca). Textos nuevos y dibujos de los trozos 1, 2, 3 y 5 son propuesta de Claude.
 3. **Tres chapas del Parque sin dibujo:** `flores`, `tiovivo` y `turno`. Las reglas están hechas y comprobadas; falta pintarlas en `dibujos.js`. Hoy no abren nada, y como van en orden, no se pasa de la 2. En `tiovivo` caes y DESPUÉS gira todo contigo encima. En `turno` se toca un caballo y luego la casilla: la jugada es `[desde, hasta]`. El perro del nivel 4 es un emoji provisional.
-4. **FASE 5C:** jugar la historia de 0 a 8 de forma automática en 390×844 y 1280×800, sin errores ni 404.
-5. **Charlas de cerca que faltan:** Vera (está en El Centro) y el Primo (sale en una escena). Poses y fondos hechos, en `editor/s/charlas/`. El fondo del Hermano es el ático: encaja cuando el ático entre en la historia.
-6. **Más adelante:** la isla y el final (mapa, ruta, cuatro fondos y cuatro «reyes» dibujados en `editor/s/charlas/`), niveles de El Puerto, barcos y oleaje en movimiento.
+4. **Charlas de cerca que faltan:** Vera (está en El Centro) y el Primo (sale en una escena). Poses y fondos hechos, en `editor/s/charlas/`.
+5. **Más adelante:** la isla y el final (mapa, ruta, cuatro fondos y cuatro «reyes» dibujados en `editor/s/charlas/`), niveles de El Puerto, barcos y oleaje en movimiento.
 
 **Decisiones pendientes de Oier**
 - **Propuestas de Claude, sin aprobar.** Isla: playa con huellas en L; selva con reyes de piedra (el suelo se hunde donde ya has pisado); pueblo donde todos se creen reyes (colocarlos sin que se ataquen); el naufragio es el barco de Salitre, que ya vino y lo calló; puente y lava que sube una fila cada dos saltos; templo con el Rey Viejo y tres finales (ponértela y ser de piedra, devolverla, enterrarla). Ciudad: apagón con Aurora, pizza de Rafa al ático, maleta de Nico, corona falsa en la grúa de Bruno, despedida de Alba y Teo.
@@ -73,9 +69,9 @@ Campaña → última partida → «The End» → se cierran los ojos → **¿seg
 - Personajes dibujados y sin usar: Martita, Tino, Nereida y el caballo negro (`editor/s/personajes/nuevos/`).
 
 ## 5. Historia v2: «El mapa de los saltos» (aprobada por Oier, 29-12-2026)
-Es a lo que hay que llegar en la FASE 5B. El borrador anterior está en `HISTORIAL.md`.
+Ya está en el juego. El borrador anterior está en `HISTORIAL.md`.
 
-**Ojo, el código aún usa los pasos viejos** (`CIUH.st`): 0 aún no ha despertado · 1 oficina · 2 cine · 3 tres recuerdos en El Distrito · 4 Hermano · 5 casa · 6 Puerto, Alba y Teo · 7 llave y Salitre · 8 zarpar. El paso 0 → 1 se da solo al despertar, así que Hora punta va en el paso 1, al llegar a la puerta de la oficina.
+**Pasos en el código** (`CIUH.st`): los de la tabla, más 0 = aún no ha despertado; Hora punta sale en el paso 1, en la puerta de la oficina.
 
 **Por qué hay que pasar por todas las zonas.** Hace veinte años Salitre encontró el mapa de la isla de la corona. Para que nadie fuera solo, lo rompió en cinco trozos y los repartió. El mapa está escrito en saltos de L, así que nadie supo leerlo y cada uno acabó usando su trozo para otra cosa. Tú lees las L sin querer. En el borde de cada trozo está dibujado el sitio donde se guarda el siguiente.
 
