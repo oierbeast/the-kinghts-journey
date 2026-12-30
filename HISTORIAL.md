@@ -11,7 +11,7 @@
 - **Dentro de los niveles:** salto de 0,42 a 0,30 s (Galaxia de 0,82 a 0,60; el cine se queda en 0,42 por la melodía) y se recuerda el toque en pleno salto.
 - **Rey Viejo:** en simulación, un jugador cuidadoso ganaba el 43 % y ahora casi siempre; reglas al empezar.
 - **Cine Clásico más fácil** (Oier: «durillos, sobre todo los últimos»): tableros nuevos en 26, 27 y 28, otra salida en el 25; también más suaves el 19 y el 20. Al cambiar un tablero del cine, cambiar también `TRO/TRH/TRC/TR27` (los trucos).
-- **Cine mudo antes de la Película** (`cine/muda.js`, `mudaVer`): cuenta qué ha pasado; sale una vez, tras el 3-2-1.
+- **Cine mudo al llegar a la Película** (`cine/muda.js`, `mudaVer`): cuenta qué ha pasado; sale una vez, **ya dentro del mapa animado**, tras la presentación (`mudaUna`, `SET.muda`). Si se acaba el 28 sin la esfera, `finPide` lo explica, lleva al caballo con Dos Peones y deja una flecha. Poner la esfera en el proyector (`finMapa`) dura la mitad: 4 s.
 - **Nivel 24**: la primera vez, cinemática (`nova/huida.js`, `huiVer`, `SET.hui`); la estrella huye 3 veces y espera arriba; con la supernova ya vista, el nivel va sin estrella.
 - **Tras la Lava**: `guiaShow` manda a la corona del Rey Viejo y, con ella, al observatorio (cartel, el caballo va solo y flecha). El observatorio sigue cerrado sin corona.
 - **Final de los pulpos**: no caben en la nave y echan a uno por la ventana (`luna/nave2.webp`).

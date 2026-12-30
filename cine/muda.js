@@ -1,4 +1,4 @@
-/* Antes de la Película: cine mudo que cuenta qué ha pasado (la estrella estalla, el agujero negro se traga al caballo y cae dentro de una película).
+/* Recién llegado a la Película: cine mudo que cuenta qué ha pasado (la estrella estalla, el agujero negro se traga al caballo y cae dentro de una película).
    MUDA({tone,nz,vib,fin}) -> {el,carga,empieza,pinta(t),DUR}. Un toque lo salta */
 window.MUDA=function(o){
 'use strict';const{sin,cos,PI,min,max,abs,floor,random,hypot,pow}=Math,cl=v=>v<0?0:v>1?1:v,tr=(t,a,b)=>cl((t-a)/(b-a)),sv=k=>k*k*(3-2*k),L=(a,b,k)=>a+(b-a)*k;
@@ -7,7 +7,7 @@ const cv=R.firstChild,g=cv.getContext('2d'),I={},img=(k,u)=>new Promise((ok,no)=
 const carga=Promise.all([img('m','mapa/marble.webp'),img('ca','mapa/marble-caras.webp'),img('t','mapa/toon.webp'),img('e','mapa/estrella.webp'),img('f','mapa/7-cine.webp')]);
 let W=0,H=0,D=1,U=1;const mide=()=>{D=min(1.6,devicePixelRatio||1);W=innerWidth;H=innerHeight;U=min(W/390,H/640);cv.width=W*D;cv.height=H*D};mide();addEventListener('resize',mide);
 // [clase, empieza, acaba]: rotulo, escena, rotulo...
-const G=[['r',0,1.9,['Tu estrella estalló…']],['a',1.9,4.3],['r',4.3,6.2,['…y el agujero negro','se te tragó.']],['b',6.2,8.7],['r',8.7,10.6,['Has caído dentro de una','película antigua.']],['c',10.6,13.5],['r',13.5,15.7,['Para salir de aquí,','llega hasta «Fin».']]],DUR=15.7;
+const G=[['r',0,1.9,['¿Qué ha pasado?','Tu estrella estalló…']],['a',1.9,4.3],['r',4.3,6.2,['…y el agujero negro','se te tragó.']],['b',6.2,8.7],['r',8.7,10.6,['Has caído dentro de una','película antigua.']],['c',10.6,13.5],['r',13.5,15.7,['Para salir de aquí,','llega hasta «Fin».']]],DUR=15.7;
 const cab=(im,n,x,y,h,ro=0,sx=1,sy=1,al=1)=>{const w=h*340/384;g.save();g.globalAlpha=al;g.translate(x,y);g.rotate(ro);g.scale(sx,sy);g.drawImage(im,n*340,0,340,384,-w/2,-h*.97,w,h);g.restore()};
 const cielo=(c0,c1)=>{const z=g.createLinearGradient(0,-H/2,0,H/2);z.addColorStop(0,c0);z.addColorStop(1,c1);g.fillStyle=z;g.fillRect(-W/2,-H/2,W,H)},astros=t=>{for(let i=0;i<70;i++){const x=(sin(i*127.1)*.5)*W,y=(cos(i*311.7)*.5)*H;g.globalAlpha=.35+.5*abs(sin(t*2+i));g.fillStyle='#fff';g.fillRect(x,y,2*U,2*U)}g.globalAlpha=1};
 function rotulo(q,t,L_){g.fillStyle='#0c0c0c';g.fillRect(-W/2,-H/2,W,H);const w=min(W*.9,430*U),h=230*U;g.strokeStyle='#e9e4d6';g.lineWidth=3*U;g.strokeRect(-w/2,-h/2,w,h);g.lineWidth=1.2*U;g.strokeRect(-w/2+9*U,-h/2+9*U,w-18*U,h-18*U);
