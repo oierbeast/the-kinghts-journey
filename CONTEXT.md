@@ -1,6 +1,6 @@
 # CONTEXT: The Knight's Journey
 
-**Actualizado el 30-12-2026, 02:00. Lee solo este archivo para empezar.** `main` lo lleva todo: campaña, leyenda, sueño y ciudad, con la FASE 5B (los puzles en la historia), los seis sitios por los que se anda y las charlas de cerca. El detalle antiguo (cómo se hizo cada cosa, El Puerto, ideas descartadas) está en `HISTORIAL.md`: ábrelo solo si lo necesitas, y si algo choca, manda este archivo.
+**Actualizado el 30-12-2026, 04:20. Lee solo este archivo para empezar.** `main` lo lleva todo: campaña, leyenda, sueño y ciudad, con la FASE 5B (los puzles en la historia), los seis sitios por los que se anda y las charlas de cerca. El detalle antiguo (cómo se hizo cada cosa, El Puerto, ideas descartadas) está en `HISTORIAL.md`: ábrelo solo si lo necesitas, y si algo choca, manda este archivo.
 
 ## 1. Reglas de Oier
 - Responde en español, corto y directo. Cambia solo lo que pida.
@@ -27,6 +27,10 @@
 | `ciudad/distrito/`, `parque/`, `puerto/`, `oficina/` + `oficina-entrada/` + `oficina-piso/` | las zonas: su `.js`, 4 trozos, `foreground.webp` y `-nav.json` |
 | `ciudad/plaza/` | El Centro. `plaza.js` está GENERADO: se cambia en `editor/herramientas/motor.js` y luego `monta.py` |
 | `ciudad/charlas.js`, `ciudad/charlas/` | charlas de cerca (`CIUCHARLA`): sale solo quien te habla, nuestro caballo no aparece (Oier lo pidió); ficha, voz y pose de cada frase de 10 personajes. La abre `habla()` de `hd.js`; sin ficha o sin dibujo, bocadillos. Frase nueva: apuntar su pose en `PO` |
+| `ciudad/plaza/vecinos.js` | charlas de los 21 vecinos de El Centro, Vera y Don Massimo (el chef): ficha, voz, turnos de charla. Dibujos `ciudad/charlas/v<n>.webp` |
+| `ciudad/plaza/cartelera.js`, `ciudad/plaza/cine/` | el cine por dentro: cartelera y películas (4 viñetas cada una). Otra película = 4 imágenes 16:9 y una entrada en `F` |
+| `ciudad/plaza/pizza.js`, `ciudad/plaza/pizza/` | HorsePizza: turno de 5 pedidos, 5 monedas por pizza y hasta 5 de propina. Prueba: `editor/herramientas/prueba_pizza.js` |
+| `ciudad/metro/metro.js` | plano del metro: la M de la esquina en las cuatro zonas y la boca de El Distrito. Señala la estación que toca en la historia |
 | `ciudad/escenas/escenas.js`, `cama.js` | escenas (`CIUESCENA`) y la cama (`CIUCAMA`) |
 | `ciudad/intro/intro.js` | el traveling (`CIUINTRO`) |
 | `ciudad/atico/` | el ático del Hermano (`CIUATICO`, zona `atico`); los `vacio-*` son el mapa con el marco vacío, desde el paso 5 |
@@ -62,8 +66,10 @@ Campaña → última partida → «The End» → se cierran los ojos → **¿seg
    - `monta.py` ya no reproduce el `plaza.js` de ahora: `peli()` se cambió a mano, igual, en `motor.js` y en `plaza.js`. No regenerar sin comparar antes.
 3. **Tres chapas del Parque sin dibujo:** `flores`, `tiovivo` y `turno`. Las reglas están hechas y comprobadas; falta pintarlas en `dibujos.js`. Hoy no abren nada, y como van en orden, no se pasa de la 2. En `tiovivo` caes y DESPUÉS gira todo contigo encima. En `turno` se toca un caballo y luego la casilla: la jugada es `[desde, hasta]`. El perro del nivel 4 es un emoji provisional.
 4. **FASE 5C: HECHA.** Historia de 0 a 8 jugada de forma automática en 390×844 y 1280×800, sin errores ni 404 (saltando las escenas).
-5. **Charlas de cerca que faltan:** Vera (está en El Centro) y el Primo (sale en una escena). Poses y fondos hechos, en `editor/s/charlas/`. También los de los sitios nuevos (Paquita, Paloma, Silvio, Tino, Martita, Nereida, caballo negro), que hoy hablan con bocadillos.
+5. **Charlas de cerca que faltan:** el Primo (sale en una escena; poses y fondo hechos, en `editor/s/charlas/`) y los de los sitios nuevos (Paquita, Paloma, Silvio, Tino, Martita, Nereida, caballo negro), que hoy hablan con bocadillos.
 6. **Más adelante:** la isla y el final (mapa, ruta, cuatro fondos y cuatro «reyes» dibujados en `editor/s/charlas/`), niveles de El Puerto, barcos y oleaje en movimiento.
+
+**Taxi bloqueado (lo pidió Oier):** no lleva a ningún mapa antiguo (Jardín, Lava, Luna, Sabana) hasta que él avise. Para abrirlo: `TXBLO=false` en `index.html`.
 
 **Decisiones pendientes de Oier**
 - **Propuestas de Claude, sin aprobar.** Isla: playa con huellas en L; selva con reyes de piedra (el suelo se hunde donde ya has pisado); pueblo donde todos se creen reyes (colocarlos sin que se ataquen); el naufragio es el barco de Salitre, que ya vino y lo calló; puente y lava que sube una fila cada dos saltos; templo con el Rey Viejo y tres finales (ponértela y ser de piedra, devolverla, enterrarla). Ciudad: apagón con Aurora, pizza de Rafa al ático, maleta de Nico, corona falsa en la grúa de Bruno, despedida de Alba y Teo.

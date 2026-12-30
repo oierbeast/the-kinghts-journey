@@ -3,7 +3,7 @@
    CIUCHARLA({L,snd}) -> promesa: true si se ha visto (o saltado), false si no se pudo abrir. L = [[personaje|'yo',texto,pose?],...]
    Imagenes: ciudad/charlas/<id>.webp (4 poses en fila, la peana en el centro de cada casilla) y f-<id>.webp (fondo). */
 (()=>{'use strict';
-/* n nombre · c color · h encoge (1 = normal) · w ancho de la casilla (alto 728) · x donde pisa (%) · g gesto de cada pose: ri rie, tb tiembla, no nada · v voz: f tono, o onda, t tamano de la boca (menos = mas grave), r ronquera, p prisa, s cuanto canta, vol volumen */
+/* n nombre · c color · h encoge (1 = normal) · w ancho de la casilla (alto 728) · x donde pisa (%) · b fondo compartido (f-<b>.webp; si falta, f-<id>) · g gesto de cada pose: ri rie, tb tiembla, no nada · v voz: f tono, o onda, t tamano de la boca (menos = mas grave), r ronquera, p prisa, s cuanto canta, vol volumen */
 const V='?v=1',F={
 salitre:{n:'Salitre',c:'#a5482b',w:538,x:58,g:['','','','ri'],v:{f:92,vol:1.7,o:'sawtooth',t:.86,r:.75,p:32,s:2}},
 alba:{n:'Alba',c:'#4a79a8',w:466,x:58,g:['','','',''],v:{f:262,vol:0.7,o:'triangle',t:1.16,r:0,p:32,s:2.5}},
@@ -41,7 +41,7 @@ function silaba(ac,out,v,q,k,u,preg){const t=ac.currentTime+.005,d=.085,s=ac.cre
  for(const o of L){o.start(t);o.stop(t+d+.02)}s.onended=()=>e.disconnect()}
 /* ---- imagenes ---- */
 const IM=new Map,ima=u=>{if(!IM.has(u))IM.set(u,new Promise(r=>{const i=new Image();i.onload=()=>(i.decode?i.decode():Promise.resolve()).then(()=>r(i),()=>r(i));i.onerror=()=>{IM.delete(u);r(null)};i.src=u}));return IM.get(u)};
-const DI='ciudad/charlas/',pre=id=>F[id]?Promise.all([ima(DI+id+'.webp'+V),ima(DI+'f-'+id+'.webp'+V)]):Promise.resolve([]);
+const DI='ciudad/charlas/',pre=id=>F[id]?Promise.all([ima(DI+id+'.webp'+V),ima(DI+'f-'+(F[id].b||id)+'.webp'+V)]):Promise.resolve([]);
 const CSS=`#cha{position:fixed!important;inset:0;z-index:9000;background:#07060d;overflow:hidden;opacity:0;transition:opacity .2s;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;font-family:Nunito,system-ui,sans-serif}#cha.on{opacity:1}
 #cha .bo{position:absolute;inset:-30px;background-size:cover;background-position:50% 40%;filter:blur(20px) brightness(.45)}
 #cha .es{position:absolute;top:0;bottom:0;left:50%;width:100%;max-width:max(62vh,330px);transform:translateX(-50%);overflow:hidden}

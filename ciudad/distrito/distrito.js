@@ -33,7 +33,7 @@ pers:[{id:'nico',x:2225,y:1082,zona:'plaza_norte',alto:78,frases:['Por debajo de
 llega:()=>{const L=window.CIULLEGA;if(L&&L.z==='distrito'){window.CIULLEGA=null;return L}},
 puertas:[...RES.map(q=>({r:q.r,x:q.x,y:q.y,f:A=>{if(rec(q.k))A.habla(q.t,()=>resto(A,q.k));else A.habla([['yo',q.n]])}})),
 {r:[835,1850,1005,2160],x:908,y:2035,f:casa},{r:[4000,1790,4235,2110],x:4110,y:2085,f:torre},
-{r:[1670,2180,2005,2436],x:2035,y:2335,f:A=>{A.ocupa(true);o.irZona({2:'centro',3:'parque'}[st()]||'puerto',...A.PA(1840,2320))}},
+{r:[1670,2180,2005,2436],x:2035,y:2335,f:A=>CIUMETRO.abre('distrito',{o,snd:A.S_,ocupa:v=>A.ocupa(v)})},
 /* el hotel, el cafe y la relojeria: se entra andando (ciudad/sitios/lugares.js) */
 {r:[2090,820,2200,1000],x:2150,y:1020,f:A=>CIULUGARES.dentro(o,'hotel',A)},{r:[1345,1735,1445,1900],x:1425,y:1950,f:A=>CIULUGARES.dentro(o,'relojeria',A)},
 {r:[510,2110,690,2270],x:600,y:2300,f:A=>CIULUGARES.dentro(o,'cafe',A)},{r:[2540,880,2680,1040],x:2610,y:1065,f:A=>A.habla([['yo','Cerrado. Vuelven el lunes. Todos volvemos el lunes.']])}],
