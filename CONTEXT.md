@@ -127,10 +127,8 @@ Está hecha. El borrador anterior está en `HISTORIAL.md`.
 ## 6. Puzles de la ciudad (diseño; soluciones comprobadas por ordenador)
 Ninguno es de rellenar figuras. Todos: solo te mueves en L; se tocan las casillas; botón Reintentar; sin límite de tiempo; tres niveles por zona como mucho (fácil, medio, difícil) y **solo el fácil es obligatorio** para la historia. Casillas como (columna, fila) desde arriba a la izquierda, empezando en 0. Las soluciones son para las pruebas, no para enseñarlas.
 
-1. **Hora punta (Distrito).** Tablero 6×7. Sales de (2,6) y llegas a la puerta de la oficina, (2,0) o (3,0). En las filas 1 a 5 hay oficinistas: **por cada salto tuyo, cada fila avanza una casilla** en su dirección (al salir por un lado entra por el otro). No puedes caer donde vaya a haber uno. Enseñar con una flecha hacia dónde va cada fila.
-   - Fácil, 4 saltos: f1 ← [0,2,3], f2 ← [0,3], f3 → [2,4,5], f4 → [0,2,4], f5 ← [0,1,2]. Solución (2,6)(4,5)(5,3)(4,1)(2,0).
-   - Medio, 6 saltos: f1 → [0,1,2], f2 ← [0,3,5], f3 → [0,4,5], f4 → [0,2,5], f5 ← [3,4,5].
-   - Difícil, 8 saltos: f1 → [4,5], f2 ← [1,2,4], f3 ← [1,2,3], f4 ← [0,2,4], f5 → [0,3].
+1. **Hora punta (Distrito).** Tablero 5×6. Coges el café, el maletín y la tarjeta (en cualquier orden) y se abre la puerta (2,0). La gente está quieta y no se pisa; no se puede fallar. Sustituye al de las filas que avanzaban: Oier dijo que no se entendía nada. No volver a él.
+   - Fácil 7 saltos (2,5)(3,3)(2,1)(4,2)(3,4)(2,2)(0,1)(2,0), medio 9, difícil 11. Tableros en `ciudad/retos.js`.
 2. **Formulario 27-B (Oficina).** Hoja de 5×5 con números. Sella 6 casillas en L, sin repetir, empezando en la de arriba a la izquierda, y que **sumen 27**. Filas: `2 2 5 7 3` / `3 1 1 3 1` / `7 1 0 5 2` / `4 8 3 2 7` / `2 3 1 7 6`. Solución única: (0,0)(2,1)(1,3)(3,4)(4,2)(3,0). Reutiliza la escena `oficina` (sellos, Primo).
 3. **Jaque al Rey (El Centro, al acabar la película).** Tablero de ajedrez de verdad. **Solo mueves tu caballo** y no puedes caer en casillas atacadas por las negras. Ganas al dar jaque mate (mate ahogado). Posición en FEN sin tu caballo:
    - Fácil, 4 saltos: `6rk/6pp/8/8/8/8/8/K7`, sales de a2: a2 c1 d3 e5 f7.

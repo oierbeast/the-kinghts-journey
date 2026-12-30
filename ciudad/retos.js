@@ -3,21 +3,18 @@
    Casillas [columna, fila] desde arriba a la izquierda, empezando en 0. */
 (()=>{const L=[[1,2],[2,1],[2,-1],[1,-2],[-1,-2],[-2,-1],[-2,1],[-1,2]];
 const igual=(a,b)=>a[0]===b[0]&&a[1]===b[1],mod=(a,n)=>(a%n+n)%n;
-/* ---- Hora punta: en las filas 1 a 5 los oficinistas avanzan una casilla por cada salto tuyo ---- */
-const punta={ancho:6,alto:7,sale:[2,6],puertas:[[2,0],[3,0]],
- niveles:{facil:[[-1,[0,2,3]],[-1,[0,3]],[1,[2,4,5]],[1,[0,2,4]],[-1,[0,1,2]]],
-  medio:[[1,[0,1,2]],[-1,[0,3,5]],[1,[0,4,5]],[1,[0,2,5]],[-1,[3,4,5]]],
-  dificil:[[1,[4,5]],[-1,[1,2,4]],[-1,[1,2,3]],[-1,[0,2,4]],[1,[0,3]]]},
- /* donde estan los de la fila f (1..5) despues de t saltos */
- fila(n,f,t){const[d,c]=this.niveles[n][f-1];return c.map(x=>mod(x+d*t,this.ancho))},
- hay(n,x,f,t){return f>=1&&f<=5&&this.fila(n,f,t).includes(x)},
- inicio(){return{p:this.sale,t:0}},
- /* casillas a las que llega un salto desde s (ocupada o no) */
- saltos(s){return L.map(([a,b])=>[s.p[0]+a,s.p[1]+b]).filter(([x,y])=>x>=0&&y>=0&&x<this.ancho&&y<this.alto)},
- puede(n,s,q){return this.saltos(s).some(c=>igual(c,q))&&!this.hay(n,q[0],q[1],s.t+1)},
- mueve(n,s,q){return{p:q,t:s.t+1}},
- gana(n,s){return this.puertas.some(q=>igual(q,s.p))},
- clave:s=>s.p+'|'+s.t%6};
+/* ---- Hora punta: coge tus cosas (c cafe, m maletin, t tarjeta) y entra por la puerta (P). La gente (#) esta quieta y no se pisa. No se puede fallar ---- */
+const punta={ancho:5,alto:6,
+ niveles:{facil:['#.P#.','c#...','#...m','#....','...t#','..S#.'],medio:['.#P#.','.....','...m#','..#.t','c##..','.#S##'],dificil:['..P##','..#.m','c...#','##.#.','#.t..','#.S.#']},
+ n:'facil',casa(q){const f=this.niveles[this.n][q[1]];return f&&f[q[0]]||'#'},
+ busca(c){const l=[];this.niveles[this.n].forEach((f,y)=>[...f].forEach((k,x)=>{if(k===c)l.push([x,y])}));return l},
+ inicio(n){this.n=n||'facil';return{p:this.busca('S')[0],t:0,c:''}},
+ /* la puerta solo se abre con las tres cosas */
+ saltos(s){return L.map(([a,b])=>[s.p[0]+a,s.p[1]+b]).filter(q=>{const k=this.casa(q);return k!=='#'&&(k!=='P'||s.c.length===3)})},
+ puede(n,s,q){return this.saltos(s).some(c=>igual(c,q))},
+ mueve(n,s,q){const k=this.casa(q);return{p:q,t:s.t+1,c:'cmt'.includes(k)&&!s.c.includes(k)?[...s.c,k].sort().join(''):s.c}},
+ gana(n,s){return this.casa(s.p)==='P'},
+ clave:s=>s.p+s.c};
 /* ---- Jaque al Rey: ajedrez; solo mueves tu caballo, no puedes caer donde atacan las negras y ganas al dar mate ---- */
 const casilla=a=>[a.charCodeAt(0)-97,8-+a[1]];
 const lee=fen=>{const M={};fen.split('/').forEach((f,y)=>{let x=0;for(const c of f)if(/\d/.test(c))x+=+c;else M[x+++','+y]=c});return M};
@@ -104,7 +101,7 @@ window.CIURETO=(nombre,nivel='facil',op={})=>new Promise(fin=>{'use strict';
 /* los niveles de El Parque: reglas en ciudad/parque/niveles.js y dibujo en ciudad/parque/dibujos.js */
 const PQ=(window.CIUPARQUEN||{})[nombre],DB=PQ&&(window.CIUPARQUED||{})[nombre],G=DB?PQ:R[nombre];if(!G){fin(false);return}
 const {atacada}=R.jaque,{min,max,abs,sin,floor,round,PI,random:rnd}=Math,S=op.snd||{},son=k=>{try{S[k]&&S[k]()}catch(_){}};
-const cine=nombre==='jaque',mesa=nombre==='mesas',FRASE={punta:'Cuando tú saltas, ellos avanzan.',jaque:'Da jaque al rey sin ponerte a tiro.',sello:'Seis sellos en L que sumen 27.',mesas:'Juegas con blancas: da mate.',espejo:'Él salta como tu reflejo. Llegad a la vez.',faro:'Que no te pille el haz: coge la llave y ve a la barca.'}[nombre]||G.frase;
+const cine=nombre==='jaque',mesa=nombre==='mesas',FRASE={punta:'Coge tus cosas y entra en la oficina.',jaque:'Da jaque al rey sin ponerte a tiro.',sello:'Seis sellos en L que sumen 27.',mesas:'Juegas con blancas: da mate.',espejo:'Él salta como tu reflejo. Llegad a la vez.',faro:'Que no te pille el haz: coge la llave y ve a la barca.'}[nombre]||G.frase;
 const FONDO={jaque:'#060606',mesas:'#1f2a17',sello:'#1b1512',espejo:'#0e1a22',faro:'#04101f'}[nombre]||(DB&&DB.fondo)||'#14161d';
 const V=document.createElement('div');V.id='ciret';V.style.cssText='position:fixed;inset:0;z-index:9100;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:'+FONDO;
 const EX=window.CIUEX,IN=EX.I[nombre]||{t:'',m:()=>FRASE,p:[]},LIB=['sello','jaque','nenufares','marea','reyes'].includes(nombre),RED='position:absolute;top:calc(12px + env(safe-area-inset-top,0px));width:46px;height:46px;border-radius:50%;background:#0a0a0ae0;border:1px solid #e6c878;color:#f0d794;padding:0;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;';
@@ -124,7 +121,7 @@ const mide=()=>{W=innerWidth;H=innerHeight;D=min(2,devicePixelRatio||1);cv.width
 const centro=p=>[X0+(p[0]+.5)*C,Y0+(p[1]+.5)*C];
 const falla=()=>{if(++fallos>=3)boton('pista').style.display=''};
 const otra=()=>{s=nuevo();SEL=null;anim=aviso=pista=null};
-const gana_=()=>{ganado=T||.001;try{localStorage.setItem('tkj_exp_'+nombre,1)}catch(_){}boton('ayuda').style.visibility='hidden';son('mone');boton('otra').style.visibility=boton('salir').style.visibility=boton('pista').style.visibility='hidden';setTimeout(()=>acaba(true),2300)};
+const gana_=()=>{ganado=T||.001;try{localStorage.setItem('tkj_exp_'+(nombre==='punta'?'punta2':nombre),1)}catch(_){}boton('ayuda').style.visibility='hidden';son('mone');boton('otra').style.visibility=boton('salir').style.visibility=boton('pista').style.visibility='hidden';setTimeout(()=>acaba(true),2300)};
 const acaba=v=>{if(!vivo)return;vivo=false;removeEventListener('resize',mide);removeEventListener('keydown',tec,true);V.style.transition='opacity .35s';V.style.opacity=0;setTimeout(()=>{V.remove();fin(v)},360)};
 const tec=e=>{if(e.key==='Escape'){e.stopPropagation();const c=V.querySelector('#cexp');c&&c.cierra?c.cierra():acaba(false)}};addEventListener('keydown',tec,true);
 boton('salir').onclick=()=>acaba(false);boton('ayuda').onclick=()=>{if(!ganado)EX.abre(V,nombre,yo,son)};if(boton('gana'))boton('gana').onclick=()=>{son('mone');acaba(true)};boton('otra').onclick=()=>{if(ganado||anim)return;if(s.t)falla();otra();son('toca')};
@@ -163,20 +160,15 @@ function gesto(){ /* la primera vez: un dedo que hace la L y toca */
  x.strokeStyle=nombre==='sello'?'rgba(120,30,25,.7)':'rgba(255,255,255,.85)';x.lineWidth=C*.08;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(...centro(s.p));if(v>.66)x.lineTo(...l);x.lineTo(a,b);x.stroke()}
  const k=u>.7?1-sin((u-.7)/.3*PI)*.2:1;x.save();x.translate(a,b);x.scale(k*C/60,k*C/60);x.fillStyle='#fff';x.strokeStyle='#15101f';x.lineWidth=3;x.beginPath();x.roundRect(-7,0,14,34,7);x.roundRect(-7,20,32,30,11);x.fill();x.stroke();x.beginPath();x.roundRect(-6,4,12,30,6);x.fill();x.restore();
  if(u>.72){x.strokeStyle='rgba(255,255,255,'+(1-u)*3+')';x.lineWidth=3;x.beginPath();x.arc(a,b,C*(u-.72)*2,0,7);x.stroke()}}
-/* ---- Hora punta: un paso de peatones visto desde arriba ---- */
-function punta(u){const an=C*G.ancho;
- escena();tabla();
- /* la puerta giratoria de la oficina */
- for(const p of G.puertas){const a=X0+p[0]*C,g=x.createLinearGradient(0,Y0,0,Y0+C);g.addColorStop(0,'#ffe9a8');g.addColorStop(1,'#d49a32');x.fillStyle=g;x.beginPath();x.roundRect(a+C*.06,Y0+C*.04,C*.88,C*.92,[C*.4,C*.4,4,4]);x.fill();x.strokeStyle='#5a3d0e';x.lineWidth=C*.06;x.stroke();x.beginPath();x.moveTo(a+C/2,Y0+C*.14);x.lineTo(a+C/2,Y0+C*.96);x.moveTo(a+C*.12,Y0+C*.55);x.lineTo(a+C*.88,Y0+C*.55);x.stroke()}
- /* flechas: hacia donde va cada fila */
- marcas();const n=G.niveles[nivel];for(let f=1;f<=5;f++){const d=n[f-1][0],cy=Y0+(f+.5)*C,mv=(T*1.4)%1;x.strokeStyle='#ffc93c';x.lineWidth=max(3,C*.09);x.lineCap=x.lineJoin='round';for(let k=0;k<G.ancho;k++)for(const j of[0]){const cx=X0+(k+.5+d*(mv-.5)*.5)*C;x.globalAlpha=.3+.6*sin(mv*PI);x.beginPath();x.moveTo(cx-d*C*.08,cy-C*.13+C*.3);x.lineTo(cx+d*C*.08,cy+C*.3);x.lineTo(cx-d*C*.08,cy+C*.13+C*.3);x.stroke()}x.globalAlpha=1}
- /* oficinistas: se deslizan una casilla mientras tu saltas; por un lado salen y por el otro entran */
- x.save();x.beginPath();x.rect(X0,Y0-C,an,C*(G.alto+1));x.clip();const h=ganado?0:u;
- const filas=[];for(let f=1;f<=5;f++){const d=n[f-1][0];for(const c of G.fila(nivel,f,s.t)){let q=c+d*h;for(const e of[-G.ancho,0,G.ancho])filas.push([f,q+e])}}
- const pon=f=>{for(const[g,q]of filas)if(g===f&&q>-1&&q<G.ancho){const[a,b]=centro([q,f]);figura(ofi,a,b-abs(sin(u*PI*2))*C*.05,C*.98)}};
- const p=anim?lpos(anim.a,anim.b,u):s.p,yy=round(p[1]);for(let f=0;f<=6;f++){pon(f);if(f===yy){const[a,b]=centro(p);figura(yo,a,b-(anim?sin(u*PI)*C*.7:0),C*1.18)}}
- x.restore();
- if(aviso){const[a,b]=centro(aviso.q);x.font='900 '+round(C*.6)+'px Nunito,system-ui,sans-serif';x.textAlign='center';x.fillStyle='#ff5240';x.strokeStyle='#fff';x.lineWidth=5;x.strokeText('¡Ay!',a,b-C*.5);x.fillText('¡Ay!',a,b-C*.5)}}
+/* ---- Hora punta: la acera de la oficina ---- */
+function punta(u){escena();tabla();marcas();const lista3=s.c.length===3,F=[];
+ for(let j=0;j<G.alto;j++)for(let i=0;i<G.ancho;i++){const k=G.casa([i,j]),[a,b]=centro([i,j]);
+  if(k==='P'){if(lista3){const g=x.createRadialGradient(a,b,0,a,b,C);g.addColorStop(0,'rgba(255,224,120,'+(.7+.2*sin(T*4))+')');g.addColorStop(1,'rgba(255,210,90,0)');x.fillStyle=g;x.fillRect(a-C,b-C,C*2,C*2)}EX.cosa(x,'puerta',a,b,C,T);if(!lista3){/* cerrada */x.fillStyle='rgba(20,18,44,.55)';x.beginPath();x.roundRect(a-C*.4,b-C*.46,C*.8,C*.92,[C*.38,C*.38,2,2]);x.fill();EX.cosa(x,'candado',a,b+C*.06,C,T)}}
+  if(k==='#')F.push([j,()=>figura(ofi,a,b-abs(sin(T*1.6+i*2+j))*C*.02,C*1.12)]);
+  if('cmt'.includes(k)&&!s.c.includes(k))F.push([j-.1,()=>{const g=x.createRadialGradient(a,b,0,a,b,C*.62);g.addColorStop(0,'rgba(255,220,120,.55)');g.addColorStop(1,'rgba(255,210,90,0)');x.fillStyle=g;x.fillRect(a-C*.6,b-C*.6,C*1.2,C*1.2);EX.cosa(x,{c:'cafe',m:'maletin',t:'tarjeta'}[k],a,b+sin(T*2.4+i)*C*.03,C,T)}])}
+ const p=anim?lpos(anim.a,anim.b,u):s.p;F.push([p[1]+.05,()=>{const[a,b]=centro(p);figura(yo,a,b-(anim?sin(u*PI)*C*.7:0),C*1.18)}]);F.sort((a,b)=>a[0]-b[0]).forEach(f=>f[1]());
+ /* lo que llevas, debajo del tablero */
+ const y=Y0+C*G.alto+C*.62;x.fillStyle='rgba(11,13,28,.88)';x.strokeStyle='#e6c878';x.lineWidth=1.5;x.beginPath();x.roundRect(W/2-C*1.5,y-C*.42,C*3,C*.84,C*.3);x.fill();x.stroke();'cmt'.split('').forEach((k,i)=>{const a=W/2+(i-1)*C*.95,ya=s.c.includes(k);x.globalAlpha=ya?1:.28;EX.cosa(x,{c:'cafe',m:'maletin',t:'tarjeta'}[k],a,y,C*.72,0);x.globalAlpha=1;if(ya){x.strokeStyle='#8ff0a8';x.lineWidth=C*.08;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(a+C*.12,y+C*.18);x.lineTo(a+C*.2,y+C*.27);x.lineTo(a+C*.36,y+C*.06);x.stroke()}})}
 /* ---- Jaque al Rey: la pantalla del cine, en blanco y negro ---- */
 const PIEZA={k:'♚',r:'♜',b:'♝',p:'♟',n:'♞',q:'♛',K:'♚'};
 function jaqueD(u){const an=C*8,par=.93+.07*sin(T*31)*sin(T*7.3);
@@ -252,9 +244,9 @@ function cuadro(t){if(!vivo)return;t0=t0||t;T=(t-t0)/1000;let u=0;
  x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);const sh=tiembla&&T-tiembla<.3?sin(T*80)*5:0;x.translate(sh,0);
  if(DB)DB.pinta({escena,tabla,EX,SEL,x,C,X0,Y0,W,H,T,s,anim,u,G,nivel,centro,figura,yo,lpos,marcas,aviso,ganado,previa});else if(cine)jaqueD(u);else if(nombre==='sello')sello();else if(mesa)piedra(u);else if(nombre==='espejo')cristal(u);else if(nombre==='faro')agua(u);else punta(u);
  metas();dice();gesto();
- if(ganado&&!cine&&!mesa&&nombre!=='sello'){const q=min(1,(T-ganado)*1.5);x.fillStyle='rgba(255,226,140,'+.35*q*(.7+.3*sin(T*9))+')';x.fillRect(X0,Y0,C*G.ancho,C*(nombre==='punta'?1:G.alto));for(let k=0;k<24;k++){const a=k*.79,r=(T-ganado)*C*(1.2+(k%4)*.5),[cx,cy]=centro(s.p||[(G.ancho-1)/2,(G.alto-1)/2]);x.fillStyle=['#ffd84a','#fff3c4','#7ee0a0'][k%3];x.globalAlpha=max(0,1-(T-ganado)/1.6);x.fillRect(cx+Math.cos(a)*r,cy+sin(a)*r*.7,C*.1,C*.1)}x.globalAlpha=1}
+ if(ganado&&!cine&&!mesa&&nombre!=='sello'){const q=min(1,(T-ganado)*1.5);x.fillStyle='rgba(255,226,140,'+.35*q*(.7+.3*sin(T*9))+')';x.fillRect(X0,Y0,C*G.ancho,C*G.alto);for(let k=0;k<24;k++){const a=k*.79,r=(T-ganado)*C*(1.2+(k%4)*.5),[cx,cy]=centro(s.p||[(G.ancho-1)/2,(G.alto-1)/2]);x.fillStyle=['#ffd84a','#fff3c4','#7ee0a0'][k%3];x.globalAlpha=max(0,1-(T-ganado)/1.6);x.fillRect(cx+Math.cos(a)*r,cy+sin(a)*r*.7,C*.1,C*.1)}x.globalAlpha=1}
  requestAnimationFrame(cuadro)}
 requestAnimationFrame(cuadro);
-{let ya=0;try{ya=localStorage.getItem('tkj_exp_'+nombre)}catch(_){}if(!ya&&!op.sinex)EX.abre(V,nombre,yo,son)}
+{let ya=0;try{ya=localStorage.getItem('tkj_exp_'+(nombre==='punta'?'punta2':nombre))}catch(_){}if(!ya&&!op.sinex)EX.abre(V,nombre,yo,son)}
 V.dbg={estado:()=>s,celda:centro,est:()=>({p:s.p,t:s.t,fallos,ganado:!!ganado,anim:!!anim||!!aviso,C,pista,M:s.M,en:s.en}),busca:()=>busca(G,nivel,s)}});
 })();

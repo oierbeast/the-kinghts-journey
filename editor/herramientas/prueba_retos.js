@@ -2,7 +2,7 @@
 const R=require('../../ciudad/retos.js');
 const c=a=>R.jaque.casilla(a),P=(...l)=>l,J=l=>l.split(' ').map(c);
 const APUNTADO=[
- ['punta','facil',4,P([2,6],[4,5],[5,3],[4,1],[2,0])],['punta','medio',6],['punta','dificil',8],
+ ['punta','facil',7,P([2,5],[3,3],[2,1],[4,2],[3,4],[2,2],[0,1],[2,0])],['punta','medio',9],['punta','dificil',11],
  ['jaque','facil',4,J('a2 c1 d3 e5 f7')],['jaque','medio',6,J('a2 c1 b3 d2 f3 g5 f7')],['jaque','dificil',8,J('b1 d2 f1 e3 d1 b2 d3 e5 f7')]];
 let mal=0;for(const[k,n,saltos,sol]of APUNTADO){const G=R[k],m=R.busca(G,n,G.inicio(n));let v='';
  if(sol){let s=G.inicio(n),ok=R.igual(s.p,sol[0]);for(const q of sol.slice(1)){ok=ok&&G.puede(n,s,q);if(ok)s=G.mueve(n,s,q)}ok=ok&&G.gana(n,s);v=', apuntada '+(ok?'VALE':'NO VALE');if(!ok)mal++}

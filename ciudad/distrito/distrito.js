@@ -20,8 +20,8 @@ const resto=(A,k)=>{if(!rec(k))return;Hh.pon({resto:{...Hh.d.resto,[k]:1}});A.S_
 /* tu portal: dentro esta tu apartamento (ciudad/casa/casa.js), con la cama. Al salir se vuelve a esta acera */
 const casa=A=>{A.ocupa(true);A.S_.edif&&A.S_.edif();o.irZona('casa',...A.PA(908,2000))};
 /* la puerta giratoria: dentro esta la Oficina (ciudad/oficina/oficina.js); al salir se vuelve a este mismo sitio */
-const torre=async A=>{/* para llegar a la puerta hay que cruzar la hora punta */
- if(st()===1&&!Hh.d.punta){A.ocupa(true);const g=await Hh.reto('punta',A.S_);A.ocupa(false);if(!g){A.habla([['yo','Es hora punta. No hay quien entre.']]);return}Hh.pon({punta:1})}
+const torre=async A=>{/* para entrar hay que coger tus cosas entre la gente (puzle punta) */
+ if(st()===1&&!Hh.d.punta){A.ocupa(true);const g=await Hh.reto('punta',A.S_);A.ocupa(false);if(!g){A.habla([['yo','Sin mis cosas no me dejan entrar.']]);return}Hh.pon({punta:1})}
  window.CIUPUERTA_OFI={x:A.K.x,y:A.K.y,zona:A.zona()};A.ocupa(true);o.irZona('ofent',...A.PA(4110,1950))};
 let luz=0;
 /* de dia en los pasos 0 y 1; mismo json */
