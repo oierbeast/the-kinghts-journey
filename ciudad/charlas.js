@@ -1,6 +1,6 @@
-/* Charlas de cerca: fondo propio, el personaje con cuatro poses, tu caballo delante y una voz de balbuceo distinta para cada uno.
+/* Charlas de cerca: fondo propio, el personaje con cuatro poses y una voz de balbuceo distinta para cada uno.
    La abre habla() de ciudad/hd.js si alguno de los que hablan tiene ficha aqui; si no la tiene, o su dibujo no carga, siguen los bocadillos de siempre.
-   CIUCHARLA({L,yo,snd}) -> promesa: true si se ha visto (o saltado), false si no se pudo abrir. L = [[personaje|'yo',texto,pose?],...]
+   CIUCHARLA({L,snd}) -> promesa: true si se ha visto (o saltado), false si no se pudo abrir. L = [[personaje|'yo',texto,pose?],...]
    Imagenes: ciudad/charlas/<id>.webp (4 poses en fila, la peana en el centro de cada casilla) y f-<id>.webp (fondo). */
 (()=>{'use strict';
 /* n nombre · c color · h encoge (1 = normal) · w ancho de la casilla (alto 728) · x donde pisa (%) · g gesto de cada pose: ri rie, tb tiembla, no nada · v voz: f tono, o onda, t tamano de la boca (menos = mas grave), r ronquera, p prisa, s cuanto canta, vol volumen */
@@ -49,7 +49,7 @@ const CSS=`#cha{position:fixed!important;inset:0;z-index:9000;background:#07060d
 #cha .vi{position:absolute;inset:0;background:linear-gradient(#0000 55%,#05040cb0);pointer-events:none}
 #cha .fi{position:absolute;transform-origin:50% 100%;transform:translateX(-50%);transition:filter .22s}#cha .fi::before{content:"";position:absolute;left:50%;bottom:-2.5%;width:var(--so);height:8%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,#000d,#0008 60%,#0000)}
 #cha .fi div,#cha .fi i{position:absolute;inset:0;transform-origin:50% 100%;background-repeat:no-repeat}#cha .fi>div{animation:chR 3.1s ease-in-out infinite}@keyframes chR{50%{transform:scale(1.006,.986)}}
-#cha .el{bottom:20%;height:min(calc(54%*var(--h)),calc(122vw*var(--h)));z-index:2}#cha .el i{background-size:400% 100%}#cha .tu{left:17%;bottom:16.5%;height:min(27%,60vw);z-index:3}#cha .tu i{background-size:contain;background-position:50% 100%}
+#cha .el{bottom:20%;height:min(calc(54%*var(--h)),calc(122vw*var(--h)));z-index:2}#cha .el i{background-size:400% 100%}
 #cha .fi.no{filter:brightness(.62) saturate(.85)}#cha .ha i{animation:chH .3s ease-in-out infinite}@keyframes chH{50%{transform:scale(1.012,.978)}}
 #cha .ri i{animation:chJ .2s ease-in-out infinite}@keyframes chJ{0%{transform:rotate(-.7deg)}50%{transform:translateY(-1.6%) rotate(.9deg)}to{transform:rotate(-.7deg)}}#cha .tb i{animation:chT .11s linear infinite}@keyframes chT{0%{transform:translateX(-.5%)}50%{transform:translateX(.5%)}to{transform:translateX(-.5%)}}
 #cha .ca{position:absolute;z-index:5;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));min-height:108px;box-sizing:border-box;padding:22px 18px 24px;border-radius:16px;background:#fdf6e2;border:3px solid #3a2a1c;box-shadow:0 5px 0 #0007,inset 0 0 0 3px #e7c878;color:#2b2118;text-shadow:none;font:700 1.12rem/1.36 Nunito,system-ui,sans-serif;text-align:left}
@@ -58,19 +58,19 @@ const CSS=`#cha{position:fixed!important;inset:0;z-index:9000;background:#07060d
 #cha button{position:absolute;z-index:6;top:calc(12px + env(safe-area-inset-top,0px));right:12px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#000a;color:#fff;font:700 .95rem Nunito,system-ui,sans-serif;cursor:pointer}
 @media(prefers-reduced-motion:reduce){#cha *{animation:none!important}}`;
 let abierta=0;
-async function charla({L,yo,snd}){const q0=L.find(l=>F[l[0]&&l[0].id]);if(!q0||abierta)return false;const id=q0[0].id,f=F[id];abierta=1;
+async function charla({L,snd}){const q0=L.find(l=>F[l[0]&&l[0].id]);if(!q0||abierta)return false;const id=q0[0].id,f=F[id];abierta=1;
  const[im,fo]=await Promise.race([pre(id),new Promise(r=>setTimeout(r,2500,[]))]);if(!im||!fo){abierta=0;return false}
  return new Promise(res=>{const R=document.createElement('div'),Q=matchMedia('(prefers-reduced-motion:reduce)').matches;R.id='cha';R.setAttribute('role','dialog');R.setAttribute('aria-label','Charla con '+f.n);
- R.innerHTML=`<style>${CSS}</style><div class="bo"></div><div class="es"><div class="fo"></div><div class="vi"></div><div class="fi el no" style="left:${f.x}%;aspect-ratio:${f.w}/728;--h:${f.h||1};--so:${Math.round(30000/f.w)}%"><div><i></i></div></div><div class="fi tu no" style="aspect-ratio:.72;--so:80%"><div><i></i></div></div><div class="ca" aria-live="polite"><b></b><span></span><s>▼</s></div><button type="button">Saltar</button></div>`;
- const $=s=>R.querySelector(s),u=`url("${fo.src}")`,el=$('.el'),tu=$('.tu'),ei=$('.el i'),ca=$('.ca'),tx=$('.ca span'),nb=$('.ca b');$('.bo').style.backgroundImage=$('.fo').style.backgroundImage=u;ei.style.backgroundImage=`url("${im.src}")`;if(yo)$('.tu i').style.backgroundImage=`url("${yo}")`;else tu.style.display='none';
- let k=-1,n=0,txt='',v=null,ult=0,sil=0,rel=0,quien=null,po=-1,fin=0,t0=performance.now();
+ R.innerHTML=`<style>${CSS}</style><div class="bo"></div><div class="es"><div class="fo"></div><div class="vi"></div><div class="fi el no" style="left:${f.x}%;aspect-ratio:${f.w}/728;--h:${f.h||1};--so:${Math.round(30000/f.w)}%"><div><i></i></div></div><div class="ca" aria-live="polite"><b></b><span></span><s>▼</s></div><button type="button">Saltar</button></div>`;
+ const $=s=>R.querySelector(s),u=`url("${fo.src}")`,el=$('.el'),ei=$('.el i'),ca=$('.ca'),tx=$('.ca span'),nb=$('.ca b');$('.bo').style.backgroundImage=$('.fo').style.backgroundImage=u;ei.style.backgroundImage=`url("${im.src}")`;
+ let k=-1,n=0,txt='',v=null,ult=0,sil=0,rel=0,po=-1,fin=0,t0=performance.now();
  const bota=(e,a)=>{!Q&&e.firstChild.animate([{transform:'none'},{transform:`scale(${1+a},${1-a*1.3})`,offset:.25},{transform:`translateY(-${a*55}%) scale(${1-a*.5},${1+a*.7})`,offset:.55},{transform:'none'}],{duration:300,easing:'ease-out'})};
  const pinta=()=>{tx.textContent=txt.slice(0,n);const r=document.createElement('u');r.textContent=txt.slice(n);tx.appendChild(r)};
  const acaba=()=>{if(fin)return;fin=1;clearInterval(rel);removeEventListener('keydown',tec,true);R.classList.remove('on');setTimeout(()=>{R.remove();abierta=0;res(true)},200)};
- const calla=()=>{clearInterval(rel);rel=0;n=txt.length;pinta();ca.classList.add('ya');el.classList.remove('ha');tu.classList.remove('ha')};
- const sig=()=>{if(++k>=L.length)return acaba();const[q,t,p]=L[k],y=q==='yo',d=y?YO:f,e=y?tu:el;txt=t;n=0;v=d.v;sil=ult=0;nb.textContent=d.n;nb.style.background=d.c;ca.className='ca'+(y?' yo':'');el.classList.toggle('no',y);tu.classList.toggle('no',!y);
+ const calla=()=>{clearInterval(rel);rel=0;n=txt.length;pinta();ca.classList.add('ya');el.classList.remove('ha')};
+ const sig=()=>{if(++k>=L.length)return acaba();const[q,t,p]=L[k],y=q==='yo',d=y?YO:f;txt=t;n=0;v=d.v;sil=ult=0;nb.textContent=d.n;nb.style.background=d.c;ca.className='ca'+(y?' yo':'');el.classList.toggle('no',y);el.classList.toggle('ha',!y);
   if(!y){const z=pose(t,p);if(z!==po){po=z;ei.style.backgroundPosition=z/3*100+'% 0';el.classList.remove('ri','tb');f.g[z]&&el.classList.add(f.g[z])}}
-  if(quien!==e||!y)bota(e,y?.05:.045);quien=e;e.classList.add('ha');const preg=/\?$/.test(t);pinta();let esp=0;
+  if(!y)bota(el,.045);const preg=/\?$/.test(t);pinta();let esp=0;
   rel=setInterval(()=>{if(esp>0){esp--;return}const c=txt[n++];pinta();if(n>=txt.length){calla();return}if('.,;:?!'.includes(c))esp=c===','?4:7;
    const a=c.toLowerCase(),w=VO[a]?a:LISA[a];if(w){const T=performance.now();if(T-ult>66){ult=T;const s=sil++,u=n/txt.length;snd&&snd.voz&&snd.voz((A,o)=>silaba(A,o,v,w,s,u,preg))}}},v.p)};
  const toca=e=>{if(performance.now()-t0<200||fin)return;if(rel)calla();else sig()};
