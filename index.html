@@ -2411,15 +2411,15 @@ async function finMapa(){lvBusy=true;LCH=true;const P=lvPan(),g=$('lvGrid'),b=do
 function finEscena(d,previa){const R=document.createElement('div');R.id='luna';R.style.background='transparent';let M=null,puesto=0;
  const monta=()=>{if(puesto)return;puesto=1;const to=tone;tone=()=>{};try{if(previa){NEWLV=0;renderLevels()}else{LCH=false;lvPan().style.overflow='';finGana()}}finally{tone=to}caballoOculto();const t=$('tele');if(t&&!previa)t.style.opacity=0;lvBusy=true;LCH=true},
  fin=()=>{monta();M&&M.quita();M=null;window.FINM=null;R.remove();musSync();if(previa){finLlega();lvBusy=false;LCH=false}else finCae()},
- /* la primera vez, los ojos se cierran sobre «The End»: el Jardin se prepara debajo, ya en negro, y no se ve hasta seguir soñando */
- ojos=()=>{if(previa||SET.prg||MRM()){fin();return}SET.prg=1;store();suenoVer(barAvisa,()=>{monta();M&&M.quita();M=null;window.FINM=null;R.remove();const t=$('tele');if(t)t.style.opacity=1;finLlega()})},
+ /* la primera vez, ya en el Jardin, da unos saltos y se desmaya (desmayoVer) */
+ ojos=()=>{if(previa||SET.prg||MRM()){fin();return}/* en las escenas, siempre el Principal */const sk=SKIN;SKIN='marble';monta();const k=document.querySelector('.lvk img');if(k)k.src=MSR().S;M&&M.quita();M=null;window.FINM=null;R.remove();musSync();finCae(()=>desmayoVer(sk))},
  mal=e=>{console.error(e);d&&d.remove();monta();R.remove();const t=$('tele');if(t)t.style.opacity=1;finLlega();lvBusy=false;LCH=false};
  if(!previa&&!SET.prg)sueCarga().catch(()=>{});
- finCarga().then(()=>{document.body.appendChild(R);musSync();M=window.FINALC({raiz:R,ac,out:OUT,snd:!!SET.sound,mus:SET.music!==false,piel:finPiel(),monta,fin:ojos,ojos:!previa&&!SET.prg&&!MRM()});window.FINM=M;return M.carga}).then(()=>{d&&d.remove();irisM(innerWidth/2,innerHeight/2,1);M.empieza()}).catch(mal)}
+ finCarga().then(()=>{document.body.appendChild(R);musSync();M=window.FINALC({raiz:R,ac,out:OUT,snd:!!SET.sound,mus:SET.music!==false,piel:finPiel(),monta,fin:ojos});window.FINM=M;return M.carga}).then(()=>{d&&d.remove();irisM(innerWidth/2,innerHeight/2,1);M.empieza()}).catch(mal)}
 // el caballo de siempre; el Dibujo se queda en su mundo, asi que quien lleve al Dibujo sale de marmol
 const finPiel=()=>PRIN(lunaPiel);
 // ya en el Jardin: cae del cielo dando vueltas y detras cae la tele
-function finCae(){const kk=document.querySelector('.lvk'),im=kk&&kk.querySelector('img'),t=$('tele'),fin=()=>{lvBusy=false;LCH=false;musSync()};if(!kk||!mapOn()){if(t)t.style.opacity=1;finLlega();fin();return}
+function finCae(tras){const kk=document.querySelector('.lvk'),im=kk&&kk.querySelector('img'),t=$('tele'),fin=()=>{if(tras){tras();return}lvBusy=false;LCH=false;musSync()};if(!kk||!mapOn()){if(t)t.style.opacity=1;finLlega();fin();return}
  const at=LV_POS[0],H=lvPan().clientHeight;kk.style.left=at[0]+'%';kk.style.top=at[1]+'%';kk.style.opacity=1;kk.style.zIndex=9;im.style.transformOrigin='50% 60%';try{tone(1500,240,.75,.1,'sine')}catch(_){}
  const pum=(e,n)=>{try{tone(130,44,.3,.32,'sine');nz(.25,700,160,.22)}catch(_){}SET.vib&&navigator.vibrate&&navigator.vibrate(n);const r=e.getBoundingClientRect(),g=$('lvGrid').getBoundingClientRect();for(let j=0;j<9;j++){const p=document.createElement('span'),a=j/9*6.283,s=r.width*.13;p.style.cssText='position:absolute;z-index:5;pointer-events:none;border-radius:50%;background:#f6f1dc;width:'+s+'px;height:'+s+'px;left:'+(r.left+r.width/2-g.left-s/2)+'px;top:'+(r.bottom-g.top-s)+'px';$('lvGrid').appendChild(p);p.animate([{transform:'none',opacity:.9},{transform:'translate('+Math.cos(a)*r.width*.7+'px,'+(Math.sin(a)*r.width*.2-8)+'px) scale(1.7)',opacity:0}],{duration:520,easing:'ease-out'}).onfinish=()=>p.remove()}};
  kk.animate([{transform:'translateY('+-H*.8+'px)'},{transform:'none'}],{duration:780,easing:'cubic-bezier(.5,0,.9,.6)'});im.animate([{transform:'rotate(-900deg) scale(.8)'},{transform:'rotate(0) scale(1)'}],{duration:780,easing:'linear'}).onfinish=()=>{im.style.transformOrigin='50% 100%';pum(im,40);im.animate([{transform:'scale(1.35,.6)'},{transform:'scale(.86,1.18)'},{transform:'scale(1.06,.95)'},{transform:'none'}],{duration:480});
@@ -4164,9 +4164,16 @@ let CIUAB=null;function ciuAmb(on){if(CIUAB){const q=CIUAB;CIUAB=null;clearInter
 
 // --- El sueño: al ganar la ultima partida se pregunta si seguir soñando o despertar (cine/sueno.js). Los creditos van al final de la ciudad, tras zarpar.
 // Al despertar se abre El Distrito y queda SET.desp=1. window.CIUDES es una promesa que se cumple cuando se abren los ojos, ya en tu cama
-let SUES=null;const sueCarga=()=>SUES||(SUES=Promise.all([ciuUno('cine/sueno.js?v=5'),window.LEYENDA?0:ciuUno('inicio/leyenda.js?v=2')]).then(()=>window.LEYENDA.letra&&window.LEYENDA.letra()).catch(e=>{SUES=null;throw e}));
-function suenoVer(cb,negro){let ab=()=>{};const cerrado=()=>{const n=negro;negro=null;n&&n()};lvBusy=LCH=true;hidePrev();audio();const suelta=()=>{LCH=lvBusy=false;musSync()};
- sueCarga().then(()=>{ciugCarga().catch(()=>{});window.SUENO({ac,out:OUT,snd:!!SET.sound,vib:SET.vib,musica:musSync,cerrado,empieza:()=>ab(),sigue:()=>{suelta();renderLevels();cb&&cb()},
+// La primera vez, tras el final: unos saltos por el Jardin, el mundo se deshace, se desmaya y en negro sale la pregunta (cine/desmayo.js). sk = la skin que llevaba
+async function desmayoVer(sk,previa){let D=null;const dev=()=>{if(sk!==undefined){SKIN=sk;sk=undefined}};lvBusy=LCH=true;const P=lvPan();P.style.overflow='hidden';
+ const pide=(m,k)=>{if(!previa){SET.prg=1;store()}suenoVer(barAvisa,()=>{dev();D&&D.quita()},m,k)};
+ try{await Promise.all([sueCarga(),ciuUno('cine/desmayo.js?v=1')]);if(!mapOn())throw 0;const salta=n=>new Promise(r=>lvHop(n,r));await finEsp(350);for(const n of[1,2]){await salta(n);await finEsp(130)}lvBusy=LCH=true;await finEsp(500);
+  window.MUSD=4.5;const l=document.createElement('i');l.id='luna';l.style.cssText='width:0;height:0;background:none';document.body.appendChild(l);musSync();setTimeout(()=>{window.MUSD=0},400);
+  D=window.DESMAYO({tone,nz,vib:n=>{SET.vib&&navigator.vibrate&&navigator.vibrate(n)},voz:n=>{const f=n===1?[150,132]:[150,140,158,176,150,122];f.forEach((q,i)=>{tone(q,q*.86,.13,.13,'sawtooth',i*.13);tone(q*2.02,q*1.8,.1,.05,'triangle',i*.13)})},fin:()=>{l.remove();pide(1,1)}});window.DESM=D}
+ catch(e){e&&console.error(e);D&&D.quita();P.style.overflow='';dev();document.querySelectorAll('i#luna').forEach(e=>e.remove());pide()}}
+let SUES=null;const sueCarga=()=>SUES||(SUES=Promise.all([ciuUno('cine/sueno.js?v=6'),window.LEYENDA?0:ciuUno('inicio/leyenda.js?v=2')]).then(()=>window.LEYENDA.letra&&window.LEYENDA.letra()).catch(e=>{SUES=null;throw e}));
+function suenoVer(cb,negro,de,pie){let vu=null;let ab=()=>{};const cerrado=()=>{const n=negro;negro=null;n&&n()};lvBusy=LCH=true;hidePrev();audio();const suelta=()=>{LCH=lvBusy=false;musSync()};
+ sueCarga().then(()=>{ciugCarga().catch(()=>{});window.SUENO({ac,out:OUT,snd:!!SET.sound,vib:SET.vib,musica:musSync,cerrado,negro:de,empieza:()=>ab(),antes:pie?()=>{renderLevels();lvBusy=LCH=true;vu=window.DESMAYO.vuelve({tone})}:0,sigue:()=>{(vu||Promise.resolve()).then(()=>{lvPan().style.overflow='';suelta();if(!vu)renderLevels();cb&&cb()})},
   despierta:listo=>{let ya=0;const fin=ok=>{if(ya)return;ya=1;if(!ok){SET.desp=0;store();suelta();window.CIUDES=null}listo()};SET.desp=1;store();window.CIUDES=new Promise(r=>{ab=r});ciuGran(null,()=>fin(1),'distrito');setTimeout(()=>fin(!!window.CIMAP),16000)}});musSync()}).catch(e=>{console.error(e);cerrado();suelta();cb&&cb()})}
 // despierto y desde el menu: a la ciudad. Si se cerro el juego antes de empezar la historia, a El Distrito, que la empieza
 function ciuSigue(){if(lvBusy)return;audio();let s=1;try{const q=JSON.parse(localStorage.getItem('tkj_ciudad')||'{}');s=q.v===2&&q.st||0}catch(_){}lvBusy=LCH=true;irisM(innerWidth/2,innerHeight/2,0,d=>{renderLevels();setTab('tabLevels');ciuGran(d,0,s?'':'distrito')})}
@@ -5637,7 +5644,7 @@ function musStart(tr){
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+(tr==='taxi'?.35:MUSX===tr?3.6:tr==='play'?2.2:1.4));src.connect(g).connect(musDuck());src.start();musSrc=src;musG=g;musTrack=tr}catch(e){}
 }
 function musStop(fast){
- const src=musSrc,g=musG,D=fast?.25:window.TXMUS?.3:MUSX?3.2:.8;musSrc=musG=null;musTrack='';if(!src)return;
+ const src=musSrc,g=musG,D=fast?.25:window.MUSD?window.MUSD:window.TXMUS?.3:MUSX?3.2:.8;musSrc=musG=null;musTrack='';if(!src)return;
  try{const t=ac.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+D)}catch(e){}
  setTimeout(()=>{try{src.stop()}catch(_){}},D*1000+100);
 }
@@ -5750,7 +5757,7 @@ let efr=0;
 })(last);
 d3Boot();
 </script>
-<script src="dev/dev.js?v=7"></script>
+<script src="dev/dev.js?v=8"></script>
 </body>
 </html>
 

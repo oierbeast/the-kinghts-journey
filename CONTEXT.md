@@ -55,8 +55,8 @@
 Al cambiar un `.js` de la ciudad, sube su `?v=` en `index.html`.
 
 ## 3. Cómo va el juego ahora
-Campaña → última partida → «The End» → se cierran los ojos → **¿seguir soñando o despertar?**
-- **Seguir soñando:** se abren los ojos en el Jardín. La luna del Jardín (`#lunaB`) repite la pregunta.
+Campaña → última partida → «The End» → la película se quema y el caballo cae en el Jardín → dos saltos → **el desmayo** (`cine/desmayo.js`, `desmayoVer`; solo la primera vez, `SET.prg`): se apaga la música, suena un despertador lejos, se van los colores y las cosas, el mapa se cae a trozos, «Tengo sueño…», cae de lado, parpadea y en negro una voz dice «Eh. Despierta.» → «¿Y si todo fue un sueño?» → **¿seguir soñando o despertar?** Se puede saltar. Lo pidió Oier: antes la pregunta salía de golpe.
+- **Seguir soñando:** se abren los ojos en el Jardín. La primera vez vuelve casilla a casilla y el caballo se levanta (`DESMAYO.vuelve`). La luna del Jardín (`#lunaB`) repite la pregunta.
 - **Despertar:** se abren en tu cama → despertador → traveling → negro → El Distrito de día, y empieza la historia → … → zarpar con Salitre → **créditos** → La Ciudad.
 - **Dormir:** despierto, en la cama de tu apartamento (tu portal de El Distrito), «Dormir» o «Salir». Se cierran los ojos y se abren en el Jardín. En el paso 5 no se puede dormir.
 - **Despierto** (`SET.desp=1`): Campaña abre la ciudad (`ciuSigue`); el atrás de La Ciudad dice «Solo se vuelve durmiendo», con «Menú principal» (`ciuQueda`); los taxis no llevan al sueño.

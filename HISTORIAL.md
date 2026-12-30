@@ -19,6 +19,7 @@
 - **Pingüinos e iglú en 2D**: `mapa/s-pingu.webp` (ahora 336×384 por dibujo), `mapa/s-iglu.webp` y `jefes/pinguinos.webp`; hojas en `editor/s/pinguinos/`, recorte con `recorta_pinguinos.py`.
 - **Intro del Rey Viejo**: el rey y las torres quedan detrás de la barandilla (`inicio/ley-reja.webp`, capa con transparencia, `reja()` en `leyenda.js`); las torres empiezan con la espada en alto.
 - **Los pulpos de la luna, en 2D**: `luna/pulpo.webp`, `rey.webp` y el platillo de `cosas.webp` ya no son 3D; tampoco Laika (más sencilla) ni los trastos del circo. Hojas en `editor/s/luna/`, recorte con `recorta_luna.py`.
+- **El desmayo** (31-12-2026): escena nueva entre el final y la pregunta del sueño, para que no salga de repente. Developer: Escenas → «El desmayo».
 - **Hora punta cambiado** (Oier: «no se entiende nada»): ya no se mueven las filas; se cogen tres cosas y se abre la puerta.
 - **Niveles de la ciudad** (Oier: «mejor explicados, con el estilo del primer juego y más claro a dónde ir»): tarjeta de explicación, losas azules y fondo pintado en los puzles; papel, película, nenúfares, playa y selva guardan su dibujo. Hechos los tres que faltaban en El Parque: `flores`, `tiovivo` y `turno`. Guía nueva (`ciudad/guia.js`) en vez del cartelito. Los tableros y las soluciones no han cambiado.
 - **El Faraón** (primero en el lago del Desierto; Oier lo quiso en el lago helado de la Nieve, rompiendo el hielo), las 8 caras nuevas del Principal, el Principal como único en escenas, jefes y ciudad, la tienda bloqueada y la música de los niveles de 0,1 a 0,3.

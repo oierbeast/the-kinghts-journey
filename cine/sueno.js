@@ -24,13 +24,14 @@ const corona=(g,x,y,s,al,ro)=>{g.save();g.globalAlpha=al;g.translate(x,y);g.rota
 const tinte=(im,c)=>{const k=document.createElement('canvas');k.width=340;k.height=384;const g=k.getContext('2d');g.drawImage(im,9*340,0,340,384,0,0,340,384);g.globalCompositeOperation='source-in';g.fillStyle=c;g.fillRect(0,0,340,384);return k};
 let IM=null;const imgs=()=>IM||(IM=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok({o:i,n:tinte(i,'#070816'),r:tinte(i,'#ffd27a')});i.onerror=()=>{IM=null;no()};i.src='mapa/marble.webp'}));
 window.SUENO=function(o){
+ /* o.negro: ya venimos de negro (cine/desmayo.js): sin cerrar los ojos, y la pregunta sale poco a poco. o.antes(): justo antes de abrir los ojos si se sigue soñando */
  pon();const S=son(o),R=document.createElement('div');R.id='luna';R.className='sue';R.setAttribute('role','dialog');R.setAttribute('aria-label','¿Quieres seguir soñando o quieres despertar?');
  R.innerHTML='<div class="tx" aria-live="polite"></div><div class="bt"></div>';const m=lienzo(R),TX=R.querySelector('.tx'),BT=R.querySelector('.bt');let vivo=1,t0=0,raf=0,im=null,car=0,apagada=0,nota=0,hold=0,fase=0,ev=[];
  const luego=(f,ms)=>{const i=setTimeout(()=>vivo&&f(),ms);ev.push(i)};
  imgs().then(q=>{im=q}).catch(()=>{});
  const NT=[523,659,784,659,880,784,659,587,523,659,784,1047,880,784,659,0];
- const pinta=n=>{if(!vivo)return;raf=requestAnimationFrame(pinta);if(!t0)t0=n;const t=(n-t0)/1000,{g,W,H}=m,U=min(W/390,H/760),en=sv(tr(t,.05,.8)),ap=apagada?sale(tr(n,apagada,apagada+350)):0;
-  if(!fase&&t>.6+nota*.62){const f=NT[nota++%16];if(f)S.caja(f)}
+ const pinta=n=>{if(!vivo)return;raf=requestAnimationFrame(pinta);if(!t0)t0=n;const t=(n-t0)/1000,{g,W,H}=m,U=min(W/390,H/760),en=sv(o.negro?tr(t,2.6,5.4):tr(t,.05,.8)),ap=apagada?sale(tr(n,apagada,apagada+350)):0;
+  if(!fase&&t>(o.negro?3:.6)+nota*.62){const f=NT[nota++%16];if(f)S.caja(f)}
   if(hold){car=min(1,(n-hold)/1200);const b=BT.querySelector('.s i');b&&(b.style.transform='scaleX('+car+')');if(car>=1){hold=0;despierta();}}else if(car&&fase<2){car=max(0,car-.04);const b=BT.querySelector('.s i');b&&(b.style.transform='scaleX('+car+')')}
   g.fillStyle='#04040a';g.fillRect(0,0,W,H);const lu=en*(1-ap)*(1-car*.45*(1+sin(t*31)*.5)),cx=W/2,yS=H*.7,cy=H*.435+sin(t*1.5)*7*U,s=104*U;
   for(let i=0;i<54;i++){g.fillStyle=`rgba(200,214,255,${.5*en*(1-ap)*(.45+.55*sin(t*1.6+i*2.1))})`;g.beginPath();g.arc(az(i)*W,az(i+90)*H*.62,(.7+az(i+180))*U,0,7);g.fill()}
@@ -44,17 +45,20 @@ window.SUENO=function(o){
  const di=(L,p)=>{TX.innerHTML=L.map(x=>'<span>'+x+'</span>').join('');[...TX.children].forEach((e,i)=>luego(()=>e.classList.add('on'),p[i]))};
  const boton=(t,c,f)=>{const b=document.createElement('button');b.type='button';if(c)b.className=c;b.innerHTML='<i></i><b>'+t+'</b>';if(f)b.onclick=f;return b};
  const muestra=ms=>{BT.classList.remove('on');luego(()=>BT.classList.add('on'),ms)};
+ /* sin prisa: primero la duda, sola; luego la pregunta y al final los botones */
+ const duda=()=>{fase=4;di(['¿Y si todo fue un sueño?'],[600]);luego(()=>{TX.style.opacity=0},3500);luego(()=>{TX.style.opacity='';pregunta(0)},4100)};
  const pregunta=q=>{fase=0;car=0;hold=0;di(['¿Quieres seguir soñando…','…o quieres despertar?'],q?[60,400]:[350,1000]);BT.replaceChildren(boton('Seguir soñando','',sigue),boton('Despertar','s',aviso));muestra(q?700:1500)};
  const aviso=()=>{if(fase)return;fase=1;S.caja(392,.09);di(['Recuerda:','<small>cuando despiertes, solo volverás aquí si te duermes.</small>'],[60,450]);
   const b=boton('Mantén pulsado para despertar','s'),on=e=>{if(fase!==1||hold)return;e.preventDefault();hold=performance.now()-car*1200},off=()=>{hold=0};b.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave','blur'].forEach(k=>b.addEventListener(k,off));b.addEventListener('contextmenu',e=>e.preventDefault());
   b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)on(e)});b.addEventListener('keyup',off);
   BT.replaceChildren(boton('Mejor sigo soñando','',()=>pregunta(1)),b);muestra(950)};
  const fin=()=>{vivo=0;cancelAnimationFrame(raf);ev.forEach(clearTimeout);removeEventListener('resize',m.mide);R.remove()};
- const sigue=()=>{if(fase>1)return;fase=3;BT.classList.remove('on');TX.style.opacity=0;S.nana();apagada=performance.now();luego(()=>{cancelAnimationFrame(raf);raf=0;R.style.background='none';R.removeAttribute('id');parpado(m.g,m.W,m.H,0);ojos(R,m,MRM()?[[0,0],[.8,1]]:[[0,0],[.25,.3],[.42,.06],[1.05,1]],()=>{fin();o.sigue()})},380)};
+ const sigue=()=>{if(fase>1)return;fase=3;BT.classList.remove('on');TX.style.opacity=0;S.nana();apagada=performance.now();luego(()=>{cancelAnimationFrame(raf);raf=0;o.antes&&o.antes();R.style.background='none';R.removeAttribute('id');parpado(m.g,m.W,m.H,0);ojos(R,m,MRM()?[[0,0],[.8,1]]:[[0,0],[.25,.3],[.42,.06],[1.05,1]],()=>{fin();o.sigue()})},380)};
  const despierta=()=>{fase=2;apagada=performance.now();BT.classList.remove('on');TX.style.opacity=0;S.apaga();let toca=0,lista=0;
   const abre=()=>{if(!toca||!lista||!vivo)return;cancelAnimationFrame(raf);raf=0;o.empieza&&o.empieza();R.style.background='none';R.removeAttribute('id');parpado(m.g,m.W,m.H,0);o.musica&&o.musica();ojos(R,m,MRM()?[[0,0],[.8,1]]:[[0,0],[.25,.25],[.45,.04],[1.2,1]],()=>{fin();o.hecho&&o.hecho()})};
   luego(()=>o.despierta(()=>{lista=1;abre()}),380);luego(()=>{if(o.empieza)return;S.rin();o.vib&&navigator.vibrate&&navigator.vibrate([90,60,90,300,90,60,90])},1500);luego(()=>{toca=1;abre()},900)};
- addEventListener('resize',m.mide);R.removeAttribute('id');R.style.background='none';parpado(m.g,m.W,m.H,1);document.body.appendChild(R);
+ addEventListener('resize',m.mide);if(o.negro){document.body.appendChild(R);o.cerrado&&o.cerrado();o.musica&&o.musica();duda();raf=requestAnimationFrame(pinta);return{el:R,fin}}R.removeAttribute('id');R.style.background='none';parpado(m.g,m.W,m.H,1);document.body.appendChild(R);
  /* se te cierran los ojos sobre el mapa y, ya en negro, sale la pregunta */
  ojos(R,m,MRM()?[[0,1],[.8,0]]:[[0,1],[.1,1],[.45,.25],[.65,.42],[1.1,0]],()=>{if(!vivo)return;o.cerrado&&o.cerrado();R.id='luna';R.style.background='';vaho(R,0);o.musica&&o.musica();pregunta(0);raf=requestAnimationFrame(pinta)});return{el:R,fin}};
+window.SUENO.parpado=parpado;
 })();
