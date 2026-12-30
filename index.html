@@ -2886,7 +2886,7 @@ function vidaStart(w){
  const g=new THREE.Mesh(new THREE.BoxGeometry(.94,29.4,.94),new THREE.MeshLambertMaterial({map:stone,color:me.sb.clone()}));g.position.set(me.bx,me.by-.3,me.bz);
  A.forEach(c=>{const rev=c.dead||!c.m.visible;c.fc=c.cr=c.dead=c.fs=c.warn=c.k=c.sh=0;c.lz=performance.now()-(rev?0:900);c.m.visible=true;c.m.rotation.set(0,0,0);c.gt=1;if(TOWER||TEMPLE)c.lt=1;paint(c,false);c.rv=rev;c.d.visible=false;c.g=0;c.o.visible=false;c.wv=Math.hypot(c.bx-me.bx,c.bz-me.bz)*.055});
  me.m.geometry=boxF;scene.add(g);const K=gK();if(GDON&&K)K.cs.visible=false;
- const z=GDON?GTH:-1,mundo=z>=0&&z<5,nc=z===3&&!!SET.noc;VIDA={t0:performance.now(),A,me,g,z,mundo,n:0,e:0,f:scene.fog.color.clone(),fr:scene.fog.far,nc,F:new THREE.Vector3(4+camX,camRise,3.2+camZ),y0:me.by+15,sp:cVel(),va:ARCI>=0&&ARCI<ARC_ST.length-1?0:w+(CIN&&LVL<100?2600:2020)};
+ const z=GDON?GTH:-1,mundo=z>=0&&z<5,nc=z===3&&!!SET.noc;VIDA={t0:performance.now(),A,me,g,z,mundo,n:0,e:0,f:scene.fog.color.clone(),fr:scene.fog.far,nc,F:new THREE.Vector3(4+camX,camRise,3.2+camZ),y0:me.by+15,sp:cVel(),va:w+(CIN&&LVL<100?2600:2020)};
  const O=CLO,d=nc?['#5b74b8','#141f4d']:C_DIA[mundo?z:0];O.U.c0.value.set(d[0]);O.U.c1.value.set(d[1]);O.G.visible=true;O.mu.forEach((m,i)=>m.visible=false);O.at.material.uniforms.c.value.set(['#8fe0ff','#8ff0ff','#ffd79a','#cfe6ff','#ff8a4a'][mundo?z:0]);document.body.classList.add('cielo');
  vidaTick(VIDA.t0);
  try{[523,659,784,1047].forEach((f,i)=>tone(f,f*1.25,.12,.07,'triangle',.03+i*.07));tone(150,60,.25,.35,'sine',.05)}catch(_){}SET.vib&&navigator.vibrate&&navigator.vibrate([25,40,25])}
@@ -3472,7 +3472,7 @@ $('retry').classList.add('pulse');
  musHush=true;try{musSync()}catch(_){}
  document.body.classList.add('won');const w=winT=performance.now();turnTo(0,1);if(CIN){cineMel();if(LVL<100)cineFin(w)}else if(isMetal()&&ac){if(SET.sound)try{MTL.gana()}catch(_){}}else if(isAlien())ascoYa('gana');else{fanfare();if(isMom())momYa('gana');if(isUni())setTimeout(()=>uniYa('diente'),620);if(isPeo())peYa('gana');if(isVie())viYa('gana');if(isMar())maYa('gana')}const vd=hayVida();if(vd)setTimeout(()=>vidaStart(w),150);
  if(ARCI>=0&&ARCI<ARC_ST.length-1){const ci=ARCI;
-  setTimeout(()=>{if(winT===w&&ARCI===ci&&!document.body.classList.contains('in-menu'))arcPass(ci)},vd?2200:1300);
+  setTimeout(()=>{if(winT===w&&ARCI===ci&&!document.body.classList.contains('in-menu'))arcPass(ci)},vd?2400:1300);
   setTimeout(()=>{if(winT===w&&ARCI===ci&&!document.body.classList.contains('in-menu'))startArc(ci+1)},vd?3300:2300);
  }else{const tR=CIN&&LVL<100?(vd?3850:2400):vd?2450:1200,ya=()=>{if(winT===w&&!document.body.classList.contains('in-menu')&&$('res').hidden){if(LVL===24&&!novaOk()&&!MRM()){novaEscena();return}showRes(true,TOT)}};setTimeout(ya,tR)}
 }
