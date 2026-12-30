@@ -22,6 +22,9 @@
 | `index.html` | menús, niveles (`LEVELS`), mapa de campaña, música (`musSync`, `ZMUS`), carga de la ciudad (`ciugCarga`, `ciuGran`) |
 | `inicio/leyenda.js` | la leyenda, la primera vez que se pulsa Campaña (`SET.ley`) |
 | `cine/final.js`, `cine/sueno.js`, `cine/creditos.js` | «The End», la pregunta con los ojos, los créditos |
+| `jefes/rey-viejo.js` | el Rey Viejo (Lava). Las casillas vuelven solas (`VUE`), nunca te quedas sin salida (`socorre`) y al empezar salen las reglas (`reglas()`) |
+| `jefes/faraon.js` | el Faraón (Desierto): se entra por el pingüino faraón del lago (`faMap`, `faIn` en `index.html`; `SET.done[108]`), desde que se acaba el Desierto. Premio: la Momia. Reglas en `FARAONR`; prueba: `node editor/herramientas/prueba_faraon.js`. Dibujos: `editor/s/faraon/` y `recorta_faraon.py` |
+| `mapa/marble-caras.webp` | 8 expresiones nuevas, solo del Caballo Principal: sorpresa, miedo, tristeza, risa, furia, duda, sueño, orgullo |
 | `ciudad/mapa.js` | La Ciudad: selector de zonas |
 | `ciudad/hd.js` | **motor común** de los mapas pintados: `CIUHD(C,o)`. Cada zona es un `.js` con su configuración `C` |
 | `ciudad/distrito/`, `parque/`, `puerto/`, `oficina/` + `oficina-entrada/` + `oficina-piso/` | las zonas: su `.js`, 4 trozos, `foreground.webp` y `-nav.json` |
@@ -64,6 +67,12 @@ Campaña → última partida → «The End» → se cierran los ojos → **¿seg
 **Se guarda en** `tkj_set` (`SET`), `tkj_best`, `tkj_ciudad` (historia, `CIUH`), `tkj_parque` y `tkj_reto_*`.
 
 **Developer** (se activa en Ajustes; en Campaña, botón «D»): **«Pasar todo y ver el final»** pasa los 28 niveles, pone la historia a cero y va al final. «Reiniciar a 0» lo borra todo. También «Sueño», «Ciudad», «Créditos»…
+
+**El Caballo Principal** (mármol) es el único que sale en escenas, vídeos y jefes, lleves la skin que lleves (`PRIN`, `prinPiel` en `index.html`). En la ciudad, él con la ropa de la historia (`ciuPiel`), y ahí no se cambia de skin. Las skins, solo en el mapa de campaña y en los niveles. En las charlas de cerca no aparece.
+
+**Tienda de skins:** todo bloqueado por ahora (`TNDBLO=true` en `index.html`; con `false` vuelve a vender).
+
+**Tiempos que ha elegido Oier (30-12-2026):** saltos del mapa rápidos y a velocidad constante, sin acelerar ni frenar; el estreno de un nivel o un mundo, lento; dentro de los niveles, salto de 0,30 s y se recuerda el toque en pleno salto (en el cine 0,42 s: cada salto es una nota). Candado en todos los niveles cerrados que se ven.
 
 ## 4. Qué falta, por orden
 1. **Que Oier lo pruebe en un móvil de verdad y escuche el sonido.** Nada de esto se ha probado así: fluidez, tacto, memoria, las canciones y sus bucles, la nana y el despertador.

@@ -785,6 +785,7 @@ body.dev.in-menu.in-camp #dv{display:block}#dv.on{transform:none}
 #luna .L-seg{font:700 1.1rem 'Cormorant Garamond',Georgia,serif;letter-spacing:.06em;border:1px solid #e6c878;border-radius:30px;min-height:48px;padding:0 28px;cursor:pointer;background:#0a0a0ae0;color:#f0d794}#luna button:focus-visible{outline:3px solid #ffd23f}
 .iglu{position:absolute;z-index:2;height:auto;max-width:none;pointer-events:none}
 .sect.pin,.pinx{position:absolute;aspect-ratio:168/192;pointer-events:none;z-index:3}.sect.pin{pointer-events:auto}.sect.pin.va{z-index:8;pointer-events:none}.pinx{z-index:4}
+.fapi{position:absolute;width:12.2%;aspect-ratio:260/240;border:0;padding:0;background:none;z-index:4;cursor:pointer;-webkit-tap-highlight-color:transparent}.fapi::before{content:'';position:absolute;inset:-18%}.fapi::after{content:'';position:absolute;left:18%;right:18%;bottom:-2%;height:17%;border-radius:50%;background:radial-gradient(closest-side,#2a1204a6,#2a120466 62%,#2a120400);z-index:-1}.fapi.va{z-index:8;pointer-events:none}.fapi.va::after{display:none}.fapi i{position:absolute;inset:0;background:url(jefes/pinguinos.webp) 0 0/800% 100% no-repeat;transform-origin:50% 96%;animation:pinB 1.3s ease-in-out infinite}.fapi.va i{animation:none}.fapi b{position:absolute;left:50%;top:-42%;transform:translateX(-50%);font:900 clamp(26px,7.4vw,44px)/1 Georgia,serif;color:#ffe27a;-webkit-text-stroke:1.5px #4a2a06;text-shadow:0 2px 0 #4a2a06,0 0 14px #ffce4a;animation:faB .9s ease-in-out infinite alternate}@keyframes faB{to{transform:translate(-50%,-16%)}}.falu{position:absolute;width:18.5%;aspect-ratio:410/320;z-index:4;pointer-events:none}.falu i{position:absolute;inset:0;background:url(mapa/s-remolino.webp) 0 0/400% 100% no-repeat;opacity:0;transform-origin:50% 68%}.falu u{position:absolute;left:14%;right:14%;bottom:26%;height:230%;opacity:0;transition:opacity .5s;background:linear-gradient(0deg,#ffe9a0e6,#ffd25a80 45%,#ffd25a00);clip-path:polygon(18% 100%,82% 100%,100% 0,0 0);z-index:1}.falu u.on{opacity:1}@media(prefers-reduced-motion:reduce){.fapi i,.fapi b{animation:none}}
 .sect.pin i,.pinx i{position:absolute;inset:0;background:url(mapa/s-pingu.webp) 0 0/800% 100% no-repeat;transform-origin:50% 94%;z-index:1}.sect.pin b{z-index:2}
 .sect.pin::after,.pinx::after{content:'';position:absolute;left:14%;right:14%;bottom:1%;height:17%;border-radius:50%;background:radial-gradient(closest-side,#2a1204a6,#2a120466 62%,#2a120400);pointer-events:none}.sect.pin.cae::after{display:none}
 .sect.pin:not(.va):not(.oro) i{animation:pinA .56s steps(1) infinite}@keyframes pinA{0%{background-position:0 0}50%{background-position:14.2857% 0}}
@@ -4301,7 +4302,7 @@ function reyMap(g){
  // vencido, la corona ya no esta; con el modo Developer se puede repetir
  if(w&&!SET.dev){const m=new Image();m.className='reyx';m.alt='';m.src='jefes/sin-corona.webp';m.style.cssText=pos;g.appendChild(m);return}
  const b=document.createElement('button');b.className='reyc';b.setAttribute('aria-label','La corona de las ruinas');b.style.cssText=pos;b.innerHTML='<img class="rs" alt="" src="jefes/sin-corona.webp"><u></u><img class="rc" alt="" src="jefes/corona.webp">';b.onclick=reyIn;g.appendChild(b)}
-let REYS=null;const reyCarga=()=>REYS||(REYS=new Promise((ok,no)=>{const e=document.createElement('script');e.src='jefes/rey-viejo.js?v=2';e.onload=ok;e.onerror=()=>{REYS=null;no()};document.head.appendChild(e)}));
+let REYS=null;const reyCarga=()=>REYS||(REYS=new Promise((ok,no)=>{const e=document.createElement('script');e.src='jefes/rey-viejo.js?v=3';e.onload=ok;e.onerror=()=>{REYS=null;no()};document.head.appendChild(e)}));
 // el caballo que llevas puesto: su hoja de dibujos o, si es de estatua, sus vistas
 function reyPiel(){const p=lunaPiel();if(p.k)return p;if(SKIN==='toon')return{u:'mapa/toon.webp',k:TF.join(''),al:2.1};const o=SKINS[baseSk()].src;return{src:{S:o.S,V1:o.V1||o.E,E:o.E,N:o.N,V4:o.V4||o.W,W:o.W},al:1.9}}
 // el Caballo Principal: el unico que sale en escenas, videos y jefes, lleves la skin que lleves
@@ -4319,6 +4320,30 @@ function reyIn(){
   const cierra=gana=>{const nuevo=gana&&!earned('viejo');if(gana){SET.done=SET.done||{};SET.done[104]=1;if(nuevo)SET.sk.push('viejo');store()}M&&M.fin();R.remove();NEWLV=0;renderLevels();const x=document.querySelector('.lvk'),q=x?x.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};musSync();lvBusy=true;irisM(q.left+q.width/2,q.top+q.height/2,1,()=>{lvBusy=false;if(nuevo){SET.skx=1;store();refreshSkinUI()}})};
   const mal=()=>{d.remove();R.remove();lvBusy=false;renderLevels();musSync()};
   reyCarga().then(()=>{document.body.appendChild(R);musSync();window.DVGANA={el:R,f:()=>cierra(true)};M=window.REYV({raiz:R,ac,out:OUT,snd:!!SET.sound,mus:SET.music!==false,piel:prinPiel(),directo:1,veces:REYV_,corta:REYV_++>0,gana:()=>cierra(true),sale:()=>cierra(false)});window.REYM=M;return M.carga}).then(()=>{d.remove();irisM(innerWidth/2,innerHeight/2,1)}).catch(e=>{console.error(e);mal()})})},MRM()?20:340)}
+/* ===== El Faraón (Desierto): un pingüino vestido de faraón en la orilla del lago. Se tira él primero, el agua se abre, sale luz y entras tú (jefes/faraon.js, se carga aparte) ===== */
+const FAP=[452,1062],FAL=[262,1170],faOk=()=>!!SET.dev||(SET.camp||1)>12,faWon=()=>!!(SET.done&&SET.done[108]===1);if(faWon()&&!SET.sk.includes('momia')){SET.sk.push('momia');store()}
+function faMap(g){
+ if(WD||!zOpen(2)||!faOk())return;const w=faWon(),y=v=>(MT[2]+v)/MH*100+'%',b=document.createElement('button');b.className='fapi'+(w?' ya':'');b.setAttribute('aria-label','Un pingüino vestido de faraón junto al lago');b.style.left=(FAP[0]-66)/10.8+'%';b.style.top=y(FAP[1]-122);b.innerHTML='<i></i>'+(w?'':'<b>!</b>');
+ const l=document.createElement('span');l.className='falu';l.style.left=(FAL[0]-100)/10.8+'%';l.style.top=y(FAL[1]-78);l.innerHTML='<u></u><i></i>';g.appendChild(l);b.onclick=faIn;g.appendChild(b)}
+let FAS=null,FAN=0;const faCarga=()=>FAS||(FAS=new Promise((ok,no)=>{const e=document.createElement('script');e.src='jefes/faraon.js?v=1';e.onload=ok;e.onerror=()=>{FAS=null;no()};document.head.appendChild(e)}));
+function faIn(){
+ if(LCH||lvBusy||going||INT||WD||document.getElementById('luna'))return;const b=document.querySelector('.fapi'),l=document.querySelector('.falu');if(!b||!l)return;hidePrev();audio();faCarga().catch(()=>{});['jefes/faraon.webp','jefes/pinguinos.webp','mapa/marble-caras.webp','jefes/tumba'+(innerWidth/innerHeight>.8?'-w':'')+'.webp'].forEach(u=>{new Image().src=u});
+ if(LV_AT!==8){lvBusy=true;lvHop(8,()=>{lvBusy=false;setTimeout(()=>{if(LV_AT===8&&mapOn())faIn()},240)});return}
+ lvBusy=true;LCH=true;const rm=MRM(),g=$('lvGrid'),i=b.firstChild,q=b.querySelector('b'),ag=l.lastChild,lu=l.firstChild,kk=document.querySelector('.lvk'),im=kk.querySelector('img'),T=n=>new Promise(k=>setTimeout(k,rm?20:n)),pose=n=>{i.style.backgroundPosition=n/7*100+'% 0'},agua=n=>{ag.style.opacity=1;ag.style.backgroundPosition=n/3*100+'% 0'},viva=()=>g.isConnected&&mapOn();
+ (async()=>{const P=lvPan(),y=mapY((MT[2]+FAL[1])/MH*100),h=P.clientHeight;if(!rm)P.scrollTo({top:Math.max(0,y-h*.5),behavior:'smooth'});if(q)q.remove();b.classList.add('va');pose(2);try{tone(1250,1900,.08,.13,'square');tone(1500,2300,.1,.1,'square',.1)}catch(_){}
+  if(!rm)i.animate([{transform:'none'},{transform:'translateY(-24%) scale(.96,1.06)'},{transform:'none'}],{duration:360,easing:'ease-out'});await T(520);if(!viva())return;
+  // el pinguino señala el agua y se tira de cabeza
+  pose(1);await T(520);if(!viva())return;pose(3);const u=g.clientWidth/1080,dx=(FAL[0]-FAP[0])*u,dy=(FAL[1]-FAP[1]+34)*u;try{tone(900,300,.4,.1,'sine')}catch(_){}
+  b.animate([{transform:'none'},{transform:'translate('+dx*.55+'px,'+-90*u+'px)',offset:.45},{transform:'translate('+dx+'px,'+dy+'px) scale(.5)',opacity:1,offset:.97},{transform:'translate('+dx+'px,'+dy+'px) scale(.5)',opacity:0}],{duration:rm?10:560,easing:'linear',fill:'forwards'});await T(550);if(!viva())return;pinSplash(FAL[0],FAL[1],14);try{nz(.5,2600,500,.3);tone(260,80,.3,.2,'sine')}catch(_){}SET.vib&&navigator.vibrate&&navigator.vibrate(40);
+  // el agua se abre en remolino y sale la luz
+  agua(0);await T(240);agua(1);if(!rm)ag.animate([{transform:'rotate(0) scale(.9)'},{transform:'rotate(0) scale(1.06)'},{transform:'none'}],{duration:420});try{nz(1.1,300,1800,.25);tone(90,220,1,.2,'triangle')}catch(_){}await T(420);agua(2);await T(380);if(!viva())return;agua(3);lu.classList.add('on');try{[523,659,784,1047,1319].forEach((f,k)=>tone(f,f,.7,.08,'sine',k*.07))}catch(_){}await T(620);if(!viva())return;
+  // y ahora tu: sorpresa, y de cabeza
+  const A=[parseFloat(kk.style.left),parseFloat(kk.style.top)],F=[FAL[0]/10.8,(MT[2]+FAL[1]+16)/MH*100];if(!rm)im.animate([{transform:'none'},{transform:'translateY(-10%) scale(.95,1.08)'},{transform:'none'}],{duration:300});await T(320);
+  saltar(A,F,{a:1,b:.32,h:130,scr:P.scrollTop},()=>{const r=ag.getBoundingClientRect();try{nz(.4,2400,400,.3)}catch(_){}irisM(r.left+r.width/2,r.top+r.height*.62,0,d=>{
+   const R=document.createElement('div');R.id='luna';let M=null;const suelta=()=>{LCH=false;lvPan().style.overflow=''};
+   const cierra=gana=>irisM(innerWidth/2,innerHeight/2,0,z=>{const nuevo=gana&&!earned('momia');if(gana){SET.done=SET.done||{};SET.done[108]=1;if(nuevo)SET.sk.push('momia');store()}M&&M.fin();R.remove();suelta();NEWLV=0;LV_AT=8;renderLevels();z.remove();const e=document.querySelector('.fapi'),t=e?e.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};musSync();lvBusy=true;irisM(t.left+t.width/2,t.top+t.height/2,1,()=>{lvBusy=false;if(nuevo){SET.skx=1;store();refreshSkinUI()}})});
+   const mal=()=>{d.remove();R.remove();suelta();lvBusy=false;renderLevels();musSync()};
+   faCarga().then(()=>{document.body.appendChild(R);musSync();window.DVGANA={el:R,f:()=>cierra(true)};M=window.FARAON({raiz:R,ac,out:OUT,snd:!!SET.sound,mus:SET.music!==false,vib:SET.vib,nueva:!earned('momia'),veces:FAN++,gana:()=>cierra(true),sale:()=>cierra(false)});window.FARM=M;return M.carga}).then(()=>{d.remove();irisM(innerWidth/2,innerHeight/2,1)}).catch(e=>{console.error(e);mal()})})})})()}
 /* ===== El observatorio (Lava, junto al nivel 20): cuando la estrella ya se ha ido, el profesor explica lo de las piezas del cohete (obs/obs.js, se carga aparte) ===== */
 const ROTP=[338,16,404],obsTodo=()=>!rkOk()&&pcs().length===5;
 const OBSP=[418,243,174,209],obsOk=()=>!!SET.dev||reyWon()&&(SET.camp||1)>=20;let OBSS=null;
@@ -4385,7 +4410,7 @@ function construye(){
   await salto(400,300,60,360);if(fuera)return;await salto(446,330);if(fuera)return;cara(0);await A(pf,[{transform:'none',opacity:1},{transform:'translateY(-'+10*W+'px) scale(.2)',opacity:0}],330);acaba()})()}
 construye.prep=()=>{lvBusy=true;new Image().src='mapa/5-lava.webp';const v=$('rkt');v&&v.remove();const b=document.querySelector('.obsc b');b&&b.remove()};
 function secMap(g){
- lunaMap(g);reyMap(g);obsMap(g);barMap(g);if(WD)return;for(const n in SEC){const q=SEC[n];if(+n>=103||!secOk(+n))continue;if(+n===102){pinMap(g,102);continue}const b=document.createElement('button');b.className='sect'+(secWon(n)?' oro':'');b.dataset.n=n;b.setAttribute('aria-label','Torre hueca');
+ lunaMap(g);reyMap(g);faMap(g);obsMap(g);barMap(g);if(WD)return;for(const n in SEC){const q=SEC[n];if(+n>=103||!secOk(+n))continue;if(+n===102){pinMap(g,102);continue}const b=document.createElement('button');b.className='sect'+(secWon(n)?' oro':'');b.dataset.n=n;b.setAttribute('aria-label','Torre hueca');
   b.style.left=(q.x-81)/10.8+'%';b.style.top=(MT[q.z]+q.y-232)/MH*100+'%';b.innerHTML='<u></u><i></i>'+(secWon(n)?'':'<b>?</b>');b.onclick=()=>secIn(+n);g.appendChild(b)}secCerca()}
 // solo se entra desde la casilla más cercana (la 4.ª de su mundo): ahí la boca se ilumina
 const secAt=n=>SEC[n].at!==undefined?SEC[n].at:SEC[n].z*4+3;function secCerca(){if(!WD&&LV_AT===secAt(101))cineMus();document.querySelectorAll('.sect').forEach(b=>b.classList.toggle('cer',LV_AT===secAt(b.dataset.n)))}
@@ -5704,7 +5729,7 @@ let efr=0;
 })(last);
 d3Boot();
 </script>
-<script src="dev/dev.js?v=4"></script>
+<script src="dev/dev.js?v=5"></script>
 </body>
 </html>
 
