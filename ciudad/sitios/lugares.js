@@ -35,7 +35,7 @@ for(const k in L)Z[k]={nombre:L[k].nombre,frases:{}};
 /* desde la calle */
 const dentro=(o,k,A)=>{A.ocupa(true);A.S_.edif&&A.S_.edif();o.irZona(k,...A.PA(A.K.x,A.K.y-60))};
 const CIUSITIO=k=>o=>{const l=L[k],s=SALE[k];let t=0;const sal=A=>{window.CIULLEGA=s;A.ocupa(true);o.irZona(s.z,innerWidth/2,innerHeight/2)};
-const C={nombre:l.nombre,dir:'ciudad/sitios/'+k+'/',nav:k+'-nav.json',v:'?v=1',alto:165,vecinos:0,sinIntro:true,sinMonedas:true,interior:true,musica:l.musica,intro:[1344,756],frases:{},palomas:[],piensa:l.piensa,pers:l.pers,
+const C={nombre:l.nombre,dir:'ciudad/sitios/'+k+'/',nav:k+'-nav.json',v:'?v=2',alto:165,vecinos:0,sinIntro:true,sinMonedas:true,interior:true,musica:l.musica,intro:[1344,756],frases:{},palomas:[],piensa:l.piensa,pers:l.pers,
 salir:sal,pisaSalida:sal,
 puertas:[{r:l.juego.r,x:l.juego.x,y:l.juego.y,f:A=>{A.cara('N');CIUSITIOS.entra(k,A)}},...l.puertas],
 cada(A,dt){t+=dt;for(const[x,y,c]of l.luces)A.brillo(x,y,c);if(!CIUSITIOS.hecho(k)&&t%2.6<1.6)A.brillo(...l.juego.b,l.juego.c)}};

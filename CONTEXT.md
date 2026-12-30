@@ -130,7 +130,7 @@ Mapas pequeños por los que se anda, como la Oficina (`ciudad/sitios/lugares.js`
   - **El café** (El Distrito, junto a tu casa; Paquita): lleva cada taza a la mesa de su color, de una en una.
   - **El hotel** (El Distrito, donde Nico; Paloma y el caballo negro): cada llave abre las puertas de su color; llega a la 64.
   - **La relojería** (El Distrito, tienda de la esquina; Silvio): toca las campanas 1 a 4 en orden; el péndulo barre una columna por salto.
-- **Para añadir otro sitio:** pintura en `editor/s/<sitio>/<sitio>-hd.webp`, `datos.py`, `oclu.py`, `mapa_hd.py`; copiar `salida/` a `ciudad/sitios/<sitio>/`; entrada en `L` y `SALE` de `lugares.js`; reglas, dibujo y textos en `tiendas.js`; la puerta en su zona; y su nombre en la expresión `/^(of|atico|…)/` de `index.html` (sale dos veces).
+- **Para añadir otro sitio:** pintura en `editor/s/<sitio>/<sitio>-hd.webp`, `datos.py`, `oclu.py`, `mapa_hd.py`, y `repasa_sitios.py <sitio>` para ver la transparencia con caballos en todos los bordes; copiar `salida/` a `ciudad/sitios/<sitio>/`; entrada en `L` y `SALE` de `lugares.js`; reglas, dibujo y textos en `tiendas.js`; la puerta en su zona; y su nombre en la expresión `/^(of|atico|…)/` de `index.html` (sale dos veces).
 - **Ideas sin hacer:** la torre en ruinas y la caseta de barcas (Parque), el paso bajo la vía (Distrito), los arcos del ancla y el barco de vapor (Puerto).
 
 ## 7. Cómo probar
