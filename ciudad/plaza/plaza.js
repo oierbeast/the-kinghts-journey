@@ -13,7 +13,7 @@ const R=document.createElement('div');R.id='cium';R.innerHTML='<canvas></canvas>
 const $=q=>R.querySelector(q),cv=$('canvas'),x=cv.getContext('2d'),g=x;R.style.background='#04030e';
 const MON=document.createElement('div');MON.className='mon';MON.innerHTML='<img alt="Monedas" src="ciudad/tienda/moneda.webp"><span></span>';MON.lastChild.textContent=o.monedas?o.monedas():0;R.appendChild(MON);
 /* ---- dibujos ---- */
-const carga=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u}),IM={},LI={},pon=(q,k,u)=>carga(u).then(i=>{if(i)q[k]=i}),GRA=new Set(['cine','skins','pizza','hotel','teatro','donut']),VEC=[...Array(20).keys()].map(k=>k+1).concat(25,26,27);
+const carga=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u}),IM={},LI={},pon=(q,k,u)=>carga(u).then(i=>{if(i)q[k]=i}),GRA=new Set(['cine','skins','pizza','hotel','teatro','donut']),VEC=[...Array(20).keys()].map(k=>k+1).concat(25,26,27,28,29);
 const ob=D.ob.map(q=>({...q,al:1,b:0,x:q.r[0]+q.r[2]/2,y:q.r[1]+q.r[3],w:q.r[2]})),ED=ob;const de=q=>ob.find(e=>e.n===q),CINE=de('cine'),TIE=de('skins'),PIZ=de('pizza');
 /* trozos en HD (exporta_hd.py): se cargan solo los que se ven de cerca y se sueltan al alejarse */
 const HD=new Map();let cua=0;const trozo=k=>{let t=HD.get(k);if(!t){HD.set(k,t={i:null});carga(DIR+'hd/'+k+'.webp').then(i=>t.i=i)}t.u=cua;return t.i};
@@ -59,7 +59,7 @@ function estela(){for(const q of PV){const u=q.t/q.d;x.globalAlpha=.5*(1-u);x.fi
 let CO=[],cT=.6,GX=[],GEN_=[];const GT=new Map,PZ={},TN={x:-1,t:5},lar=D.lar,VZ=300,VO=-3.2,DIC=Z.frases||{},orden=ob.map((q,k)=>({k,a:q.i,b:q.j,c:q.i+q.k[0],d:q.j+q.k[1]}));
 const bri=c=>FERIA.bri(c);function viva(){return true}
 {const V=[];for(let i=0;i<N;i++)for(let j=0;j<N;j++)if(libreG(i,j)&&hypot(i-INI[0],j-INI[1])>1.5)V.push([i,j]);for(let q=0;q<900&&GX.length<44;q++){const[i,j]=V[floor(rnd()*V.length)];if(GX.some(e=>e.i===i&&e.j===j))continue;GX.push({n:VEC[floor(rnd()*20)],i,j});if(rnd()<.3&&libreG(i+1,j)&&!GX.some(e=>e.i===i+1&&e.j===j))GX.push({n:VEC[floor(rnd()*20)],i:i+1,j})}
- /* los dobles de El Centro (ciudad/ecos.js), cerca de la entrada */if(window.CIUECOS)for(const n of[26,27]){const L=V.filter(([i,j])=>{const d=hypot(i-INI[0],j-INI[1]);return d>2.5&&d<9&&hypot(i-18,j-10)>3&&!GX.some(e=>hypot(e.i-i,e.j-j)<1.2)});if(L.length){const[i,j]=L[floor(rnd()*L.length)];GX.push({n,i,j})}}}
+ /* los dobles de El Centro (ciudad/ecos.js), cerca de la entrada */if(window.CIUECOS)for(const n of[26,27]){const L=V.filter(([i,j])=>{const d=hypot(i-INI[0],j-INI[1]);return d>2.5&&d<9&&hypot(i-18,j-10)>3&&!GX.some(e=>hypot(e.i-i,e.j-j)<1.2)});if(L.length){const[i,j]=L[floor(rnd()*L.length)];GX.push({n:CIUECOS.vec(n),i,j})}}}
 const aCera=c=>{const[u,w]=PA(sx(c.x+.5,c.y+.5),sy(c.x+.5,c.y+.5));if(u<30||u>W-30||w<90||w>H-60)return null;let e=3.3,B=null;for(let a=-4;a<5;a++)for(let b=-4;b<5;b++){const i=round(c.x)+a,j=round(c.y)+b,d=hypot(i-c.x,j-c.y);if(d<e&&pisa(i,j)){e=d;B=[i,j]}}return B};
 function pol(c,q,f){c.beginPath();q.forEach((p,k)=>c[k?'lineTo':'moveTo'](sx(p[0],p[1]),sy(p[0],p[1],p[2])));c.closePath();c.fillStyle=f;c.fill()}
 function caja(c,a,b,d,e,z0,z1,t,l,r){pol(c,[[a,e,z1],[d,e,z1],[d,e,z0],[a,e,z0]],l);pol(c,[[d,b,z1],[d,e,z1],[d,e,z0],[d,b,z0]],r);pol(c,[[a,b,z1],[d,b,z1],[d,e,z1],[a,e,z1]],t)}
@@ -226,7 +226,7 @@ let dt_=0;const dice=t=>{const e=$('.dic');e.textContent=t;e.classList.remove('o
 const edEn=(a,b)=>{for(let q=LO.length;q--;){const e=LO[q].k>=0&&ob[LO[q].k];if(!e||e.c==='obj'||e.al<.5)continue;const u=abs(a-e.x)/(e.w/2);if(u<.94&&b<e.y-u*e.w*.26&&b>e.y-e.r[3]+u*e.w*.2)return e}return null};
 /* un vecino: se para, el caballo se acerca y se abre la charla de cerca (ciudad/plaza/vecinos.js); si no se puede abrir, bocadillo */
 function cercaDe(e,A){const eco=window.CIUECOS&&CIUECOS.deVec(e.n);eco?CIUECOS.pre(eco):CIUVECINOS.pre(e.n);A.w=20000;S_.hola&&S_.hola();const i=round(A.a),j=round(A.b);let q=null,d=1e9;for(let u=-2;u<3;u++)for(let w=-2;w<3;w++){const z=hypot(u,w);if(z<1||z>2.3||!pisa(i+u,j+w))continue;const l=hypot(i+u-KA.a,j+w-KA.b)+abs(z-1.4);if(l<d){d=l;q=[i+u,j+w]}}
- const abre=()=>{if(ocup||!vivo)return;mira(A.X-K.x,A.Y-K.y);ocup=true;(eco?CIUECOS.habla(eco,{snd:S_,moneda:n=>o.moneda&&o.moneda(n)}):CIUVECINOS.habla(e.n,S_)).then(ok=>{A.w=900;if(!vivo)return;ocup=false;if(!ok){const f=DIC[e.n]||['Hola'];di(A,f[floor(rnd()*f.length)],2.6)}})};q?ve(...q,abre):abre()}
+ const abre=()=>{if(ocup||!vivo)return;mira(A.X-K.x,A.Y-K.y);ocup=true;(eco?CIUECOS.habla(eco,{snd:S_,moneda:n=>o.moneda&&o.moneda(n)}):CIUVECINOS.habla(e.n,S_)).then(ok=>{A.w=900;if(!vivo)return;ocup=false;if(eco&&e.n<28)e.n=CIUECOS.vec(e.n);if(!ok){const f=DIC[e.n]||['Hola'];di(A,f[floor(rnd()*f.length)],2.6)}})};q?ve(...q,abre):abre()}
 function toca(a,b){R.classList.add('ya');if(hypot(a-K.x,b-(K.y-44))<44&&!K.ruta.length&&!K.h){o.tocaCab(()=>{for(const k in SK)delete SK[k];cara('S')});return}
  {const c=o.taxi&&CO.find(c=>{const X=sx(c.x+.5,c.y+.5),Y=sy(c.x+.5,c.y+.5);return abs(a-X)<92&&b<Y+42&&b>Y-84&&!c.fin});if(c){paraT(c);return}if(SUB&&!SUB.ya)libT()}
  if(hypot(a-TAPA.x,(b-TAPA.y+18)*1.5)<56){ve(SAL[0],SAL[1],()=>{const p=PA(TAPA.x,TAPA.y-20);if(R.dataset.x)return;R.dataset.x=1;ocup=true;(o.fuera||o.salir)(p[0],p[1])});return}

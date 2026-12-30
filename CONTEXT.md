@@ -28,7 +28,7 @@
 | `ciudad/plaza/` | El Centro. `plaza.js` está GENERADO: se cambia en `editor/herramientas/motor.js` y luego `monta.py` |
 | `ciudad/charlas.js`, `ciudad/charlas/` | charlas de cerca (`CIUCHARLA`): sale solo quien te habla, nuestro caballo no aparece (Oier lo pidió); ficha, voz y pose de cada frase de 10 personajes. La abre `habla()` de `hd.js`; sin ficha o sin dibujo, bocadillos. Frase nueva: apuntar su pose en `PO` |
 | `ciudad/plaza/vecinos.js` | charlas de los 21 vecinos de El Centro, Vera y Don Massimo (el chef): ficha, voz, turnos de charla. Dibujos `ciudad/charlas/v<n>.webp` |
-| `ciudad/ecos.js`, `ciudad/ecos/` | los doce «dobles»: gente de la ciudad que es quien era en el sueño (Don Fausto = Rey Viejo, Señor Alto = Dos Peones, Brasas = Metalero, el mimo, Rayan = Cebra, Pío, Rudi = Gamberro, Leandro = Rey León, Laika, Ojales = Alien, Don Siesto = Bigotes, Tomás = Momia). La primera charla enseña a quién recuerdan (fogonazo y foto). Guardado: `tkj_ecos` |
+| `ciudad/ecos.js`, `ciudad/ecos/` | 11 personajes del sueño que viven en la ciudad (`CIUECOS`): primero los ves como te los imaginas, cierras los ojos y al abrirlos son normales. Lista, dibujos y reglas en `FUSIONAR.md`. Guardado: `tkj_ecos` |
 | `ciudad/plaza/cartelera.js`, `ciudad/plaza/cine/` | el cine por dentro: cartelera y películas (4 viñetas cada una). Otra película = 4 imágenes 16:9 y una entrada en `F` |
 | `ciudad/plaza/pizza.js`, `ciudad/plaza/pizza/` | HorsePizza: turno de 5 pedidos, 5 monedas por pizza y hasta 5 de propina. Prueba: `editor/herramientas/prueba_pizza.js` |
 | `ciudad/metro/metro.js` | plano del metro: la M de la esquina en las cuatro zonas y la boca de El Distrito. Señala la estación que toca en la historia |
