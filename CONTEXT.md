@@ -47,6 +47,8 @@
 | `ciudad/trozos.js` | los cinco trozos del mapa: `CIUTROZOS.ver({n,texto,entero})`; el botón, arriba a la izquierda, está en `hd.js` |
 | `ciudad/sitios/sitios.js` | los puzles de los sitios escondidos: `CIUSITIOS.entra(nombre,A)`. Los mapas por dentro, en `ciudad/sitios/lugares.js` |
 | `ciudad/retos.js` | los puzles (`CIURETO(nombre,nivel,{snd,piel})`, promesa con `true` si se gana) |
+| `ciudad/explica.js` | lo común de los puzles (`CIUEX`): tarjeta de 3 pasos con dibujos animados antes de empezar (sale hasta que se gana una vez, `tkj_exp_<nombre>`, y con «?»), tablero de losas azules como la campaña (`bloque`), sitio pintado de fondo (`escena`), objetivo y flecha dorada. **Puzle nuevo: su entrada en `I`** |
+| `ciudad/guia.js` | a dónde ir en la ciudad: tarjeta abajo (al tocarla, el caballo va solo), flecha encima del sitio o en el borde, en todos los mapas y en el selector. Cada zona lo dice con `A.objetivo(texto)` y `A.meta({x,y}` o `{id})` |
 | `ciudad/parque/niveles.js`, `dibujos.js` | reglas y dibujo de las chapas del Parque |
 | `editor/s/<zona>/` + `editor/herramientas/mapa_hd.py` | fuentes de cada mapa: `datos.py` (alturas y choques) y `oclu.py` (transparencia) generan `salida/` |
 

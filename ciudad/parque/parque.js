@@ -17,7 +17,7 @@ const op={...o,hecho:k=>D.n[k]||0,irNivel:k=>{const fin=()=>window.CIMAP&&CIMAP.
 let luz=0;
 /* la historia: en el paso 3, Eusebio calza su mesa con un trozo del mapa */
 const Hh=window.CIUH,on=Hh.on(o),st=()=>on?Hh.st:-1;
-const guia=A=>{const s=st();A.objetivo(s===3?'Alguien juega junto al quiosco':s===4?'El trozo dibuja una torre. Vuelve al Distrito':'');A.meta(s===3?{x:2400,y:1215}:null)};
+const guia=A=>{const s=st();A.objetivo(s===3?'Alguien juega junto al quiosco':s===4?'El trozo dibuja una torre':'');A.meta(s===3?{id:'eusebio'}:null)};
 const mesa=async A=>{A.ocupa(true);const g=await Hh.reto('mesas',A.S_);if(g){Hh.pon({st:4});await CIUTROZOS.ver({n:3,texto:'El calzo de la mesa coja. Dibuja una torre.'})}A.ocupa(false);guia(A)};
 const C={nombre:'El Parque',dir:'ciudad/parque/',nav:'parque-nav.json',musica:'ciudad-noche',v:'?v=1',alto:112,vecinos:14,intro:[4350,900],frases:((window.CIUZS||{}).centro||{}).frases||{},
 palomas:[['glorieta',2350,1340,5,0],['plaza',2560,1900,6,1],['ciudad',2350,560,4,2],['sendero',3900,1800,4,3]],

@@ -32,12 +32,14 @@ relojeria:{nombre:'La relojería',musica:'ciudad-noche',piensa:['Cada uno marca 
  pers:[{id:'silvio',x:1470,y:1040,zona:'suelo',alto:94,frases:['Los relojes no fallan. Fallan los lunes.','El grande lleva veinte años parado. No me deja ni acercarme.','¿La hora? ¿Cuál de todas?']}],
  puertas:[{r:[580,570,1145,990],x:1100,y:900,f:di('Relojes de bolsillo. Yo no tengo bolsillos.')},{r:[1595,820,1975,1190],x:1590,y:1000,f:di('Piezas diminutas. Una es una corona. De las de dar cuerda.')},{r:[2030,800,2175,985],x:2030,y:930,f:di('Un globo terráqueo. Hay una isla pintada a mano.')}]}};
 for(const k in L)Z[k]={nombre:L[k].nombre,frases:{}};
+/* lo que dice la tarjeta de ciudad/guia.js mientras no se haya pasado */
+const QUE={cueva:'Mira la mesa de piedra',invernadero:'Acércate a la enredadera',almacen:'Sube a la caja grande',cafe:'Ayuda a Paquita con las tazas',hotel:'Toca el timbre del mostrador',relojeria:'Dale cuerda al reloj grande'};
 /* desde la calle */
 const dentro=(o,k,A)=>{A.ocupa(true);A.S_.edif&&A.S_.edif();o.irZona(k,...A.PA(A.K.x,A.K.y-60))};
 const CIUSITIO=k=>o=>{const l=L[k],s=SALE[k];let t=0;const sal=A=>{window.CIULLEGA=s;A.ocupa(true);o.irZona(s.z,innerWidth/2,innerHeight/2)};
 const C={nombre:l.nombre,dir:'ciudad/sitios/'+k+'/',nav:k+'-nav.json',v:'?v=2',alto:165,vecinos:0,sinIntro:true,sinMonedas:true,interior:true,musica:l.musica,intro:[1344,756],frases:{},palomas:[],piensa:l.piensa,pers:l.pers,
 salir:sal,pisaSalida:sal,
 puertas:[{r:l.juego.r,x:l.juego.x,y:l.juego.y,f:A=>{A.cara('N');CIUSITIOS.entra(k,A)}},...l.puertas],
-cada(A,dt){t+=dt;for(const[x,y,c]of l.luces)A.brillo(x,y,c);if(!CIUSITIOS.hecho(k)&&t%2.6<1.6)A.brillo(...l.juego.b,l.juego.c)}};
+cada(A,dt){t+=dt;const q=CIUSITIOS.hecho(k);A.objetivo(q?'':QUE[k]);A.meta(q?null:{x:l.juego.b[0],y:l.juego.b[1]-40,p:l.juego});for(const[x,y,c]of l.luces)A.brillo(x,y,c);if(!CIUSITIOS.hecho(k)&&t%2.6<1.6)A.brillo(...l.juego.b,l.juego.c)}};
 return CIUHD(C,o)};
 window.CIULUGARES={dentro,CIUSITIO,hay:k=>k in L,llega:z=>()=>{const q=window.CIULLEGA;if(q&&q.z===z){window.CIULLEGA=null;return q}}}})();

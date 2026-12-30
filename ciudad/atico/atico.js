@@ -1,7 +1,7 @@
 /* Desde el paso 5 el marco sale vacio (trozos con el prefijo vacio-): el trozo del mapa ya lo llevas tu. */
 /* El atico del Hermano: se sube desde el ascensor a partir del paso 4. Mapa en ciudad/atico/ */
 window.CIUATICO=o=>{'use strict';const F=window.CIUOFI,Hh=window.CIUH,on=Hh.on(o),st=()=>on?Hh.st:-1;
-const guia=A=>{const s=st();A.objetivo(s===4?'Habla con tu hermano':s===5?'Vuelve a casa':'');A.meta(s===4?{x:1880,y:600}:s===5?{x:972,y:600}:null)};
+const guia=A=>{const s=st();A.objetivo(s===4?'Habla con tu hermano':s===5?'Vuelve a casa':'');A.meta(s===4?{id:'hermano'}:s===5?{x:972,y:600}:null)};
 const asc=A=>F.ascensor(o,A,'atico');
 const reto=async(A,p)=>{A.ocupa(true);const g=await Hh.reto('espejo',A.S_);if(g){Hh.pon({st:5});A.fondo('vacio-').catch(()=>{});await CIUTROZOS.ver({n:4,texto:'El trozo del cuadro. Dibuja un faro.'})}A.ocupa(false);guia(A)};
 const C={nombre:'El ático',dir:'ciudad/atico/',nav:'atico-nav.json',v:'?v=1',pre:st()>=5?'vacio-':'',alto:165,vecinos:0,sinIntro:true,sinMonedas:true,interior:true,musica:'oficina',intro:[1344,756],frases:{},

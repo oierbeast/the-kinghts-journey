@@ -165,7 +165,7 @@ async function saleCalle(){if(FM)return formaYa();limpia();mundo(1);esta='sale0'
 async function formaYa(){limpia();mundo(1);esta='sale0';const g=gen,ok=()=>{if(g!==gen)throw 0};BAL.forEach(b=>{b.v=0;b.lu=0;b.a.copy(b.no);b.y=QUIETO?0:-15});try{
  if(!QUIETO){CT.k=1.12;casa(1);BAL.forEach(b=>{esp(.01+hypot(b.c-FM.ini[0],b.f-FM.ini[1])*.07).then(()=>an(.42,p=>{const q=1-Math.pow(1-p,3);b.y=-9*(1-q)+.22*sin(p*PI)*p}).then(()=>{b.y=0}))});SO.escalera();await esp(.62);ok()}
  caballo(...FM.ini);if(!QUIETO){CA.y=6;SO.salto();await an(.36,p=>{CA.y=6*(1-p*p);CA.sy=1.12;CA.sx=.92});ok();CA.y=0;SO.cae();suelta('polvo',CA.x,.1,CA.z,5);tie=.12;an(.2,p=>{CA.sy=1-.25*sin(p*PI);CA.sx=1+.2*sin(p*PI)}).then(()=>{if(CA)CA.sx=CA.sy=1});await esp(.35);ok()}
- esta='calle';sg=0;prox=2.2;vidas=AJ.vidas;pisa();R_.classList.add('jg');hud();window.RETO&&RETO(R_,'f',FM.r,'Que no te atropellen')||cartel('Pisa todas las casillas')}catch(e){if(e!==0)throw e}}
+ esta='calle';sg=0;prox=2.2;vidas=AJ.vidas;pisa();R_.classList.add('jg');hud();window.RETO&&RETO(R_,'f',FM.r,'Pisa todas las casillas. En rojo, viene un coche')||cartel('Pisa todas las casillas')}catch(e){if(e!==0)throw e}}
 // pisar: la primera vez se pone de su color; repetir la deja naranja; a la tercera se cae
 function pisa(){const b=BA(...CA.g);if(!b)return;b.v++;b.lu=1.6;const g=gen;
  if(b.v===1){SO.luz((hechas()-1)%15);suelta('brillo',CA.x,.2,CA.z,4,.7)}else if(b.v===2)SO.apaga();else{SO.no();esp(.12).then(()=>{if(g!==gen)return;an(.7,p=>{b.y=-15*p*p})});tie=.1}
