@@ -23,7 +23,7 @@
 | `inicio/leyenda.js` | la leyenda, la primera vez que se pulsa Campaña (`SET.ley`) |
 | `cine/final.js`, `cine/sueno.js`, `cine/creditos.js` | «The End», la pregunta con los ojos, los créditos |
 | `jefes/rey-viejo.js` | el Rey Viejo (Lava). Las casillas vuelven solas (`VUE`), nunca te quedas sin salida (`socorre`) y al empezar salen las reglas (`reglas()`) |
-| `jefes/faraon.js` | el Faraón (Desierto): se entra por el pingüino faraón del lago (`faMap`, `faIn` en `index.html`; `SET.done[108]`), desde que se acaba el Desierto. Premio: la Momia. Reglas en `FARAONR`; prueba: `node editor/herramientas/prueba_faraon.js`. Dibujos: `editor/s/faraon/` y `recorta_faraon.py` |
+| `jefes/faraon.js` | el Faraón (**Nieve**): se entra por el pingüino faraón junto al agujero del lago helado; el hielo se rompe (`faMap`, `faIn` en `index.html`; `SET.done[108]`), desde que se acaba la Nieve. Premio: la Momia. Reglas en `FARAONR`; prueba: `node editor/herramientas/prueba_faraon.js`. Dibujos: `editor/s/faraon/` y `recorta_faraon.py` |
 | `mapa/marble-caras.webp` | 8 expresiones nuevas, solo del Caballo Principal: sorpresa, miedo, tristeza, risa, furia, duda, sueño, orgullo |
 | `ciudad/mapa.js` | La Ciudad: selector de zonas |
 | `ciudad/hd.js` | **motor común** de los mapas pintados: `CIUHD(C,o)`. Cada zona es un `.js` con su configuración `C` |

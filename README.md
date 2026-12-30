@@ -9,7 +9,7 @@ Está hecho a mano en un solo `index.html` con three.js (r128, por CDN), más la
 - **Repetir casilla:** se puede una vez, y se agrieta. Si terminas sin repetir, el nivel queda en dorado.
 - **Materiales:** cada nivel terminado da un material de su mundo (roble, chapa de barco, cristal, hielo azul o acero de lava). En dorado, da el doble.
 - **El Rey Viejo:** el jefe fantasma de la Lava. Hay que caerle encima tres veces. Sopla hielo, embiste, desaparece y, cuando entra en furia, es invencible y quema en cruceta las casillas donde estás. Las casillas que pisas se hunden y vuelven solas a los pocos saltos.
-- **El Faraón:** el jefe del Desierto, escondido bajo el lago. Un pingüino vestido de faraón te enseña la entrada. Coge los escarabajos de oro para liberar a los pingüinos esclavos: ellos le atacan. Premio: la Momia.
+- **El Faraón:** el jefe de la Nieve, escondido bajo el lago helado. Un pingüino vestido de faraón te enseña la entrada. Coge los escarabajos de oro para liberar a los pingüinos esclavos: ellos le atacan. Premio: la Momia.
 - **El observatorio:** junto al nivel 20. El profesor explica qué ha pasado con la estrella y, con todos los materiales, construye el cohete para subir al Espacio.
 
 ## La ciudad y la isla
