@@ -22,6 +22,7 @@
 | `index.html` | menús, niveles (`LEVELS`), mapa de campaña, música (`musSync`, `ZMUS`), carga de la ciudad (`ciugCarga`, `ciuGran`) |
 | `inicio/leyenda.js` | la leyenda, la primera vez que se pulsa Campaña (`SET.ley`) |
 | `cine/final.js`, `cine/sueno.js`, `cine/creditos.js` | «The End», la pregunta con los ojos, los créditos |
+| `cine/muda.js`, `nova/huida.js` | el cine mudo que explica qué ha pasado, antes de la Película; la huida de la estrella, antes del nivel 24 (una vez cada una; se ven en Developer → Escenas) |
 | `jefes/rey-viejo.js` | el Rey Viejo (Lava). Las casillas vuelven solas (`VUE`), nunca te quedas sin salida (`socorre`) y al empezar salen las reglas (`reglas()`) |
 | `jefes/faraon.js` | el Faraón (**Nieve**): se entra por el pingüino faraón junto al agujero del lago helado; el hielo se rompe (`faMap`, `faIn` en `index.html`; `SET.done[108]`), desde que se acaba la Nieve. Premio: la Momia. Reglas en `FARAONR`; prueba: `node editor/herramientas/prueba_faraon.js`. Dibujos: `editor/s/faraon/` y `recorta_faraon.py` |
 | `mapa/marble-caras.webp` | 8 expresiones nuevas, solo del Caballo Principal: sorpresa, miedo, tristeza, risa, furia, duda, sueño, orgullo |
@@ -71,6 +72,8 @@ Campaña → última partida → «The End» → se cierran los ojos → **¿seg
 **El Caballo Principal** (mármol) es el único que sale en escenas, vídeos y jefes, lleves la skin que lleves (`PRIN`, `prinPiel` en `index.html`). En la ciudad, él con la ropa de la historia (`ciuPiel`), y ahí no se cambia de skin. Las skins, solo en el mapa de campaña y en los niveles. En las charlas de cerca no aparece.
 
 **Tienda de skins:** todo bloqueado por ahora (`TNDBLO=true` en `index.html`; con `false` vuelve a vender).
+
+**Orden tras la Lava:** nivel 20 → corona del Rey Viejo (17) → observatorio → cohete. Lo guía `guiaShow` en `index.html`.
 
 **Tiempos que ha elegido Oier (30-12-2026):** saltos del mapa rápidos y a velocidad constante, sin acelerar ni frenar; el estreno de un nivel o un mundo, lento; dentro de los niveles, salto de 0,30 s y se recuerda el toque en pleno salto (en el cine 0,42 s: cada salto es una nota). Candado en todos los niveles cerrados que se ven.
 

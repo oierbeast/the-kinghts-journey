@@ -10,6 +10,12 @@
 - **Completar un nivel:** de unos 7 s a unos 4 s; arreglados el caballo que tapaba el título, el «%» ilegible, el dorado de golpe en el cine y el velo al volver al mapa.
 - **Dentro de los niveles:** salto de 0,42 a 0,30 s (Galaxia de 0,82 a 0,60; el cine se queda en 0,42 por la melodía) y se recuerda el toque en pleno salto.
 - **Rey Viejo:** en simulación, un jugador cuidadoso ganaba el 43 % y ahora casi siempre; reglas al empezar.
+- **Cine Clásico más fácil** (Oier: «durillos, sobre todo los últimos»): tableros nuevos en 26, 27 y 28, otra salida en el 25; también más suaves el 19 y el 20. Al cambiar un tablero del cine, cambiar también `TRO/TRH/TRC/TR27` (los trucos).
+- **Cine mudo antes de la Película** (`cine/muda.js`, `mudaVer`): cuenta qué ha pasado; sale una vez, tras el 3-2-1.
+- **Nivel 24**: la primera vez, cinemática (`nova/huida.js`, `huiVer`, `SET.hui`); la estrella huye 3 veces y espera arriba; con la supernova ya vista, el nivel va sin estrella.
+- **Tras la Lava**: `guiaShow` manda a la corona del Rey Viejo y, con ella, al observatorio (cartel, el caballo va solo y flecha). El observatorio sigue cerrado sin corona.
+- **Final de los pulpos**: no caben en la nave y echan a uno por la ventana (`luna/nave2.webp`).
+- Quitadas las plantas borrosas de las esquinas del Jardín (`PXO` vacío; `mapa/capas-jardin.webp` ya no se usa).
 - **Pingüinos e iglú en 2D**: `mapa/s-pingu.webp` (ahora 336×384 por dibujo), `mapa/s-iglu.webp` y `jefes/pinguinos.webp`; hojas en `editor/s/pinguinos/`, recorte con `recorta_pinguinos.py`.
 - **Intro del Rey Viejo**: el rey y las torres quedan detrás de la barandilla (`inicio/ley-reja.webp`, capa con transparencia, `reja()` en `leyenda.js`); las torres empiezan con la espada en alto.
 - **Los pulpos de la luna, en 2D**: `luna/pulpo.webp`, `rey.webp` y el platillo de `cosas.webp` ya no son 3D; tampoco Laika (más sencilla) ni los trastos del circo. Hojas en `editor/s/luna/`, recorte con `recorta_luna.py`.
