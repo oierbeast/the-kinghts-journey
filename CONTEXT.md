@@ -1,6 +1,6 @@
 # CONTEXT: The Knight's Journey
 
-**Actualizado el 30-12-2026 (FASE 5B, 5C y la isla). Lee solo este archivo para empezar.** `main` lleva campaña, leyenda, sueño y ciudad; esta carpeta lleva además su propia FASE 5B y la isla. **Ojo: `main` tiene otra FASE 5B distinta, con los sitios escondidos y las tiendas; no mezclarlas**. El detalle antiguo (cómo se hizo cada cosa, El Puerto, ideas descartadas) está en `HISTORIAL.md`: ábrelo solo si lo necesitas, y si algo choca, manda este archivo.
+**Actualizado el 30-12-2026 (rama `union-centro`: la carpeta de Oier con la isla + la rama `centro`; sin llevar a `main`). Lee solo este archivo para empezar.** Aquí está todo: campaña, leyenda, sueño, ciudad (historia, sitios, tiendas, El Centro por dentro, 11 personajes del sueño, metro), la isla (La Playa y La Selva) y el Developer. **Había dos FASE 5B: se quedó la de la carpeta de Oier** (textos, `trozos.js`, `CIUH.reto`, ático en `atico.js`), porque es la que le gusta; de la otra vienen los sitios, el marco vacío del ático, los brillos y «No puede ser casualidad». El detalle antiguo (cómo se hizo cada cosa, El Puerto, ideas descartadas) está en `HISTORIAL.md`: ábrelo solo si lo necesitas, y si algo choca, manda este archivo.
 
 ## 1. Reglas de Oier
 - Responde en español, corto y directo. Cambia solo lo que pida.
@@ -13,7 +13,7 @@
 
 ## 2. Dónde está cada cosa
 - **Repo** `oierbeast/the-kinghts-journey`. Ramas: `main` (el juego de ahora) · `main-antiguo` (antes de la ciudad y el sueño, `0d9d29c`) · `ciudad-v2`, `leyenda-y-sueno` y `fase-5` (ya dentro de `main`).
-- **Ordenador de Oier:** `Descargas\KNIGHT JOURNEY\the-kinghts-journey-main` es `main` más la FASE 5B (copia de antes: `-antes-5B`); no es un clon de git. `-prueba` y `-antes-2026-12-29` son copias viejas: no trabajar ahí.
+- **Ordenador de Oier:** `Descargas\KNIGHT JOURNEY\the-kinghts-journey-main` es la carpeta de la que sale esta unión (rama `isla-carpeta`), pero no es un clon de git. `-prueba` y `-antes-2026-12-29` son copias viejas: no trabajar ahí.
 - **Juego en línea** (artifact de Claude): versión vieja, de otra cuenta y con tope de 512 archivos; el juego tiene unos 700 sin `editor/`. Propuesto a Oier: GitHub Pages desde `main`. Sin activar que se sepa.
 - **Stack:** HTML y JS sin frameworks ni build. three.js r128 por CDN; canvas 2D para mapas y ciudad. Se prueba con Live Server (con doble clic no carga la ciudad).
 
@@ -26,16 +26,22 @@
 | `ciudad/hd.js` | **motor común** de los mapas pintados: `CIUHD(C,o)`. Cada zona es un `.js` con su configuración `C` |
 | `ciudad/distrito/`, `parque/`, `puerto/`, `oficina/` + `oficina-entrada/` + `oficina-piso/` | las zonas: su `.js`, 4 trozos, `foreground.webp` y `-nav.json` |
 | `ciudad/plaza/` | El Centro. `plaza.js` está GENERADO: se cambia en `editor/herramientas/motor.js` y luego `monta.py` |
-| `ciudad/charlas.js`, `ciudad/charlas/` | charlas de cerca (`CIUCHARLA`): ficha, voz y pose de cada frase de 10 personajes. La abre `habla()` de `hd.js`; sin ficha o sin dibujo, bocadillos. Frase nueva: apuntar su pose en `PO` |
-| `ciudad/casa/` | tu apartamento (`CIUCASA`): se entra por tu portal, con la cama dentro. Desde el paso 5 usa los trozos `tiza-` |
-| `ciudad/isla/viaje.js`, `isla.js` | la animación del viaje (`CIUVIAJE`), el ruido del mar (`CIUOLAS`) y el mapa de La Isla (`CIUISLA`, sitios en `SI`) |
-| `ciudad/playa/playa.js`, `marea.js` | La Playa (`CIUPLAYA`) y su puzle (`CIUMAREA`, prueba: `node editor/herramientas/prueba_marea.js`). `CIUMUESTRA(A,imagen,texto)` enseña un objeto de cerca |
+| `ciudad/charlas.js`, `ciudad/charlas/` | charlas de cerca (`CIUCHARLA`): sale solo quien te habla, nuestro caballo no aparece (Oier lo pidió); ficha, voz y pose de cada frase de 10 personajes. La abre `habla()` de `hd.js`; sin ficha o sin dibujo, bocadillos. Frase nueva: apuntar su pose en `PO` |
+| `ciudad/plaza/vecinos.js` | charlas de los 21 vecinos de El Centro, Vera y Don Massimo (el chef): ficha, voz, turnos de charla. Dibujos `ciudad/charlas/v<n>.webp` |
+| `ciudad/ecos.js`, `ciudad/ecos/` | 11 personajes del sueño que viven en la ciudad (`CIUECOS`): primero los ves como te los imaginas, cierras los ojos y al abrirlos son normales. Lista, dibujos y reglas en `FUSIONAR.md`. Guardado: `tkj_ecos` |
+| `ciudad/plaza/cartelera.js`, `ciudad/plaza/cine/` | el cine por dentro: cartelera y películas (4 viñetas cada una). Otra película = 4 imágenes 16:9 y una entrada en `F` |
+| `ciudad/plaza/pizza.js`, `ciudad/plaza/pizza/` | HorsePizza: turno de 5 pedidos, 5 monedas por pizza y hasta 5 de propina. Prueba: `editor/herramientas/prueba_pizza.js` |
+| `ciudad/metro/metro.js` | plano del metro: la M de la esquina en las cuatro zonas y la boca de El Distrito. Señala la estación que toca en la historia |
 | `dev/dev.js` | **Developer (la D)**: hoja para móvil. En el mapa principal, avanzar o elegir nivel; en la ciudad y la isla, pasos de la historia (`PASOS`), sitios (`SITIOS`) y puzles (`PUZ`). Al añadir un paso, un sitio o un puzle, apuntarlo ahí. Guarda tu partida en `SET.dv2` antes del primer cambio. «Ganar»: en `retos.js` (puzles), `window.DVGANA` (niveles grandes y jefes) y `#test` (niveles normales, con «Siguiente») |
+| `ciudad/casa/` | tu apartamento (`CIUCASA`): se entra por tu portal, con la cama dentro. Desde el paso 5 usa los trozos `tiza-` |
+| `ciudad/isla/viaje.js`, `isla.js` | la animación del viaje (`CIUVIAJE`), el ruido del mar (`CIUOLAS`) y el mapa de La Isla (`CIUISLA`, sitios en `SI`). Pasar de un sitio a otro: `CIUPASA` (transición; sitios en `PT`) y `CIUPASOS` (los botones del borde) |
+| `ciudad/playa/playa.js`, `marea.js` | La Playa (`CIUPLAYA`) y su puzle (`CIUMAREA`, prueba: `node editor/herramientas/prueba_marea.js`). `CIUMUESTRA(A,imagen,texto)` enseña un objeto de cerca |
 | `ciudad/selva/selva.js`, `reyes.js` | La Selva de los Reyes Caídos (`CIUSELVA`), su sonido (`CIUGRILLOS`) y el puzle de los reyes de piedra (`CIUREYES`, prueba: `node editor/herramientas/prueba_reyes.js`) |
 | `ciudad/escenas/escenas.js`, `cama.js` | escenas (`CIUESCENA`) y la cama (`CIUCAMA`) |
 | `ciudad/intro/intro.js` | el traveling (`CIUINTRO`) |
-| `ciudad/trozos.js` | los trozos del mapa (`CIUTROZOS`): cuántos hay sale de `CIUH.st`; el botón está en `hd.js`. El 4 es `ciudad/atico/trozo-4.png`, los otros se pintan por código |
-| `ciudad/atico/` | el ático del Hermano (`CIUATICO`, en `oficina.js`); se sube con el botón 30 del ascensor desde el paso 4 |
+| `ciudad/atico/` | el ático del Hermano (`CIUATICO`, zona `atico`); los `vacio-*` son el mapa con el marco vacío, desde el paso 5 |
+| `ciudad/trozos.js` | los cinco trozos del mapa: `CIUTROZOS.ver({n,texto,entero})`; el botón, arriba a la izquierda, está en `hd.js` |
+| `ciudad/sitios/sitios.js` | los puzles de los sitios escondidos: `CIUSITIOS.entra(nombre,A)`. Los mapas por dentro, en `ciudad/sitios/lugares.js` |
 | `ciudad/retos.js` | los puzles (`CIURETO(nombre,nivel,{snd,piel})`, promesa con `true` si se gana) |
 | `ciudad/parque/niveles.js`, `dibujos.js` | reglas y dibujo de las chapas del Parque |
 | `editor/s/<zona>/` + `editor/herramientas/mapa_hd.py` | fuentes de cada mapa: `datos.py` (alturas y choques) y `oclu.py` (transparencia) generan `salida/` |
@@ -46,7 +52,7 @@ Al cambiar un `.js` de la ciudad, sube su `?v=` en `index.html`.
 Campaña → última partida → «The End» → se cierran los ojos → **¿seguir soñando o despertar?**
 - **Seguir soñando:** se abren los ojos en el Jardín. La luna del Jardín (`#lunaB`) repite la pregunta.
 - **Despertar:** se abren en tu cama → despertador → traveling → negro → El Distrito de día, y empieza la historia → … → zarpar con Salitre → **créditos** → La Ciudad.
-- **Dormir:** despierto, al tocar tu portal en El Distrito, «Dormir» o «Salir». Se cierran los ojos y se abren en el Jardín. En el paso 5 no se puede dormir.
+- **Dormir:** despierto, en la cama de tu apartamento (tu portal de El Distrito), «Dormir» o «Salir». Se cierran los ojos y se abren en el Jardín. En el paso 5 no se puede dormir.
 - **Despierto** (`SET.desp=1`): Campaña abre la ciudad (`ciuSigue`); el atrás de La Ciudad dice «Solo se vuelve durmiendo», con «Menú principal» (`ciuQueda`); los taxis no llevan al sueño.
 - **Dormido** se puede visitar la ciudad por la alcantarilla, pero no hay cama ni empieza la historia.
 - `window.CIUDES` es una promesa que se cumple al abrirse los ojos; El Distrito la espera en `entra`. La pregunta tras el final sale una vez (`SET.prg`).
@@ -61,23 +67,28 @@ Campaña → última partida → «The End» → se cierran los ojos → **¿seg
 
 ## 4. Qué falta, por orden
 1. **Que Oier lo pruebe en un móvil de verdad y escuche el sonido.** Nada de esto se ha probado así: fluidez, tacto, memoria, las canciones y sus bucles, la nana y el despertador.
-2. **FASE 5B y 5C, hechas, pendientes de «vale».** Los seis puzles están en la historia, con ático, trozos del mapa y `v:2`. Un robot la jugó de 0 a 8 en 390×844 y 1280×800 (solo dio 404 `favicon.ico`); cambiaba de zona directamente, sin metro ni selector, y saltaba las escenas. El mapa no tiene botón en El Centro (no se toca). Textos nuevos y dibujos de los trozos 1, 2, 3 y 5 son propuesta de Claude.
+2. **FASE 5B: HECHA.** Los seis puzles, el ático, los cinco trozos y las partidas viejas (`v:2` en `tkj_ciudad`). Los niveles medio y difícil existen en `retos.js`, pero la historia solo abre el fácil.
+   - El botón de los trozos no sale en El Centro (no se toca ese mapa).
+   - `monta.py` ya no reproduce el `plaza.js` de ahora: `peli()` se cambió a mano, igual, en `motor.js` y en `plaza.js`. No regenerar sin comparar antes.
 3. **Tres chapas del Parque sin dibujo:** `flores`, `tiovivo` y `turno`. Las reglas están hechas y comprobadas; falta pintarlas en `dibujos.js`. Hoy no abren nada, y como van en orden, no se pasa de la 2. En `tiovivo` caes y DESPUÉS gira todo contigo encima. En `turno` se toca un caballo y luego la casilla: la jugada es `[desde, hasta]`. El perro del nivel 4 es un emoji provisional.
-4. **Charlas de cerca que faltan:** Vera (está en El Centro) y el Primo (sale en una escena). Poses y fondos hechos, en `editor/s/charlas/`.
-5. **La isla.** Hecho : desde el paso 8, Salitre te lleva en barca (el viaje entero, solo la primera vez: `d.vio`) → mapa de La Isla → **La Playa** (`d.pl` 0 a 5, `d.mar` niveles de marea). La corbata rota es la primera pista de que Salitre ya vino, con su hermano. → **La Selva** (`d.se` 0 a 5, `d.rk` niveles de los reyes, `d.velas` velas para el altar, `d.si` = Salitre ya sabe lo del pedestal). El Rey Potro te da la primera de las cuatro velas; en el pedestal vacío, Simón (el hermano de Salitre) dejó escrito «espérame en la barca, vuelvo rey». Falta, por orden: Pueblo de los Mil Reyes, río de lava y **el altar** (velas de los cuatro reyes y tres finales). Fondos y reyes dibujados en `editor/s/charlas/`. En Developer: «Viaje a la isla».
-6. **Más adelante:** el final, niveles de El Puerto, barcos y oleaje en movimiento.
+4. **FASE 5C: HECHA.** Historia de 0 a 8 jugada de forma automática en 390×844 y 1280×800, sin errores ni 404 (saltando las escenas).
+5. **Charlas de cerca que faltan:** el Primo (sale en una escena; poses y fondo hechos, en `editor/s/charlas/`) y los de los sitios nuevos (Paquita, Paloma, Silvio, Tino, Martita, Nereida, caballo negro), que hoy hablan con bocadillos.
+6. **La isla.** Hecho: desde el paso 8, Salitre te lleva en barca (el viaje entero, solo la primera vez: `d.vio`) → mapa de La Isla → **La Playa** (`d.pl` 0 a 5, `d.mar` niveles de marea). La corbata rota es la primera pista de que Salitre ya vino, con su hermano. → **La Selva** (`d.se` 0 a 5, `d.rk` niveles de los reyes, `d.velas` velas para el altar, `d.si` = Salitre ya sabe lo del pedestal). El Rey Potro te da la primera de las cuatro velas; en el pedestal vacío, Simón (el hermano de Salitre) dejó escrito «espérame en la barca, vuelvo rey». Falta, por orden: Pueblo de los Mil Reyes, río de lava y **el altar** (velas de los cuatro reyes y tres finales). Fondos y reyes dibujados en `editor/s/charlas/`. En Developer: «Viaje a la isla».
+7. **Más adelante:** el final, niveles de El Puerto, barcos y oleaje en movimiento.
+
+**Taxi bloqueado (lo pidió Oier):** no lleva a ningún mapa antiguo (Jardín, Lava, Luna, Sabana) hasta que él avise. Para abrirlo: `TXBLO=false` en `index.html`.
 
 **Decisiones pendientes de Oier**
 - **Propuestas de Claude, sin aprobar.** Isla: playa con huellas en L; selva con reyes de piedra (el suelo se hunde donde ya has pisado); pueblo donde todos se creen reyes (colocarlos sin que se ataquen); el naufragio es el barco de Salitre, que ya vino y lo calló; puente y lava que sube una fila cada dos saltos; templo con el Rey Viejo y tres finales (ponértela y ser de piedra, devolverla, enterrarla). Ciudad: apagón con Aurora, pizza de Rafa al ático, maleta de Nico, corona falsa en la grúa de Bruno, despedida de Alba y Teo.
 - La escena `calle` (los oficinistas de frente) ya no sale. Propuesta: la primera vez que vas a la oficina.
 - ¿Acortar la escena de la cama (7 s) y el traveling (9 s)? Las dos se pueden saltar.
 - ¿Salitre es de fiar? ¿Cómo llegó la corona a la isla? ¿Final con tres opciones?
-- Personajes dibujados y sin usar: Martita, Tino, Nereida y el caballo negro (`editor/s/personajes/nuevos/`).
+- Personajes en los sitios: Martita, Tino, Nereida, Paquita, Paloma, Silvio y el caballo negro (`editor/s/personajes/nuevos/`).
 
 ## 5. Historia v2: «El mapa de los saltos» (aprobada por Oier, 29-12-2026)
-Ya está en el juego. El borrador anterior está en `HISTORIAL.md`.
+Está hecha. El borrador anterior está en `HISTORIAL.md`.
 
-**Pasos en el código** (`CIUH.st`): los de la tabla, más 0 = aún no ha despertado; Hora punta sale en el paso 1, en la puerta de la oficina.
+**Pasos en el código** (`CIUH.st`): 0 aún no ha despertado · 1 oficina (`punta` en la puerta, `sello` en la mesa) · 2 cine y `jaque` · 3 Eusebio, `mesas` · 4 ático, `espejo` · 5 casa · 6 Puerto: la carta y, con ella cerrada, Teo y `faro` · 7 llave y Salitre · 8 zarpar. Marcas sueltas: `punta`, `peli` (película ya vista) y `faro`. `CIUH.trozos` dice cuántos trozos llevas.
 
 **Por qué hay que pasar por todas las zonas.** Hace veinte años Salitre encontró el mapa de la isla de la corona. Para que nadie fuera solo, lo rompió en cinco trozos y los repartió. El mapa está escrito en saltos de L, así que nadie supo leerlo y cada uno acabó usando su trozo para otra cosa. Tú lees las L sin querer. En el borde de cada trozo está dibujado el sitio donde se guarda el siguiente.
 
@@ -95,7 +106,7 @@ Ya está en el juego. El borrador anterior está en `HISTORIAL.md`.
 
 - **Tema:** la ciudad te enseña a avanzar casilla a casilla, en línea recta. Tú andas en L. Cada puzle es un poco menos gris que el anterior.
 - **La duda** se mantiene: cada trozo tiene explicación normal (papel reciclado, marcapáginas, calzo, cuadro, tapón), así que nadie te cree hasta que los juntas.
-- **Los recuerdos** (vapor, viejo «¡Bu!», plano del metro) dejan de ser un paso obligatorio: quedan como detalles opcionales del Distrito.
+- **Los recuerdos** (vapor, Don Fausto «¡Bu!» (antes un fantasma), plano del metro) son detalles opcionales del Distrito desde el paso 2.
 - **El traje** se va deshaciendo (pendiente de dibujo): corbata floja al salir del cine, sin chaqueta al zarpar.
 - Quien ya tenga un `tkj_ciudad` guardado con la historia vieja debe seguir pudiendo entrar: añadir `v:2` y, si falta, empezar la nueva desde 0 sin tocar nada más.
 
@@ -123,9 +134,21 @@ Ninguno es de rellenar figuras. Todos: solo te mueves en L; se tocan las casilla
    - Medio, 12 saltos: agua en (0,3)(1,1)(2,0)(2,1)(2,3)(2,5)(3,3)(3,5)(4,3)(5,1).
    - Difícil, 16 saltos: agua en (0,4)(1,1)(2,1)(2,3)(3,2)(3,3)(3,5)(4,1)(5,0)(5,5).
 
+## 6b. Sitios escondidos y tiendas
+Mapas pequeños por los que se anda, como la Oficina (`ciudad/sitios/lugares.js`; zonas `cueva`, `invernadero` y `almacen`). No hacen falta para la historia. Se entra tocando la puerta en la calle; el puzle se abre al tocar lo del centro (`ciudad/sitios/sitios.js`). Brillan hasta que se pasan; 40 monedas la primera vez. Se guardan en `tkj_sitios`. Fuentes en `editor/s/<sitio>/` (pintura de Gemini, `datos.py`, `oclu.py`).
+- **La cueva** (El Parque, detrás del tiovivo; dentro, Tino): el número de cada casilla dice cuántos abismos hay a un salto. Se saca sin adivinar. 7 saltos.
+- **El invernadero** (El Parque; dentro, Martita): la enredadera crece una casilla por salto; las tijeras la cortan. 3 orquídeas y la puerta. 8 saltos.
+- **El almacén** (El Puerto, junto a la grúa; dentro, Nereida): si caes en una caja, se corre hacia la pata corta de la L. 7 saltos.
+- **Las tiendas de El Distrito.** Puzles en `ciudad/sitios/tiendas.js`, 9 saltos cada uno:
+  - **El café** (El Distrito, junto a tu casa; Paquita): lleva cada taza a la mesa de su color, de una en una.
+  - **El hotel** (El Distrito, donde Nico; Paloma y el caballo negro): cada llave abre las puertas de su color; llega a la 64.
+  - **La relojería** (El Distrito, tienda de la esquina; Silvio): toca las campanas 1 a 4 en orden; el péndulo barre una columna por salto.
+- **Para añadir otro sitio:** pintura en `editor/s/<sitio>/<sitio>-hd.webp`, `datos.py`, `oclu.py`, `mapa_hd.py`, y `repasa_sitios.py <sitio>` para ver la transparencia con caballos en todos los bordes; copiar `salida/` a `ciudad/sitios/<sitio>/`; entrada en `L` y `SALE` de `lugares.js`; reglas, dibujo y textos en `tiendas.js`; la puerta en su zona; y su nombre en la expresión `/^(of|atico|…)/` de `index.html` (sale dos veces).
+- **Ideas sin hacer:** la torre en ruinas y la caseta de barcas (Parque), el paso bajo la vía (Distrito), los arcos del ancla y el barco de vapor (Puerto).
+
 ## 7. Cómo probar
-- Reglas: `node editor/herramientas/prueba_retos.js` y `node editor/herramientas/prueba_parque.js` (todo «bien»).
+- Reglas: `node editor/herramientas/prueba_retos.js` y `node editor/herramientas/prueba_parque.js` y `node editor/herramientas/prueba_sitios.js` (todo «bien»).
 - Puzles sueltos: abre `editor/retos.html` con Live Server.
 - En el navegador, con Playwright: `editor/herramientas/prueba.py`. Sin acceso al CDN, `THREE=/ruta/three.min.js`.
-- En la consola: `CIUH.st` (paso), `CIUH.pon({st:3})` (saltar a un paso), `ciuGran(null,0,'parque')` (abrir una zona: `centro`, `distrito`, `parque`, `puerto`, `ofent`, `ofpiso`), `CIMAP.dbg` (posición, zonas, transparencia).
+- En la consola: `CIUH.st` (paso), `CIUH.pon({st:3})` (saltar a un paso), `ciuGran(null,0,'parque')` (abrir una zona: `centro`, `distrito`, `parque`, `puerto`, `ofent`, `ofpiso`, `atico`), `CIMAP.dbg` (posición, zonas, transparencia).
 - Comprobado el 29-12-2026 en Chrome simulado, sin errores: leyenda, final, ojos, despertar, dormir, créditos, las zonas con su música, los seis puzles y las chapas 1 y 4. **Sin comprobar:** móvil real, sonido y la historia seguida de principio a fin después de estos cambios.

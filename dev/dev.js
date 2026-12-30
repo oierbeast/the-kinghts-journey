@@ -6,13 +6,13 @@
 (()=>{'use strict';
 const q=(e,s)=>e.querySelector(s),dev=()=>!!SET.dev,cx=()=>innerWidth/2,cy=()=>innerHeight/2;
 /* ---- la historia de la ciudad y la isla, por orden. si(d) = ya has llegado a ese paso; pon = lo que cambia al entrar en el; z,p = donde pasa ---- */
-const BASE={v:2,st:0,carta:'sin',llave:0,entregada:0,trato:0,punta:0,vista:0,visto:0,pl:0,mar:0,vio:0,se:0,rk:0,velas:0,si:0};
+const BASE={v:2,st:0,carta:'sin',llave:0,entregada:0,trato:0,punta:0,vista:0,visto:0,peli:0,faro:0,pl:0,mar:0,vio:0,se:0,rk:0,velas:0,si:0};
 const PASOS=[
 {t:'El despertar',si:()=>true,pon:{},z:'distrito'},
 {t:'Hora punta, en la puerta de la oficina',si:d=>d.st>=1,pon:{st:1},z:'distrito',p:[3960,2150,'porche_oficina']},
 {t:'El formulario del piso 27',si:d=>d.st>1||d.st===1&&d.punta,pon:{punta:1},z:'ofpiso',p:[2000,860,'piso']},
 {t:'El cine: jaque al rey',si:d=>d.st>=2,pon:{st:2},z:'centro'},
-{t:'La mesa coja de Eusebio',si:d=>d.st>=3,pon:{st:3,vista:1},z:'parque',p:[2330,1400,'glorieta']},
+{t:'La mesa coja de Eusebio',si:d=>d.st>=3,pon:{st:3,vista:1,peli:1},z:'parque',p:[2330,1400,'glorieta']},
 {t:'Tu hermano, en el ático',si:d=>d.st>=4,pon:{st:4},z:'atico',p:[1700,880,'suelo']},
 {t:'A casa, a no dormir',si:d=>d.st>=5,pon:{st:5},z:'casa'},
 {t:'La carta de Alba',si:d=>d.st>=6,pon:{st:6},z:'puerto',p:[2150,1480,'plaza']},
@@ -28,8 +28,8 @@ const PASOS=[
 {t:'El pedestal vacío',si:d=>d.se>=2,pon:{se:2,rk:1},z:'selva',p:[1700,640,'claro']},
 {t:'La vela del Rey Potro',si:d=>d.se>=3,pon:{se:3},z:'selva',p:[1640,1290,'claro']},
 {t:'Las luces del pueblo',si:d=>d.se>=4,pon:{se:4,velas:1},z:'selva',p:[1700,640,'claro']}];
-const SITIOS=[['','La Ciudad'],['centro','El Centro'],['distrito','El Distrito'],['parque','El Parque'],['puerto','El Puerto'],['casa','Tu casa'],['ofent','La Oficina'],['ofpiso','Piso 27'],['atico','El ático'],['isla','La Isla'],['playa','La Playa'],['selva','La Selva']];
-const PUZ=[['punta','Hora punta',1],['sello','Formulario 27-B',1],['jaque','Jaque al rey',1],['mesas','Eusebio',1],['espejo','El espejo',1],['faro','El faro',1],['nenufares','Nenúfares',1],['flores','Flores',1],['tiovivo','Tiovivo',1],['perro','El perro',1],['turno','Por turnos',1],['marea','La marea',3],['reyes','Reyes de piedra',3]],NIV=['facil','medio','dificil'];
+const SITIOS=[['','La Ciudad'],['centro','El Centro'],['distrito','El Distrito'],['parque','El Parque'],['puerto','El Puerto'],['casa','Tu casa'],['ofent','La Oficina'],['ofpiso','Piso 27'],['atico','El ático'],['cafe','El café'],['hotel','El hotel'],['relojeria','La relojería'],['cueva','La cueva'],['invernadero','El invernadero'],['almacen','El almacén'],['isla','La Isla'],['playa','La Playa'],['selva','La Selva']];
+const PUZ=[['punta','Hora punta',1],['sello','Formulario 27-B',1],['jaque','Jaque al rey',1],['mesas','Eusebio',1],['espejo','El espejo',1],['faro','El faro',1],['nenufares','Nenúfares',1],['flores','Flores',1],['tiovivo','Tiovivo',1],['perro','El perro',1],['turno','Por turnos',1],['cafe','El café',1],['hotel','El hotel',1],['relojeria','La relojería',1],['cueva','La cueva',1],['invernadero','El invernadero',1],['almacen','El almacén',1],['marea','La marea',3],['reyes','Reyes de piedra',3]],NIV=['facil','medio','dificil'];
 const puzles=()=>{window.CIUMAREA&&CIUMAREA();window.CIUREYES&&CIUREYES();return PUZ.filter(p=>['punta','sello','jaque','mesas','espejo','faro'].includes(p[0])||(window.CIUPARQUED||{})[p[0]]).flatMap(p=>Array.from({length:p[2]},(_,i)=>({k:p[0],n:NIV[i],t:p[1]+(p[2]>1?' '+(i+1):'')})))};
 const MUN=['Jardín','Islas','Desierto','Nieve','Lava','Espacio','Película'];
 /* ---- la hoja ---- */
@@ -58,7 +58,7 @@ const abre=v=>{E.classList.toggle('on',v);if(v){pinta();const s=q(E,'.C .s');s&&
 q(E,'.D').onclick=()=>{audio();son();abre(true)};q(E,'.F').onclick=q(E,'.T button').onclick=()=>abre(false);
 const bot=(t,f,c='')=>{const b=document.createElement('button');b.className=c;if(typeof t==='string')b.textContent=t;else b.append(...t);b.onclick=()=>{if(bus)return;son();f(b)};return b},el=(k,t,c='')=>{const e=document.createElement(k);e.textContent=t;e.className=c;return e};
 /* ---- tu partida de verdad, guardada antes de tocar nada ---- */
-const CL=['camp','done','coh','lch','wd','nova','cine','cin1','fin','int','desp','cre','ley','sk','mon','prg','tut1','skx','jex','alc','rkt','rkD','mat','dvb'],LS=['tkj_ciudad','tkj_parque','tkj_sitios'];
+const CL=['camp','done','coh','lch','wd','nova','cine','cin1','fin','int','desp','cre','ley','sk','mon','prg','tut1','skx','jex','alc','rkt','rkD','mat','dvb'],LS=['tkj_ciudad','tkj_parque','tkj_sitios','tkj_ecos','tkj_cine','tkj_pizza'];
 const guarda=()=>{if(SET.dv2)return;const s={},l={};CL.forEach(k=>{if(SET[k]!==undefined)s[k]=SET[k]});LS.forEach(k=>{l[k]=localStorage.getItem(k)});SET.dv2=JSON.parse(JSON.stringify({s,l}));store()};
 const vuelve=()=>{const b=SET.dv2;if(!b)return;CL.forEach(k=>{if(k in b.s)SET[k]=b.s[k];else delete SET[k]});LS.forEach(k=>b.l[k]===null||b.l[k]===undefined?localStorage.removeItem(k):localStorage.setItem(k,b.l[k]));delete SET.dv2;store();location.reload()};
 const seguro=(t,f)=>bot(t,b=>{if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='¿Seguro? Toca otra vez';clearTimeout(arm);arm=setTimeout(()=>{b.classList.remove('arm');b.textContent=t},3000);return}clearTimeout(arm);f()},'a r');
@@ -75,7 +75,7 @@ const ciudad=()=>{const k=donde(),n=PASOS.length;
  p:[['Historia',()=>PASOS.map((p,i)=>bot([el('i',i<k?'✓':''+(i+1)),el('span',p.t)],()=>paso(i),'l'+(i===k?' s':i<k?' h':'')))],
  ['Ir a',()=>SITIOS.map(([z,t])=>bot(t,()=>entra(z)))],
  ['Puzles',()=>{const L=puzles();return[bot('▶ Todos seguidos ('+L.length+')',()=>juega(L),'a h'),el('p','Con el botón «Ganar» pasas al siguiente; «Salir» lo corta. No cambian tu historia.'),...L.map((p,i)=>bot(p.t,()=>juega([p])))]}],
- ['Más',()=>[bot('+100 monedas',()=>{guarda();monMas(100);const m=document.querySelector('#cium .mon span');if(m)m.textContent=monHay();try{CIUSON_().mone()}catch(_){}}),bot('Ver el viaje en barca',()=>{abre(false);CIMAP.ocupa();CIUVIAJE({snd:CIUSON_()}).then(()=>entra('isla'))}),bot('Mapa principal',()=>{if(bus)return;bus=1;abre(false);irisM(cx(),cy(),0,d=>{CIMAP.fin();window.CIMAP=null;LCH=false;lvPan().style.overflow='';NEWLV=0;setTab('tabLevels');renderLevels();musSync();d.remove();lvBusy=true;irisM(cx(),cy(),1,()=>{lvBusy=false;bus=0})})},'a'),...miPartida(),seguro('Historia de la ciudad, desde cero',()=>paso(0))]]]}};
+ ['Más',()=>[bot('+100 monedas',()=>{guarda();monMas(100);const m=document.querySelector('#cium .mon span');if(m)m.textContent=monHay();try{CIUSON_().mone()}catch(_){}}),bot('Ver el viaje en barca',()=>{abre(false);CIMAP.ocupa();CIUVIAJE({snd:CIUSON_()}).then(()=>entra('isla'))}),bot('Mapa principal',()=>{if(bus)return;bus=1;abre(false);irisM(cx(),cy(),0,d=>{CIMAP.fin();window.CIMAP=null;LCH=false;lvPan().style.overflow='';NEWLV=0;setTab('tabLevels');renderLevels();musSync();d.remove();lvBusy=true;irisM(cx(),cy(),1,()=>{lvBusy=false;bus=0})})},'a'),...miPartida(),seguro('Olvidar a los 11 personajes del sueño',()=>{guarda();Object.keys(CIUECOS.D).forEach(k=>delete CIUECOS.D[k]);localStorage.removeItem('tkj_ecos');entra('distrito')}),seguro('Historia de la ciudad, desde cero',()=>paso(0))]]]}};
 /* ---- mapa principal ---- */
 const hecho=n=>{const v=SET.done&&SET.done[n];return v===1||v===2},va=()=>{const n=Math.min(LEVELS.length,SET.camp||1);return n===LEVELS.length&&hecho(n)?n+1:n};
 /* deja el juego como si acabaras de llegar al nivel n (n = 29: campaña acabada) */
@@ -93,7 +93,7 @@ const mapa=()=>{const n=va(),T=LEVELS.length,fin=n>T,z=Math.min(6,(n-1)>>2);
 function pinta(){if(!ctx)return;const V=(ctx==='ciudad'?ciudad:mapa)();q(E,'.T small').textContent=V.s;q(E,'.T b').textContent=V.b;const g=q(E,'.G');g.textContent='';g.append('▶ '+V.g[0],el('small',V.g[1]));g.onclick=()=>{if(bus)return;son();V.g[2]()};
  q(E,'.B').replaceChildren(...V.f.filter(Boolean));q(E,'.P').replaceChildren(...V.p.map(([t],i)=>{const b=bot(t,()=>{pes[ctx]=i;pinta();q(E,'.C').scrollTop=0;const s=q(E,'.C .s');s&&s.scrollIntoView({block:'center'})},i===pes[ctx]?'s':'');return b}));const c=q(E,'.C'),y=c.scrollTop;c.replaceChildren(...V.p[pes[ctx]][1]());c.scrollTop=y}
 /* ---- cuando se ve: ni en escenas, ni en charlas, ni con otra ventana abierta ---- */
-const TAPA='#ciret,#cha,#ciesc,#ciuq,#txm,#skm,#ske,.viaje,.paso,.cama,.irm,#leyN,#jex,#tnd';
+const TAPA='#ciret,#cha,#ciesc,#ciuq,#txm,#skm,#ske,.viaje,.paso,#cimt,#citv,#ciac,#cipe,#cipz,.cama,.irm,#leyN,#jex,#tnd';
 const mira=()=>{let c='',l=false;if(dev()){const L=$('luna');if(L){l=!!(window.DVGANA&&DVGANA.el===L&&!document.querySelector('.irm'))}else if(!document.querySelector(TAPA)){if(window.CIMAP)c=CIMAP.el.isConnected&&!CIMAP.el.hidden&&!bus?'ciudad':'';else if(mapOn()&&!lvBusy&&!LCH&&!INT&&!going)c='mapa'}}
  q(E,'.L').hidden=!l;if(c!==ctx){ctx=c;if(c&&E.classList.contains('on'))pinta();else E.classList.remove('on')}q(E,'.D').style.display=c?'':'none';E.classList.toggle('sim',!!SET.dv2);E.hidden=!c&&!l};
 q(E,'.L').onclick=()=>{const g=window.DVGANA;window.DVGANA=null;son();g&&g.f()};
