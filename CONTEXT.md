@@ -1,6 +1,6 @@
 # CONTEXT: The Knight's Journey
 
-**Actualizado el 29-12-2026, 22:30. Lee solo este archivo para empezar.** `main` lo lleva todo: campaña, leyenda, sueño y ciudad. El detalle antiguo (cómo se hizo cada cosa, El Puerto, ideas descartadas) está en `HISTORIAL.md`: ábrelo solo si lo necesitas, y si algo choca, manda este archivo.
+**Actualizado el 30-12-2026, 01:20. Lee solo este archivo para empezar.** `main` lo lleva todo: campaña, leyenda, sueño y ciudad. El detalle antiguo (cómo se hizo cada cosa, El Puerto, ideas descartadas) está en `HISTORIAL.md`: ábrelo solo si lo necesitas, y si algo choca, manda este archivo.
 
 ## 1. Reglas de Oier
 - Responde en español, corto y directo. Cambia solo lo que pida.
@@ -62,9 +62,11 @@ Campaña → última partida → «The End» → se cierran los ojos → **¿seg
    - Eusebio está en El Distrito y en El Parque: quitarlo del primero.
 3. **Tres chapas del Parque sin dibujo:** `flores`, `tiovivo` y `turno`. Las reglas están hechas y comprobadas; falta pintarlas en `dibujos.js`. Hoy no abren nada, y como van en orden, no se pasa de la 2. En `tiovivo` caes y DESPUÉS gira todo contigo encima. En `turno` se toca un caballo y luego la casilla: la jugada es `[desde, hasta]`. El perro del nivel 4 es un emoji provisional.
 4. **FASE 5C:** jugar la historia de 0 a 8 de forma automática en 390×844 y 1280×800, sin errores ni 404.
-5. **Más adelante:** la isla y el final, niveles de El Puerto, barcos y oleaje en movimiento.
+5. **Charlas de cerca que faltan:** Vera (está en El Centro) y el Primo (sale en una escena). Poses y fondos hechos, en `editor/s/charlas/`. El fondo del Hermano es el ático: encaja cuando el ático entre en la historia.
+6. **Más adelante:** la isla y el final (mapa, ruta, cuatro fondos y cuatro «reyes» dibujados en `editor/s/charlas/`), niveles de El Puerto, barcos y oleaje en movimiento.
 
 **Decisiones pendientes de Oier**
+- **Propuestas de Claude, sin aprobar.** Isla: playa con huellas en L; selva con reyes de piedra (el suelo se hunde donde ya has pisado); pueblo donde todos se creen reyes (colocarlos sin que se ataquen); el naufragio es el barco de Salitre, que ya vino y lo calló; puente y lava que sube una fila cada dos saltos; templo con el Rey Viejo y tres finales (ponértela y ser de piedra, devolverla, enterrarla). Ciudad: apagón con Aurora, pizza de Rafa al ático, maleta de Nico, corona falsa en la grúa de Bruno, despedida de Alba y Teo.
 - La escena `calle` (los oficinistas de frente) ya no sale. Propuesta: la primera vez que vas a la oficina.
 - ¿Acortar la escena de la cama (7 s) y el traveling (9 s)? Las dos se pueden saltar.
 - ¿Salitre es de fiar? ¿Cómo llegó la corona a la isla? ¿Final con tres opciones?
