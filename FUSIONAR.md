@@ -1,3 +1,5 @@
+> **Cumplido el 30-12-2026: ya está dentro de `main`.** Queda solo de referencia (los 11 personajes del sueño); lo que manda es `CONTEXT.md`.
+
 # Para Claude Code: qué trae la rama `centro` y cómo juntarla
 
 **30-12-2026.** Esta rama sale de `main` en el commit `950099a` («Charlas de cerca: ya no aparece nuestro caballo»). Nada de esto está en `main` todavía. Sirve para juntar esta versión con la de otro chat sin perder nada de ninguna de las dos.

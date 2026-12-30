@@ -1,6 +1,6 @@
 # CONTEXT: The Knight's Journey
 
-**Actualizado el 30-12-2026 (rama `union-centro`: la carpeta de Oier con la isla + la rama `centro`; sin llevar a `main`). Lee solo este archivo para empezar.** Aquí está todo: campaña, leyenda, sueño, ciudad (historia, sitios, tiendas, El Centro por dentro, 11 personajes del sueño, metro), la isla (La Playa y La Selva) y el Developer. **Había dos FASE 5B: se quedó la de la carpeta de Oier** (textos, `trozos.js`, `CIUH.reto`, ático en `atico.js`), porque es la que le gusta; de la otra vienen los sitios, el marco vacío del ático, los brillos y «No puede ser casualidad». El detalle antiguo (cómo se hizo cada cosa, El Puerto, ideas descartadas) está en `HISTORIAL.md`: ábrelo solo si lo necesitas, y si algo choca, manda este archivo.
+**Actualizado el 30-12-2026 (`main` lleva ya todo: la carpeta de Oier con la isla, la rama `centro` y el Faraón). Lee solo este archivo para empezar.** Aquí está todo: campaña, leyenda, sueño, ciudad (historia, sitios, tiendas, El Centro por dentro, 11 personajes del sueño, metro), la isla (La Playa y La Selva), los jefes (Rey Viejo y Faraón) y el Developer. **Había dos FASE 5B: se quedó la de la carpeta de Oier** (textos, `trozos.js`, `CIUH.reto`, ático en `atico.js`), porque es la que le gusta; de la otra vienen los sitios, el marco vacío del ático, los brillos y «No puede ser casualidad». El detalle antiguo (cómo se hizo cada cosa, El Puerto, ideas descartadas) está en `HISTORIAL.md`: ábrelo solo si lo necesitas, y si algo choca, manda este archivo.
 
 ## 1. Reglas de Oier
 - Responde en español, corto y directo. Cambia solo lo que pida.
@@ -12,8 +12,8 @@
 - Descartado, no repetir: fondos en espejo, modo Pixel Art, modo 8×16, skins dibujadas genéricas, Centro con calles en cruz, cruzar la carretera a caballo, edificios todos iguales o apagados, botones «Entrar/Volver» en el mapa.
 
 ## 2. Dónde está cada cosa
-- **Repo** `oierbeast/the-kinghts-journey`. Ramas: `main` (el juego de ahora) · `main-antiguo` (antes de la ciudad y el sueño, `0d9d29c`) · `ciudad-v2`, `leyenda-y-sueno` y `fase-5` (ya dentro de `main`).
-- **Ordenador de Oier:** `Descargas\KNIGHT JOURNEY\the-kinghts-journey-main` es la carpeta de la que sale esta unión (rama `isla-carpeta`), pero no es un clon de git. `-prueba` y `-antes-2026-12-29` son copias viejas: no trabajar ahí.
+- **Repo** `oierbeast/the-kinghts-journey`. Ramas: `main` (el juego de ahora) · `main-antiguo` (antes de la ciudad y el sueño, `0d9d29c`) · `union-centro` (de donde salió la última subida a `main`, 30-12-2026) · `ciudad-v2`, `leyenda-y-sueno`, `fase-5`, `charlas` y `centro` (ya dentro de `main`).
+- **Ordenador de Oier:** `Descargas\KNIGHT JOURNEY\the-kinghts-journey-main` tiene el mismo juego que `main`, salvo parte de `editor/` (fuentes y pruebas), pero no es un clon de git: lo que cambie ahí no se sube solo. Dentro, `_antes-de-la-isla/` y `_antes-de-centro/` son copias de seguridad. `-prueba` y `-antes-2026-12-29` son copias viejas: no trabajar ahí.
 - **Juego en línea** (artifact de Claude): versión vieja, de otra cuenta y con tope de 512 archivos; el juego tiene unos 700 sin `editor/`. Propuesto a Oier: GitHub Pages desde `main`. Sin activar que se sepa.
 - **Stack:** HTML y JS sin frameworks ni build. three.js r128 por CDN; canvas 2D para mapas y ciudad. Se prueba con Live Server (con doble clic no carga la ciudad).
 
@@ -75,7 +75,7 @@ Campaña → última partida → «The End» → se cierran los ojos → **¿seg
 **Tiempos que ha elegido Oier (30-12-2026):** saltos del mapa rápidos y a velocidad constante, sin acelerar ni frenar; el estreno de un nivel o un mundo, lento; dentro de los niveles, salto de 0,30 s y se recuerda el toque en pleno salto (en el cine 0,42 s: cada salto es una nota). Candado en todos los niveles cerrados que se ven.
 
 ## 4. Qué falta, por orden
-1. **Que Oier lo pruebe en un móvil de verdad y escuche el sonido.** Nada de esto se ha probado así: fluidez, tacto, memoria, las canciones y sus bucles, la nana y el despertador.
+1. **Que Oier lo pruebe en un móvil de verdad y escuche el sonido.** Nada de esto se ha probado así: fluidez, tacto, memoria, las canciones y sus bucles, la nana y el despertador. Tampoco se ha oído la música y los efectos del Faraón, ni se ha jugado su combate entero a mano, ni los niveles 26, 27 y 28 enteros con el salto que recuerda el toque.
 2. **FASE 5B: HECHA.** Los seis puzles, el ático, los cinco trozos y las partidas viejas (`v:2` en `tkj_ciudad`). Los niveles medio y difícil existen en `retos.js`, pero la historia solo abre el fácil.
    - El botón de los trozos no sale en El Centro (no se toca ese mapa).
    - `monta.py` ya no reproduce el `plaza.js` de ahora: `peli()` se cambió a mano, igual, en `motor.js` y en `plaza.js`. No regenerar sin comparar antes.

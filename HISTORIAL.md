@@ -2,6 +2,16 @@
 
 > Es el `CONTEXT.md` anterior, guardado entero. Sirve para el detalle; donde contradiga a `CONTEXT.md`, no vale. Los números de línea son viejos.
 
+## 30-12-2026: lo que entró en `main`
+- **La isla:** viaje en barca, mapa, La Playa (marea) y La Selva (reyes de piedra), con transición entre las dos; la habitación del apartamento.
+- **Unión con `centro`:** 11 personajes del sueño, vecinos, cine, pizzería, metro y seis sitios y tiendas. Sin el león ni el caballo fantasma del Distrito.
+- **Developer nuevo** (`dev/dev.js`).
+- **Mapa de campaña:** saltos más rápidos y encadenables, estreno de nivel y de mundo lento, candado en todos los niveles visibles. Se probó acelerar y frenar el salto y a Oier no le gustó.
+- **Completar un nivel:** de unos 7 s a unos 4 s; arreglados el caballo que tapaba el título, el «%» ilegible, el dorado de golpe en el cine y el velo al volver al mapa.
+- **Dentro de los niveles:** salto de 0,42 a 0,30 s (Galaxia de 0,82 a 0,60; el cine se queda en 0,42 por la melodía) y se recuerda el toque en pleno salto.
+- **Rey Viejo:** en simulación, un jugador cuidadoso ganaba el 43 % y ahora casi siempre; reglas al empezar.
+- **El Faraón**, las 8 caras nuevas del Principal, el Principal como único en escenas, jefes y ciudad, la tienda bloqueada y la música de los niveles de 0,1 a 0,3.
+
 ## 0. LEE ESTO PRIMERO: fusión de la leyenda y el sueño (29-12-2026, noche)
 Dos chats trabajan a la vez. Este bloque lo escribe el chat de la **historia** (leyenda y sueño) para el chat de la **ciudad**.
 
