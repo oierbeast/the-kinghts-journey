@@ -13,7 +13,7 @@ def pon(L,W,Hh,sal,k,base=2,cen=None):
 M=Image.open(R+'/mapa/marble.webp').convert('RGBA').crop((0,0,340,384));A=np.array(M)[...,3];ys=np.where(A.max(1)>60)[0];b=A[ys.max()-12]>120;pb=np.where(b)[0];pe=pb.max()-pb.min();print('peana marble',pe,ys.min(),ys.max())
 o=H.figs('caballo-caras',2,4);L=[(im,cx) for f in o for _,im,cx,p in f];p=np.median([p for f in o for *_,p in f]);k=min(pe/p,(ys.max()+1)/max(im.height for im,_ in L));print('k',k,pe/p);pon(L,340,384,'mapa/marble-caras.webp',k,384-ys.max()-1)
 o=H.figs('faraon',2,4);L=[(im,im.width/2) for f in o for _,im,cx,p in f];print([(i.width,i.height) for i,_ in L]);k=440/max(im.height for im,_ in L);pon(L,520,448,'jefes/faraon.webp',k)
-o=H.figs('pinguinos',2,4);L=[(im,im.width/2) for f in o for _,im,cx,p in f];print([(i.width,i.height) for i,_ in L]);k=232/max(im.height for im,_ in L);pon(L,260,240,'jefes/pinguinos.webp',k)
+# (los pinguinos, en 2D, salen de recorta_pinguinos.py)
 # el hielo del lago de la Nieve rompiendose: 4 pasos, con el borde difuminado para que se funda con el lago
 o=H.figs('hielo',2,2,True);L=[im for f in o for _,im,cx,p in f];print([(i.width,i.height) for i in L]);W,Hh=480,256;S=Image.new('RGBA',(W*4,Hh))
 yy,xx=np.mgrid[0:Hh,0:W];r=np.hypot((xx-W/2)/(W/2),(yy-Hh/2)/(Hh/2));mk=np.clip((.93-r)/.15,0,1)
