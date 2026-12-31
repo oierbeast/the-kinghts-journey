@@ -27,6 +27,7 @@
 | `cine/muda.js`, `nova/huida.js` | el cine mudo que explica qué ha pasado, recién llegado al mapa de la Película; la huida de la estrella, antes del nivel 24 (una vez cada una; se ven en Developer → Escenas) |
 | `jefes/rey-viejo.js` | el Rey Viejo (Lava). Las casillas vuelven solas (`VUE`), nunca te quedas sin salida (`socorre`) y al empezar salen las reglas (`reglas()`) |
 | `jefes/faraon.js` | el Faraón (**Nieve**): se entra por el pingüino faraón junto al agujero del lago helado; el hielo se rompe (`faMap`, `faIn` en `index.html`; `SET.done[108]`), desde que se acaba la Nieve. Premio: la Momia. Reglas en `FARAONR`; prueba: `node editor/herramientas/prueba_faraon.js`. Dibujos: `editor/s/faraon/` y `recorta_faraon.py` |
+| `cine/despegue.js`, `ciudad/pozo.js`, `cine/caida.js` | el viaje del cohete, la alcantarilla que se traga el mapa y la caída al mundo clásico (ver 3b) |
 | `mapa/marble-caras.webp` | 8 expresiones nuevas, solo del Caballo Principal: sorpresa, miedo, tristeza, risa, furia, duda, sueño, orgullo |
 | `ciudad/mapa.js` | La Ciudad: selector de zonas |
 | `ciudad/hd.js` | **motor común** de los mapas pintados: `CIUHD(C,o)`. Cada zona es un `.js` con su configuración `C` |
@@ -93,6 +94,20 @@ Hazlas en este orden. Al acabar cada una: pruébala en móvil (390×844) y orden
 **Gemini:** si falta un dibujo, no le preguntes: ábrelo con Chrome (sus cuentas ya están abiertas), sube como muestra un dibujo del juego para que salga el mismo estilo, pide fondo liso magenta o verde, descárgalo y recórtalo. En las escenas sale siempre el Caballo Principal.
 
 **Hora punta, la entrada: HECHO (31-12-2026).** Oier lo probó en su móvil y se quedaba clavado en la puerta: la flecha señalaba el suelo de delante y tocar ahí no abría nada. Ahora, en todas las zonas de `hd.js`, a la puerta del objetivo se entra tocando la puerta, la flecha o el suelo de delante, o llegando andando (`pObj`, `tocaP`, `entraP`). En la oficina, antes del puzle, `ciudad/distrito/choque.js` (`CIUCHOQUE`, 2,9 s, un toque la salta): los oficinistas te empujan, el café, el maletín y la tarjeta salen volando y la cámara acaba en el encuadre del puzle. Si sales del puzle y vuelves, se entra directo.
+
+**El viaje del cohete y la alcantarilla: HECHOS y en `main` (31-12-2026).**
+- **Cohete:** `cine/despegue.js` (`DESPEGA`, 9 s, un toque lo salta): cuenta atrás, sale disparado con la cámara detrás, nubes, se apaga el motor y flota entre planetas, su cara de cerca en la ventana, el ovni al lado y segundo acelerón. Tiempos en `T`. Cielo: `mapa/cielo-cohete.webp`. Lo llama `launch()`; si no carga, sale la escena vieja (`escena`).
+- **Alcantarilla:** `ciudad/pozo.js` (`CIUPOZO`: `pon`, `respira`, `traga`): la tapa salta, el agujero se ilumina y se traga al caballo y el mapa entero; túnel mientras carga la ciudad. Sitio en `CIUP`. La primera vez sigue llevando al nivel de las ratas (`ciuAbre`). Dibujos `ciudad/alc-*.webp`, fuentes en `editor/s/alcantarilla/` y `editor/s/cohete/`, recorte con `recorta_tapa.py`.
+- **Sin probar:** móvil de verdad y sonido.
+
+**La niebla de los mundos cerrados y la caída al mundo clásico: HECHAS y en `main` (31-12-2026).**
+- **Niebla:** `zClouds(z)` en `index.html` con `mapa/niebla.webp` (6 bancos de Gemini, 512×300). Tapa el mundo entero (también los lados en ordenador): color, resplandor, ojos y susurro de cada mundo en `NIE`. Al abrirse, los bancos se apartan (`.zc.open`).
+- **Caída:** `cine/caida.js` (`CAIDA`): túnel del agujero negro, tira de cine con el 3-2-1 donde pierde el color y se vuelve el caballo antiguo, cae, se estampa, se mira y le encanta. Entera la primera vez (10,5 s, `SET.cai`), corta las demás (5 s); un toque la salta. La llama `caidaVer` tras la estrella y al entrar por el aro. **Sustituye a la tele y a la cuenta** (`teleOn`, `cuenta`), que quedan de reserva si no carga o con movimiento reducido. Verla: Developer → Escenas → «Caída al clásico».
+- Dibujos: `cine/caida-poses.webp` (6 poses de 460×460), `cine/caida-fondo.webp`. Fuentes en `editor/s/niebla/` y `editor/s/caida/`; recorte con `recorta_caida.py`.
+- **Sin probar:** móvil de verdad (sobre todo la fluidez con la niebla) y sonido.
+
+**35 niveles nuevos: PROPUESTOS, sin aprobar ni meter en el juego.** 5 por mapa, en `editor/propuestas/niveles35.png` (lámina) y `niveles35.json` (tableros y soluciones comprobadas); se generan con `niveles35.py`. Dos figuras por mapa y tres con una regla propia: setas que rebotan, corriente, 4 gotas de agua, hielo, lava que respira y agujeros de gusano. En la Película, las cinco son figuras normales (lo pidió Oier).
+**Nombre nuevo para el Rey Viejo: por elegir** (propuestos: Rey Ceniza, Rey Sin Trono, Rey Rescoldo, Don Basalto, Rey Olvidado).
 
 **C. También pendiente:** revisar con Oier los puzles de la ciudad uno a uno (punto 3 de abajo) y los tres primeros vídeos para Instagram y TikTok (apartado 4b).
 
