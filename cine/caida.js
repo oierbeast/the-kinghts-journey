@@ -6,14 +6,15 @@ window.CAIDA=o=>{'use strict';
 const{min,max,sin,cos,abs,exp,PI,pow,floor,hypot}=Math,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,su=(a,b,t)=>{t=cl((t-a)/(b-a));return t*t*(3-2*t)},mez=(a,b,u)=>a+(b-a)*u,az=n=>{const e=sin(n*127.1+3.7)*43758.5453;return e-floor(e)};
 /* cuanto dura cada cosa: tunel, tira, caida, estampado, manos, cara, encantado, cierre */
 const DU=o.corta?[.75,1.05,1.0,.75,0,0,.85,.5]:[1.7,1.65,1.55,1.25,1.05,1.05,1.25,.85],C=[.25];DU.forEach(d=>C.push(C[C.length-1]+d));const[TU,TI,CA,ES,MA,CR,EN,CI,FI]=C;
-const W=innerWidth,H=innerHeight,D=min(2,devicePixelRatio||1),S=min(W,H*.62),el=document.createElement('div'),cv=document.createElement('canvas'),x=cv.getContext('2d');
-el.style.cssText='position:fixed;inset:0;z-index:9420;background:#05050d;cursor:pointer;touch-action:none';cv.width=W*D;cv.height=H*D;cv.style.cssText='width:100%;height:100%;display:block';el.appendChild(cv);
+let W=1,H=1,D=1,S=1,e=1,fw=1,fh=1,suelo=0,huX=0,huY=0,CEL=1;const el=document.createElement('div'),cv=document.createElement('canvas'),x=cv.getContext('2d');
+el.style.cssText='position:fixed;inset:0;z-index:9420;background:#05050d;cursor:pointer;touch-action:none';cv.style.cssText='width:100%;height:100%;display:block';el.appendChild(cv);
 const pie=document.createElement('small');pie.textContent='Toca para saltar';pie.style.cssText='position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);text-align:center;font:600 .85rem system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 4px #000;pointer-events:none';el.appendChild(pie);document.body.appendChild(el);
 const img=s=>{const i=new Image();i.src=s;return i},ok=i=>i.complete&&i.naturalWidth,fon=img('cine/caida-fondo.webp'),pos=img('cine/caida-poses.webp'),car=img('mapa/marble-caras.webp'),toon=img('mapa/toon.webp');
 const P1=o.PUF('#fbfbf8','#cfcfcb'),CO=['255,214,120','255,150,70','190,120,255','110,200,255','255,246,214'],TL=Array.from({length:110},(_,i)=>[az(i)*2*PI,az(i+77),.5+az(i+177),CO[i%5]]);
 /* decorado: cubre de ancho y deja recorrido de arriba a abajo; suelo = donde pisa */
-const e=max(W/1200,H*1.36/2133),fw=1200*e,fh=2133*e,suelo=H-fh*.075,pan=t=>pow(su(CA+DU[2]*.12,ES,t),1.25)*(fh-H),huX=W/2,huY=fh*.13;
-const CEL=S*.84;
+/* se mide al empezar y cada vez que cambia la pantalla (pantalla completa, girar el movil) */
+const mide=()=>{W=innerWidth;H=innerHeight;D=min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;S=min(W,H*.62);e=max(W/1200,H*1.36/2133);fw=1200*e;fh=2133*e;suelo=H-fh*.075;huX=W/2;huY=fh*.13;CEL=S*.84};mide();addEventListener('resize',mide);
+const pan=t=>pow(su(CA+DU[2]*.12,ES,t),1.25)*(fh-H);
 /* una pose nueva (0 cae, 1 cabeza abajo, 2 tortita, 3 manos, 4 cara, 5 encantado), apoyada en (X,Y) por los pies o centrada */
 const pose=(k,X,Y,w,sx=1,sy=1,g=0,cen=0)=>{if(!ok(pos))return;x.save();x.translate(X,Y);x.rotate(g);x.scale(sx,sy);x.drawImage(pos,k*460,0,460,460,-w/2,cen?-w/2:-w*.985,w,w);x.restore()};
 const marmol=(X,Y,h,g,c)=>{if(!ok(car))return;x.save();x.translate(X,Y);x.rotate(g);x.drawImage(car,c*340,0,340,384,-h*340/384/2,-h/2,h*340/384,h);x.restore()};
@@ -69,10 +70,10 @@ function pinta(t){while(si<SO.length&&t>=SO[si][0]){try{SO[si][1]()}catch(_){}si
  x.restore();grano(t,1);
  const re=1-su(CA,CA+.22,t);if(re>0){x.globalAlpha=re;x.fillStyle='#f4f3ee';x.fillRect(0,0,W,H);x.globalAlpha=1}
  if(t>CI){/* se cierra en circulo: se para un momento en su cara */const u=(t-CI)/DU[7],R=hypot(W,H)*.75,r=u<.45?mez(R,CEL*.27,su(0,.45,u)):u<.72?CEL*.27*(1+.05*sin((u-.45)*40)*(1-u)):CEL*.27*(1-su(.72,.95,u));x.fillStyle='#050507';x.beginPath();const cx=W/2-CEL*.05,cy=suelo-CEL*.665,rr=max(0,r);x.rect(0,0,W,H);x.moveTo(cx+rr,cy);x.arc(cx,cy,rr,0,2*PI,true);x.closePath();x.fill('evenodd')}}
-const acaba=()=>{if(hecho)return;hecho=1;prep();x.setTransform(1,0,0,1,0,0);x.fillStyle='#050507';x.fillRect(0,0,cv.width,cv.height);pie.remove();o.fin()};
+const acaba=()=>{if(hecho)return;hecho=1;removeEventListener('resize',mide);prep();x.setTransform(1,0,0,1,0,0);x.fillStyle='#050507';x.fillRect(0,0,cv.width,cv.height);pie.remove();o.fin()};
 const prep=()=>{if(preH)return;preH=1;try{o.pre&&o.pre()}catch(q){console.error(q)}};
 const paso=n=>{if(!vivo||hecho)return;t0=t0||n;const t=(n-t0)/1000;try{pinta(t)}catch(q){console.error(q);acaba();return}if(t>=FI){acaba();return}raf=requestAnimationFrame(paso)};
 el.onclick=()=>acaba();
 /* primero lo pesado, con la pantalla en negro; y no empieza sin los dibujos (como mucho 1,5 s) */
 setTimeout(()=>{prep();Promise.race([Promise.all([fon,pos,car].map(i=>i.decode?i.decode().catch(()=>{}):0)),new Promise(r=>setTimeout(r,1500))]).then(()=>{if(vivo&&!hecho)raf=requestAnimationFrame(paso)})},60);
-return{el,T:C,pinta,quita(){vivo=0;cancelAnimationFrame(raf);el.style.pointerEvents='none';el.animate([{opacity:1},{opacity:0}],{duration:240,fill:'both'}).onfinish=()=>el.remove();setTimeout(()=>el.remove(),600)}}};
+return{el,T:C,pinta,quita(){vivo=0;removeEventListener('resize',mide);cancelAnimationFrame(raf);el.style.pointerEvents='none';el.animate([{opacity:1},{opacity:0}],{duration:240,fill:'both'}).onfinish=()=>el.remove();setTimeout(()=>el.remove(),600)}}};

@@ -6,8 +6,10 @@
 window.DESPEGA=o=>{'use strict';
 const{min,max,sin,cos,abs,exp,PI,pow,tanh,floor}=Math,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,su=(a,b,t)=>{t=cl((t-a)/(b-a));return t*t*(3-2*t)},mez=(a,b,u)=>a+(b-a)*u;
 const T={sale:1.5,corta:4.15,cerca:5.35,risa:6.05,lejos:6.75,ovni:6.85,agacha:7.75,acel:8.02,fin:9};
-const W=innerWidth,H=innerHeight,D=min(2,devicePixelRatio||1),M=min(W,H*.62),{k0,ox,oy,wd,RKI}=o,cv=document.createElement('canvas'),x=cv.getContext('2d');
-cv.width=W*D;cv.height=H*D;cv.className='esc';document.body.appendChild(cv);cv.animate([{opacity:0},{opacity:1}],{duration:300});
+let W=1,H=1,D=1,M=1,{k0,ox,oy,wd}=o;const{RKI}=o,cv=document.createElement('canvas'),x=cv.getContext('2d');
+/* se mide al empezar y cada vez que cambia la pantalla (pantalla completa, girar el movil); o.donde() = donde esta ahora el tramo del mapa */
+const mide=q=>{W=innerWidth;H=innerHeight;D=min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;M=min(W,H*.62);if(q&&o.donde){const z=o.donde();if(z&&z.k0>0)({k0,ox,oy}=z)}};mide();addEventListener('resize',mide);
+cv.className='esc';document.body.appendChild(cv);cv.animate([{opacity:0},{opacity:1}],{duration:300});
 const img=s=>{const i=new Image();i.src=s;return i},ok=i=>i&&(i.complete?i.naturalWidth||i.width:0),ca=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));return c},azar=n=>{const e=sin(n*127.1+11.7)*43758.5453;return e-floor(e)};
 const cielo=img('mapa/cielo-cohete.webp'),tie=img('mapa/despegue'+(wd?'-w':'')+'.webp'),lava=img('mapa/5-lava.webp'),li=wd&&img('mapa/lava-izq.webp'),ld=wd&&img('mapa/lava-der.webp'),pla=img('nova/cosas.webp'),cos_=img('luna/cosas.webp'),cara=img('mapa/marble-caras.webp');
 /* el horizonte, sin el camino de arriba y fundido con el cielo nuevo */
@@ -81,4 +83,4 @@ function pinta(t){
 const paso=n=>{if(!vivo||o.off())return;t0=t0||n;const t=(n-t0)/1000;try{pinta(min(t,T.fin))}catch(e){console.error(e);o.fin();return}if(t>=T.fin){o.fin();return}raf=requestAnimationFrame(paso)};
 /* espera (poco) a los dibujos para que no salgan a medias */
 const I=[tie,cielo,cara,lava].map(i=>i.decode?i.decode().catch(()=>{}):0);Promise.race([Promise.all(I),new Promise(r=>setTimeout(r,1200))]).then(()=>{raf=requestAnimationFrame(paso)});
-return{T,pinta,stop(){vivo=false;cancelAnimationFrame(raf);cv.remove()}}};
+return{T,pinta,stop(){vivo=false;removeEventListener('resize',mide);cancelAnimationFrame(raf);cv.remove()}}};

@@ -2341,7 +2341,7 @@ function cineIn(){
   if(MRM()){setTimeout(()=>cuenta(entraPeli),60);return}
   /* el aro crece y se lo traga todo; debajo ya esta la caida */const r=a.getBoundingClientRect();setTimeout(()=>irisM(r.left+r.width/2,r.top+r.height/2,0,d=>caidaVer(null,d)),620)})}
 // La caida al mundo clasico (cine/caida.js, se carga aparte): entera la primera vez y corta las demas. pre = lo pesado, en su primer negro; velo = negro que ya tapa la pantalla. Si no carga, la tele y la cuenta de siempre
-let CAIS=null;const caiCarga=()=>CAIS||(CAIS=ciuUno('cine/caida.js?v=1').catch(e=>{CAIS=null;throw e}));
+let CAIS=null;const caiCarga=()=>CAIS||(CAIS=ciuUno('cine/caida.js?v=2').catch(e=>{CAIS=null;throw e}));
 function caidaVer(pre,velo){const mal=()=>{velo&&velo.remove();teleOn(()=>cuenta(entraPeli),pre)};if(MRM()){mal();return}introPre(6);
  caiCarga().then(()=>{const c=!!SET.cai,M=window.CAIDA({corta:c,PUF,tone:(...q)=>{try{tone(...q)}catch(_){}},nz:(...q)=>{try{nz(...q)}catch(_){}},vib:n=>{SET.vib&&navigator.vibrate&&navigator.vibrate(n)},pre:()=>{const to=tone,ru=nz;tone=nz=()=>{};try{pre&&pre()}finally{tone=to;nz=ru}},fin:()=>{SET.cai=1;store();llegaPeli(M.el,entraPeli)}});velo&&velo.remove()}).catch(e=>{console.error(e);mal()})}
 function entraPeli(){const P=lvPan();
@@ -4167,7 +4167,7 @@ function tiroAbre(d){
 /* ===== La Ciudad (nivel secreto): una tapa de alcantarilla junto al cine de la Pelicula. Se baja con las ratas y se sale a la calle (ciudad/ciudad.js, se carga aparte) ===== */
 const CIUP=[152,1352,150];let CIUS=null;const ciuUno=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)}),ciuCarga=()=>CIUS||(CIUS=Promise.all([ciuUno('ciudad/fondo.js'),ciuUno('ciudad/ciudad.js?v=2')]).catch(e=>{CIUS=null;throw e}));
 // la tapa y el agujero que se lo traga todo, en ciudad/pozo.js; si no carga, queda la tapa de antes
-let POZS=null;const pozCarga=()=>POZS||(POZS=ciuUno('ciudad/pozo.js?v=1').catch(e=>{POZS=null;throw e}));
+let POZS=null;const pozCarga=()=>POZS||(POZS=ciuUno('ciudad/pozo.js?v=2').catch(e=>{POZS=null;throw e}));
 function ciuMap(g){if((SET.camp||1)<27&&!SET.dev)return;const w=secWon(107),b=document.createElement('button');b.className='alc'+(w?' ya':'');b.setAttribute('aria-label','Una alcantarilla medio abierta');b.style.cssText='left:'+(CIUP[0]-CIUP[2]/2)/10.8+'%;width:'+CIUP[2]/10.8+'%;top:'+(CIUP[1]-CIUP[2]*.9)/MH*100+'%';b.innerHTML='<i></i>';b.onclick=ciuIn;g.appendChild(b);pozCarga().then(()=>{if(b.isConnected)CIUPOZO.pon(b)}).catch(()=>{});
  if(MRM())return;const i=b.firstChild;let n=0;const iv=setInterval(()=>{if(!b.isConnected){clearInterval(iv);return}if(document.hidden||b.classList.contains('va')||lvBusy)return;n++;if(n%4)return;if(b.classList.contains('pz')){CIUPOZO.respira(b);return}i.animate([{transform:'none'},{transform:'scale(1.05,.9)'},{transform:'scale(.96,1.12) translateY(-3%)'},{transform:'none'},{transform:'rotate(2deg)'},{transform:'none'}],{duration:620});const r=b.getBoundingClientRect();if(ac&&SET.sound&&mapOn()&&r.bottom>60&&r.top<innerHeight-40)try{tone(1700,2300,.08,.05,'sine');tone(1900,2500,.08,.045,'sine',.12)}catch(_){}},800)}
 function ciuIn(){
@@ -4190,10 +4190,10 @@ let CIUAB=null;function ciuAmb(on){if(CIUAB){const q=CIUAB;CIUAB=null;clearInter
 
 // --- El sueño: al ganar la ultima partida se pregunta si seguir soñando o despertar (cine/sueno.js). Los creditos van al final de la ciudad, tras zarpar.
 // Al despertar se abre El Distrito y queda SET.desp=1. window.CIUDES es una promesa que se cumple cuando se abren los ojos, ya en tu cama
-// La primera vez, tras el final: unos saltos por el Jardin, el mundo se deshace, se desmaya y en negro sale la pregunta (cine/desmayo.js). sk = la skin que llevaba
+// La primera vez, tras el final: unos saltos por el Jardin, el mundo se deshace, se desmaya y en negro sale la pregunta (cine/desmayo.js?v=2). sk = la skin que llevaba
 async function desmayoVer(sk,previa){let D=null;const dev=()=>{if(sk!==undefined){SKIN=sk;sk=undefined}};lvBusy=LCH=true;const P=lvPan();P.style.overflow='hidden';
  const pide=(m,k)=>{if(!previa){SET.prg=1;store()}suenoVer(barAvisa,()=>{dev();D&&D.quita()},m,k)};
- try{await Promise.all([sueCarga(),ciuUno('cine/desmayo.js?v=1')]);if(!mapOn())throw 0;const salta=n=>new Promise(r=>lvHop(n,r));await finEsp(350);for(const n of[1,2]){await salta(n);await finEsp(130)}lvBusy=LCH=true;await finEsp(500);
+ try{await Promise.all([sueCarga(),ciuUno('cine/desmayo.js?v=2?v=1')]);if(!mapOn())throw 0;const salta=n=>new Promise(r=>lvHop(n,r));await finEsp(350);for(const n of[1,2]){await salta(n);await finEsp(130)}lvBusy=LCH=true;await finEsp(500);
   window.MUSD=4.5;const l=document.createElement('i');l.id='luna';l.style.cssText='width:0;height:0;background:none';document.body.appendChild(l);musSync();setTimeout(()=>{window.MUSD=0},400);
   D=window.DESMAYO({tone,nz,vib:n=>{SET.vib&&navigator.vibrate&&navigator.vibrate(n)},voz:n=>{const f=n===1?[150,132]:[150,140,158,176,150,122];f.forEach((q,i)=>{tone(q,q*.86,.13,.13,'sawtooth',i*.13);tone(q*2.02,q*1.8,.1,.05,'triangle',i*.13)})},fin:()=>{l.remove();pide(1,1)}});window.DESM=D}
  catch(e){e&&console.error(e);D&&D.quita();P.style.overflow='';dev();document.querySelectorAll('i#luna').forEach(e=>e.remove());pide()}}
@@ -4548,9 +4548,9 @@ function launch(){
  c.onclick=fin;P.scrollTo({top:0,behavior:MRM()?'auto':'smooth'});
  if(MRM()){T.push(setTimeout(fin,700));return}
  dspCarga().catch(()=>{});[...DSP,'cielo-cohete.webp','marble-caras.webp'].forEach(k=>{const m=new Image();m.src='mapa/'+k});
- subir(()=>{if(end)return;dspCarga().catch(()=>0).then(()=>{if(end)return;if(!window.DESPEGA){sc=escena(fin,()=>end);return}const g=$('lvGrid').getBoundingClientRect(),k0=g.width/1080;sc=window.DESPEGA({k0,ox:g.left,oy:g.top+(MT[4]-1590)*k0,wd:MSW.matches,RKI,llama:llamaTinta,PUF,say,tone:(...a)=>{try{tone(...a)}catch(_){}},nz:(...a)=>{try{nz(...a)}catch(_){}},vib:n=>{SET.vib&&navigator.vibrate&&navigator.vibrate(n)},off:()=>end,fin})})})}
+ subir(()=>{if(end)return;dspCarga().catch(()=>0).then(()=>{if(end)return;if(!window.DESPEGA){sc=escena(fin,()=>end);return}const donde=()=>{const g=$('lvGrid').getBoundingClientRect(),k0=g.width/1080;return{k0,ox:g.left,oy:g.top+(MT[4]-1590)*k0}};sc=window.DESPEGA({...donde(),donde,wd:MSW.matches,RKI,llama:llamaTinta,PUF,say,tone:(...a)=>{try{tone(...a)}catch(_){}},nz:(...a)=>{try{nz(...a)}catch(_){}},vib:n=>{SET.vib&&navigator.vibrate&&navigator.vibrate(n)},off:()=>end,fin})})})}
 // el viaje nuevo, en cine/despegue.js; si no carga, sale la escena de siempre
-let DSPS=null;const dspCarga=()=>DSPS||(DSPS=ciuUno('cine/despegue.js?v=1').catch(e=>{DSPS=null;throw e}));
+let DSPS=null;const dspCarga=()=>DSPS||(DSPS=ciuUno('cine/despegue.js?v=2').catch(e=>{DSPS=null;throw e}));
 /* Escena del despegue: mismo dibujo y mismo sitio que el mapa, y la cámara sube con el cohete */
 const DSP=['despegue.webp','5-lava.webp'],DSW=['despegue-w.webp','5-lava.webp','lava-izq.webp','lava-der.webp'];
 /* Despegue de dibujos animados: el cohete se agacha, tiembla, sale estirado y rebota; llama y humo a tinta, a 12 dibujos por segundo */
@@ -5660,6 +5660,9 @@ function mapTrack(){
  const en=z=>zOpen(z)&&y>=MT[z]-(z===4?WTOP:0)&&y<MT[z]+MZ[z][1];
  return desBuf&&en(2)?'desert':nieBuf&&en(3)?'snow':lavaBuf&&en(4)?'lava':espBuf&&WD?'space':'map';
 }
+/* al cambiar la pantalla (pantalla completa, girar el movil, la barra del navegador) el mapa sigue mirando al mismo sitio: antes se quedaba con los pixeles de antes y la camara se iba a otro mundo. mapVe = fraccion del mapa que hay en el centro */
+let mapVe=null,mapWH='';const mapMira=()=>{const P=$('tabLevels'),g=$('lvGrid');if(g&&g.offsetHeight&&P.clientHeight&&mapWH===innerWidth+'x'+innerHeight)mapVe=(P.scrollTop+P.clientHeight/2-g.offsetTop)/g.offsetHeight},mapCentra=()=>{const P=$('tabLevels'),g=$('lvGrid');mapWH='';if(mapVe!==null&&g&&g.offsetHeight&&mapOn())P.scrollTop=mapVe*g.offsetHeight+g.offsetTop-P.clientHeight/2;requestAnimationFrame(()=>requestAnimationFrame(()=>{mapWH=innerWidth+'x'+innerHeight}))};
+mapWH=innerWidth+'x'+innerHeight;$('tabLevels').addEventListener('scroll',mapMira,{passive:true});addEventListener('resize',mapCentra);
 $('tabLevels').addEventListener('scroll',()=>{clearTimeout(mapMusT);mapMusT=setTimeout(musSync,220)},{passive:true});
 /* la musica de cada zona de la ciudad: [inicio y fin del bucle, volumen]; solo se guarda la que suena */
 const ZMUS={'ciudad-noche':[.5,174.5,.3],oficina:[.5,140,.5],puerto:[1.5,155,.3]},zonBuf={};
