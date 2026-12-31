@@ -8,6 +8,8 @@
 - Trabaja en una rama sacada de `main`, prueba, enseña capturas y di qué no has probado. **A GitHub solo cuando él lo diga.** Nunca `--force`.
 - No borres archivos sin preguntar. No toques El Centro (`ciudad/plaza/`) salvo que lo pida.
 - Nunca pidas contraseñas. En sus Descargas hay `Gemini_Generated_Image_*` y `.mp3` que puedes usar; no abras documentos personales.
+- **El proyecto está en Descargas** (`Descargas\KNIGHT JOURNEY\the-kinghts-journey-main`): se trabaja ahí o se copia ahí cada cambio terminado.
+- **Los archivos que pida Oier (dibujos de Gemini, música…) los descarga Claude con Chrome** (Claude in Chrome, con las cuentas de Oier ya abiertas). Caen en Descargas; de ahí se cogen, se recortan y se meten en el proyecto. Solo lo que él pida, y si una web pide contraseña, la pone él.
 - Transiciones rápidas. Puzles que no sean siempre rellenar figuras. Casillas de 44 px o más en el móvil.
 - Descartado, no repetir: fondos en espejo, modo Pixel Art, modo 8×16, skins dibujadas genéricas, Centro con calles en cruz, cruzar la carretera a caballo, edificios todos iguales o apagados, botones «Entrar/Volver» en el mapa.
 
