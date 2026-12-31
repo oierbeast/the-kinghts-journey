@@ -1,6 +1,6 @@
 # CONTEXT: The Knight's Journey
 
-**Actualizado el 30-12-2026 de noche (`main` lleva ya todo: la isla, la rama `centro`, el Faraón, los niveles de la ciudad explicados y la guía de a dónde ir). Lee solo este archivo para empezar.** Aquí está todo: campaña, leyenda, sueño, ciudad (historia, sitios, tiendas, El Centro por dentro, 11 personajes del sueño, metro), la isla (La Playa y La Selva), los jefes (Rey Viejo y Faraón) y el Developer. **Había dos FASE 5B: se quedó la de la carpeta de Oier** (textos, `trozos.js`, `CIUH.reto`, ático en `atico.js`), porque es la que le gusta; de la otra vienen los sitios, el marco vacío del ático, los brillos y «No puede ser casualidad». El detalle antiguo (cómo se hizo cada cosa, El Puerto, ideas descartadas) está en `HISTORIAL.md`: ábrelo solo si lo necesitas, y si algo choca, manda este archivo.
+**Actualizado el 31-12-2026 (`main` lleva ya todo: la isla, la rama `centro`, el Faraón, los niveles de la ciudad explicados, la guía de a dónde ir y el desmayo). Lee solo este archivo para empezar.** Aquí está todo: campaña, leyenda, sueño, ciudad (historia, sitios, tiendas, El Centro por dentro, 11 personajes del sueño, metro), la isla (La Playa y La Selva), los jefes (Rey Viejo y Faraón) y el Developer. **Había dos FASE 5B: se quedó la de la carpeta de Oier** (textos, `trozos.js`, `CIUH.reto`, ático en `atico.js`), porque es la que le gusta; de la otra vienen los sitios, el marco vacío del ático, los brillos y «No puede ser casualidad». El detalle antiguo (cómo se hizo cada cosa, El Puerto, ideas descartadas) está en `HISTORIAL.md`: ábrelo solo si lo necesitas, y si algo choca, manda este archivo.
 
 ## 1. Reglas de Oier
 - Responde en español, corto y directo. Cambia solo lo que pida.
@@ -21,7 +21,7 @@
 |---|---|
 | `index.html` | menús, niveles (`LEVELS`), mapa de campaña, música (`musSync`, `ZMUS`), carga de la ciudad (`ciugCarga`, `ciuGran`) |
 | `inicio/leyenda.js` | la leyenda, la primera vez que se pulsa Campaña (`SET.ley`) |
-| `cine/final.js`, `cine/sueno.js`, `cine/creditos.js` | «The End», la pregunta con los ojos, los créditos |
+| `cine/final.js`, `cine/desmayo.js`, `cine/sueno.js`, `cine/creditos.js` | «The End», el desmayo en el Jardín, la pregunta con los ojos, los créditos |
 | `cine/muda.js`, `nova/huida.js` | el cine mudo que explica qué ha pasado, recién llegado al mapa de la Película; la huida de la estrella, antes del nivel 24 (una vez cada una; se ven en Developer → Escenas) |
 | `jefes/rey-viejo.js` | el Rey Viejo (Lava). Las casillas vuelven solas (`VUE`), nunca te quedas sin salida (`socorre`) y al empezar salen las reglas (`reglas()`) |
 | `jefes/faraon.js` | el Faraón (**Nieve**): se entra por el pingüino faraón junto al agujero del lago helado; el hielo se rompe (`faMap`, `faIn` en `index.html`; `SET.done[108]`), desde que se acaba la Nieve. Premio: la Momia. Reglas en `FARAONR`; prueba: `node editor/herramientas/prueba_faraon.js`. Dibujos: `editor/s/faraon/` y `recorta_faraon.py` |
@@ -101,6 +101,15 @@ Campaña → última partida → «The End» → la película se quema y el caba
 - ¿Acortar la escena de la cama (7 s) y el traveling (9 s)? Las dos se pueden saltar.
 - ¿Salitre es de fiar? ¿Cómo llegó la corona a la isla? ¿Final con tres opciones?
 - Personajes en los sitios: Martita, Tino, Nereida, Paquita, Paloma, Silvio y el caballo negro (`editor/s/personajes/nuevos/`).
+
+## 4b. Plan para sacarlo (hablado con Oier el 31-12-2026, nada empezado)
+Quiere que sea un juego de **Android** y después de **Steam**. Orden que ha elegido él: **primero Instagram y TikTok, luego Play Store.** Lo demás son propuestas de Claude sin aprobar.
+- **Vídeos:** verticales, de 10 a 20 s, lo mejor en el primer segundo y texto grande. Los tres primeros propuestos: el desmayo cortado en «Eh. Despierta.», «¿Puedes pasar este nivel?» y cortes rápidos de los mundos. Publica él desde sus cuentas.
+- **Android:** con Capacitor, sin rehacer el juego. Falta: que funcione sin internet (three.js y las letras vienen de fuera), icono, botón atrás, guardado seguro y bajar de peso (126 MB). Google cobra 25 $ una vez y, a cuentas personales nuevas, pide 12 probadores durante 14 días seguidos.
+- **Steam:** con Electron. Falta: teclado y mando, pantalla completa, logros e inglés. 100 $ por juego, 30 días de espera y la página «Próximamente» dos semanas. Hay que avisar de que los dibujos son de IA (Gemini).
+- **Precio (idea):** Android gratis hasta las Islas y un pago único de 3 o 4 €, sin anuncios; Steam, 5 a 8 € con demo.
+- **Sin responder:** de dónde ha salido la música y si se puede vender. Repasar que ninguna skin se parezca a un personaje famoso.
+- **Siguiente paso útil:** una app de prueba para su móvil.
 
 ## 5. Historia v2: «El mapa de los saltos» (aprobada por Oier, 29-12-2026)
 Está hecha. El borrador anterior está en `HISTORIAL.md`.
