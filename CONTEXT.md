@@ -106,6 +106,15 @@ Hazlas en este orden. Al acabar cada una: pruébala en móvil (390×844) y orden
 - Dibujos: `cine/caida-poses.webp` (6 poses de 460×460), `cine/caida-fondo.webp`. Fuentes en `editor/s/niebla/` y `editor/s/caida/`; recorte con `recorta_caida.py`.
 - **Sin probar:** móvil de verdad (sobre todo la fluidez con la niebla) y sonido.
 
+**La Galaxia por capas y el pueblo amurallado: HECHOS (31-12-2026).**
+- **Galaxia:** `mapa/galaxia.js` (`GALAXIA.pon`), un dibujo suelto por objeto en `mapa/gal/`, en la misma posición que antes. La lista `L` es el orden de las capas: espacio, cometas y agujeros negros, planetas, luna con su base, estación, piezas flotando, nubes, satélites y, encima de todo, camino y plataformas. Para mover algo se cambia su x o su y; qué se anima y cuánto, en `V`. Marcados con `1`: solo salen después de la supernova.
+- **Se mueven:** cometa (quieto en su sitio, con la cola viva), bandera, satélites, piezas y rocas, astronauta, planetas, estación, agujeros negros, portal y nubes. El planeta rojo late, tiembla y echa chispas. **Quietos:** luna, base, cúpulas, camino y plataformas.
+- La lunita de debajo de la plataforma del cohete se borró (también de `mapa/despegue-w.webp`). Los dibujos enteros (`6-espacio*.webp`, `espacio-izq/der.webp`) ya no los usa el mapa, pero sí la huida, los ecos y las propuestas, y de ellos salen los recortes: no borrarlos.
+- Recorte: `editor/herramientas/galaxia_capas.py`, fuentes en `editor/s/galaxia/`. La presentación del mundo (`intros/espacio-*`) sigue con el planeta y los dibujos de antes.
+- **Pueblo:** debajo del nivel 1, `mapa/pueblo.webp` (móvil) y `mapa/pueblo-w.webp` (ordenador). Alto en `PUEB` (`index.html`).
+- **Pantalla completa:** `cine/despegue.js`, `caida.js`, `desmayo.js` y `ciudad/pozo.js` se vuelven a medir al cambiar la pantalla (`mide`), y el mapa sigue mirando al mismo sitio (`mapMira`, `mapCentra`). Toda escena nueva tiene que hacer lo mismo.
+- **Sin probar:** fluidez de las capas en un móvil de verdad.
+
 **35 niveles nuevos: PROPUESTOS y jugables aparte, sin meter en la campaña (Oier los está eligiendo).** 5 por mundo: dos figuras y tres con regla propia (setas que rebotan, corriente, 4 gotas de agua, hielo, lava que respira, agujeros de gusano); en la Película, cinco figuras normales.
 - Se juegan en Developer (la D, en el mapa) → Propuestas, o abriendo `propuestas/index.html` con Live Server. «Me gusta» / «No me gusta» en cada uno y «Copiar mi lista». Guardado: `tkj_prop`.
 - **Elegidos por Oier (31-12-2026):** Corazón (con brillo) e Iglú, en la Película; Satélite, con dudas; «no está mal» el Agujero de gusano (Espacio). Falta decidir cómo entran en la campaña (hoy la Película tiene del 25 al 28 y el final va detrás del 28).
