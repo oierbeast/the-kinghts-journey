@@ -24,7 +24,7 @@
 | `index.html` | menús, niveles (`LEVELS`), mapa de campaña, música (`musSync`, `ZMUS`), carga de la ciudad (`ciugCarga`, `ciuGran`) |
 | `inicio/leyenda.js` | la leyenda, la primera vez que se pulsa Campaña (`SET.ley`) |
 | `cine/final.js`, `cine/desmayo.js`, `cine/sueno.js`, `cine/creditos.js` | «The End», el desmayo en el Jardín, la pregunta con los ojos, los créditos |
-| `cine/muda.js`, `nova/huida.js` | el cine mudo que explica qué ha pasado, recién llegado al mapa de la Película; la huida de la estrella, antes del nivel 24 (una vez cada una; se ven en Developer → Escenas) |
+| `cine/muda.js`, `nova/huida.js` | el cine mudo que explica qué ha pasado, recién llegado al mapa de la Película; la huida de la estrella, antes del nivel 25 (una vez cada una; se ven en Developer → Escenas) |
 | `jefes/rey-viejo.js` | el Rey Viejo (Lava). Las casillas vuelven solas (`VUE`), nunca te quedas sin salida (`socorre`) y al empezar salen las reglas (`reglas()`) |
 | `jefes/faraon.js` | el Faraón (**Nieve**): se entra por el pingüino faraón junto al agujero del lago helado; el hielo se rompe (`faMap`, `faIn` en `index.html`; `SET.done[108]`), desde que se acaba la Nieve. Premio: la Momia. Reglas en `FARAONR`; prueba: `node editor/herramientas/prueba_faraon.js`. Dibujos: `editor/s/faraon/` y `recorta_faraon.py` |
 | `cine/despegue.js`, `ciudad/pozo.js`, `cine/caida.js` | el viaje del cohete, la alcantarilla que se traga el mapa y la caída al mundo clásico (ver 3b) |
@@ -72,7 +72,7 @@ Campaña → última partida → «The End» → la película se quema y el caba
 
 **Se guarda en** `tkj_set` (`SET`), `tkj_best`, `tkj_ciudad` (historia, `CIUH`), `tkj_parque` y `tkj_reto_*`.
 
-**Developer** (se activa en Ajustes; en Campaña, botón «D»): **«Pasar todo y ver el final»** pasa los 28 niveles, pone la historia a cero y va al final. «Reiniciar a 0» lo borra todo. También «Sueño», «Ciudad», «Créditos»…
+**Developer** (se activa en Ajustes; en Campaña, botón «D»): **«Pasar todo y ver el final»** pasa los 32 niveles, pone la historia a cero y va al final. «Reiniciar a 0» lo borra todo. También «Sueño», «Ciudad», «Créditos»…
 
 **El Caballo Principal** (mármol) es el único que sale en escenas, vídeos y jefes, lleves la skin que lleves (`PRIN`, `prinPiel` en `index.html`). En la ciudad, él con la ropa de la historia (`ciuPiel`), y ahí no se cambia de skin. Las skins, solo en el mapa de campaña y en los niveles. En las charlas de cerca no aparece.
 
@@ -115,17 +115,23 @@ Hazlas en este orden. Al acabar cada una: pruébala en móvil (390×844) y orden
 - **Pantalla completa:** `cine/despegue.js`, `caida.js`, `desmayo.js` y `ciudad/pozo.js` se vuelven a medir al cambiar la pantalla (`mide`), y el mapa sigue mirando al mismo sitio (`mapMira`, `mapCentra`). Toda escena nueva tiene que hacer lo mismo.
 - **Sin probar:** fluidez de las capas en un móvil de verdad.
 
-**35 niveles nuevos: PROPUESTOS y jugables aparte, sin meter en la campaña (Oier los está eligiendo).** 5 por mundo: dos figuras y tres con regla propia (setas que rebotan, corriente, 4 gotas de agua, hielo, lava que respira, agujeros de gusano); en la Película, cinco figuras normales.
+**Los cuatro niveles elegidos, EN LA CAMPAÑA (31-12-2026). Ahora son 32:** Espacio 21-25, Película 26-32.
+- **24, Agujero de gusano** (`gusVer` en `index.html`): se juega con el jugador de `propuestas/propuestas.js` (`solo`), no en 3D. El Agujero negro, con la estrella, es el **25**.
+- **29 Corazón, 30 Iglú, 31 Satélite:** en 3D como los demás, con brillo y adorno pintados encima (`trAdorno`). La Chistera es el **32**; los trucos quedan en 26 foco, 27 palomitas, 28 toma 2 y 32 chisteras.
+- **La Película se colorea:** la tecla pisada coge el tono apagado de su nivel (`TIN`, en `index.html`) y, al ganar, sale la figura entera en color.
+- **Los mundos ya no tienen todos 4 niveles.** Nunca usar `>>2`, `&3` ni `%4` con niveles: `zn(i)` = mundo, `lu(i)` = puesto, `pri(n)` = primero de su mundo, `ZI` = dónde empieza cada uno.
+- **Partidas guardadas:** se convierten solas (`SET.cv` 11 → 12). Quien ya había acabado la Película no pierde nada; los niveles nuevos le salen abiertos.
+- **Mapa:** discos nuevos `mapa/c-disco.webp` (`DSC`), plataforma pequeña `mapa/gal/plataforma.webp`. Dos Peones y la alcantarilla salen al llegar al 28 y al ganarlo.
+
+**35 niveles nuevos: PROPUESTOS y jugables aparte, sin meter en la campaña, menos los cuatro que eligió Oier (abajo).** 5 por mundo: dos figuras y tres con regla propia (setas que rebotan, corriente, 4 gotas de agua, hielo, lava que respira, agujeros de gusano); en la Película, cinco figuras normales.
 - Se juegan en Developer (la D, en el mapa) → Propuestas, o abriendo `propuestas/index.html` con Live Server. «Me gusta» / «No me gusta» en cada uno y «Copiar mi lista». Guardado: `tkj_prop`.
-- **Elegidos por Oier (31-12-2026):** Corazón (con brillo) e Iglú, en la Película; Satélite, con dudas; «no está mal» el Agujero de gusano (Espacio). Falta decidir cómo entran en la campaña (hoy la Película tiene del 25 al 28 y el final va detrás del 28).
-- **Aspecto de la Película, por confirmar:** la figura empieza en blanco y negro y se colorea a cada salto con un tono apagado (`TIN`), brilla (`brillo`) y tiene su decoración (`DECO`). En el nivel se compara con «Contraste» y «Como ahora».
 - `propuestas/propuestas.js` está GENERADO: se cambia `editor/propuestas/propuestas.src.js` (código) o `niveles35.json` (tableros, de `niveles35.py`) y luego `python3 editor/propuestas/monta.py`. Prueba: `node editor/herramientas/prueba_propuestas.js`.
 **Nombre nuevo para el Rey Viejo: por elegir** (propuestos: Rey Ceniza, Rey Sin Trono, Rey Rescoldo, Don Basalto, Rey Olvidado).
 
 **C. También pendiente:** revisar con Oier los puzles de la ciudad uno a uno (punto 3 de abajo) y los tres primeros vídeos para Instagram y TikTok (apartado 4b).
 
 ## 4. Qué falta, por orden
-1. **Que Oier lo pruebe en un móvil de verdad y escuche el sonido.** Nada de esto se ha probado así: fluidez, tacto, memoria, las canciones y sus bucles, la nana y el despertador. Tampoco se ha oído la música y los efectos del Faraón, ni se ha jugado su combate entero a mano, ni los niveles 26, 27 y 28 enteros con el salto que recuerda el toque.
+1. **Que Oier lo pruebe en un móvil de verdad y escuche el sonido.** Nada de esto se ha probado así: fluidez, tacto, memoria, las canciones y sus bucles, la nana y el despertador. Tampoco se ha oído la música y los efectos del Faraón, ni se ha jugado su combate entero a mano, ni los niveles 27, 28 y 32 enteros con el salto que recuerda el toque.
 2. **FASE 5B: HECHA.** Los seis puzles, el ático, los cinco trozos y las partidas viejas (`v:2` en `tkj_ciudad`). Los niveles medio y difícil existen en `retos.js`, pero la historia solo abre el fácil.
    - El botón de los trozos no sale en El Centro (no se toca ese mapa).
    - `monta.py` ya no reproduce el `plaza.js` de ahora: `peli()` se cambió a mano, igual, en `motor.js` y en `plaza.js`. No regenerar sin comparar antes.

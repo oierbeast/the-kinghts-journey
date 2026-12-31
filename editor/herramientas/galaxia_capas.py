@@ -1,5 +1,6 @@
 """Separa la Galaxia en objetos sueltos (mapa/gal/*.webp). Se ejecuta desde la raiz del juego: python3 editor/herramientas/galaxia_capas.py
 Dibujos de Gemini en editor/s/galaxia/: fondo limpio, objetos sobre croma (izquierda, centro, derecha), camino, nubes y planeta rojo.
+OJO: despues hay que repasar a mano dos cosas que ya estan hechas en mapa/gal/: el borde de arriba de la plataforma del 25 en camino.webp y plataforma.webp (la pequena del nivel 24), que salen de galaxia_plataforma.py.
 Las posiciones que imprime (pos.json, en la carpeta temporal) son las que estan en mapa/galaxia.js; si se cambian, hay que pasarlas alli.
 Necesita numpy, scipy, opencv y Pillow."""
 import numpy as np,cv2,json,os,sys,tempfile

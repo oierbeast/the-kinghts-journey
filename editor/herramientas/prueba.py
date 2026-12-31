@@ -3,7 +3,7 @@
 import os,sys,json,subprocess,tempfile
 from playwright.sync_api import sync_playwright as P
 RA=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));PO=8190;T=tempfile.gettempdir()
-ST={'cv':11,'camp':28,'wd':2,'cine':1,'lch':1,'sound':False,'skinV':2,'skin':'marble','skinPref':'marble','sk':['marble','gold','toon','peones'],'how':1,'hsk':1,'tut1':1,'secT':1,'skx':1,'int':[0,1,2,3,4,5,6],'rkt':[0,1,2,3,4],'rkD':[0,1,2,3,4],'cgz':1,'cg2':1,'mon':300,'done':{**{str(i):1 for i in range(1,28)},'101':1,'105':1,'107':1}}
+ST={'cv':12,'camp':32,'wd':2,'cine':1,'lch':1,'sound':False,'skinV':2,'skin':'marble','skinPref':'marble','sk':['marble','gold','toon','peones'],'how':1,'hsk':1,'tut1':1,'secT':1,'skx':1,'int':[0,1,2,3,4,5,6],'rkt':[0,1,2,3,4],'rkD':[0,1,2,3,4],'cgz':1,'cg2':1,'mon':300,'done':{**{str(i):1 for i in range(1,32)},'101':1,'105':1,'107':1}}
 def abre(p,w,h):
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_context(viewport={'width':w,'height':h}).new_page();g.set_default_timeout(60000);er=[]
     g.on('pageerror',lambda e:er.append(str(e)[:300]));g.on('response',lambda r:r.status>=400 and 'favicon' not in r.url and er.append(r.url))

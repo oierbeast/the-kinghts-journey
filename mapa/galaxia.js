@@ -62,7 +62,8 @@ const ALTO=2447,L=[
 ['sat6',857,2260,140,115],
 ['portal',292,0,500,420,1],
 ['camino2',442,170,380,280,1],
-['camino',122,370,800,1690]];
+['camino',122,370,800,1690],
+['plataforma',437.5,585,210,179.2]];
 // que se mueve y como: [clase, segundos, --y (px), --r (grados)]
 const V={cometa:['com',3.2],agujero1:['lat',5],agujero2:['lat',7],remolino:['rem',16],portal:['lat',4],colores:['flo',11,7,1.6],astronauta:['flo',9,12,8],tierra:['flo',14,3,.6],estacion:['flo',13,6,.5],
  rocas1:['roc',2.6,-9,5],rocas2:['roc',2.6,9,-5],rover:['tem',.5],fugaz1:['fug',6],fugaz2:['fug',7.5],fugaz3:['fug',9],
