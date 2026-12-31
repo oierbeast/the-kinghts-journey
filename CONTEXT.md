@@ -106,7 +106,9 @@ Hazlas en este orden. Al acabar cada una: pruébala en móvil (390×844) y orden
 - Dibujos: `cine/caida-poses.webp` (6 poses de 460×460), `cine/caida-fondo.webp`. Fuentes en `editor/s/niebla/` y `editor/s/caida/`; recorte con `recorta_caida.py`.
 - **Sin probar:** móvil de verdad (sobre todo la fluidez con la niebla) y sonido.
 
-**35 niveles nuevos: PROPUESTOS, sin aprobar ni meter en el juego.** 5 por mapa, en `editor/propuestas/niveles35.png` (lámina) y `niveles35.json` (tableros y soluciones comprobadas); se generan con `niveles35.py`. Dos figuras por mapa y tres con una regla propia: setas que rebotan, corriente, 4 gotas de agua, hielo, lava que respira y agujeros de gusano. En la Película, las cinco son figuras normales (lo pidió Oier).
+**35 niveles nuevos: PROPUESTOS y jugables aparte, sin meter en la campaña (Oier los está eligiendo).** 5 por mundo: dos figuras y tres con regla propia (setas que rebotan, corriente, 4 gotas de agua, hielo, lava que respira, agujeros de gusano); en la Película, cinco figuras normales.
+- Se juegan en Developer (la D, en el mapa) → Propuestas, o abriendo `propuestas/index.html` con Live Server. «Me gusta» / «No me gusta» en cada uno y «Copiar mi lista». Guardado: `tkj_prop`.
+- `propuestas/propuestas.js` está GENERADO: se cambia `editor/propuestas/propuestas.src.js` (código) o `niveles35.json` (tableros, de `niveles35.py`) y luego `python3 editor/propuestas/monta.py`. Prueba: `node editor/herramientas/prueba_propuestas.js`.
 **Nombre nuevo para el Rey Viejo: por elegir** (propuestos: Rey Ceniza, Rey Sin Trono, Rey Rescoldo, Don Basalto, Rey Olvidado).
 
 **C. También pendiente:** revisar con Oier los puzles de la ciudad uno a uno (punto 3 de abajo) y los tres primeros vídeos para Instagram y TikTok (apartado 4b).
