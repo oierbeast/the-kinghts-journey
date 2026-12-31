@@ -108,6 +108,8 @@ Hazlas en este orden. Al acabar cada una: pruébala en móvil (390×844) y orden
 
 **35 niveles nuevos: PROPUESTOS y jugables aparte, sin meter en la campaña (Oier los está eligiendo).** 5 por mundo: dos figuras y tres con regla propia (setas que rebotan, corriente, 4 gotas de agua, hielo, lava que respira, agujeros de gusano); en la Película, cinco figuras normales.
 - Se juegan en Developer (la D, en el mapa) → Propuestas, o abriendo `propuestas/index.html` con Live Server. «Me gusta» / «No me gusta» en cada uno y «Copiar mi lista». Guardado: `tkj_prop`.
+- **Elegidos por Oier (31-12-2026):** Corazón (con brillo) e Iglú, en la Película; Satélite, con dudas; «no está mal» el Agujero de gusano (Espacio). Falta decidir cómo entran en la campaña (hoy la Película tiene del 25 al 28 y el final va detrás del 28).
+- **Aspecto de la Película, por confirmar:** la figura empieza en blanco y negro y se colorea a cada salto con un tono apagado (`TIN`), brilla (`brillo`) y tiene su decoración (`DECO`). En el nivel se compara con «Contraste» y «Como ahora».
 - `propuestas/propuestas.js` está GENERADO: se cambia `editor/propuestas/propuestas.src.js` (código) o `niveles35.json` (tableros, de `niveles35.py`) y luego `python3 editor/propuestas/monta.py`. Prueba: `node editor/herramientas/prueba_propuestas.js`.
 **Nombre nuevo para el Rey Viejo: por elegir** (propuestos: Rey Ceniza, Rey Sin Trono, Rey Rescoldo, Don Basalto, Rey Olvidado).
 
