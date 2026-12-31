@@ -2,7 +2,9 @@
    La tira (2688x4234; en el movil, a la mitad) es el Distrito visto de mas lejos: el mapa empieza en y=1815 a escala .5498, asi que al final
    el encuadre de la tira y el del mapa HD son el mismo y se funden. Un toque se la salta. */
 window.CIUINTRO=A=>new Promise(fin=>{'use strict';
-if(A.rm){fin();return}
+/* si viene de la ventana del cuarto (escenas.js, enlaza), CIUPASO quita esa escena en cuanto esta pinta su primer fotograma, que es el mismo */
+const paso1=()=>window.CIUPASO&&CIUPASO();
+if(A.rm){paso1();fin();return}
 const{min,max,pow}=Math,cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,su=u=>{u=cl(u);return u*u*(3-2*u)};
 const[W,H,MW,MH]=A.dim,D=min(2,devicePixelRatio||1),k=W<700?.5:1,AW=2688,AH=4234,ESC=.5498,Y0=1815,VEN=[960,1375];
 const cv=document.createElement('canvas'),x=cv.getContext('2d');cv.className='intro';cv.width=W*D;cv.height=H*D;
@@ -18,7 +20,7 @@ const pinta=p=>{const e=p<.5?4*p*p*p:1-pow(-2*p+2,3)/2,s=s0*pow(s1/s0,e),cx=cl(x
  c(0,80,100,175,.45);c(.035,255,150,105,.75);c(.09,235,170,115,.3);c(.45,150,140,140,.12);c(1,150,135,120,.12);x.globalCompositeOperation='screen';x.fillStyle=g;x.fillRect(0,0,cv.width,cv.height);
  x.globalCompositeOperation='soft-light';x.fillStyle='rgba(255,205,150,'+.65*d+')';x.fillRect(0,0,cv.width,cv.height)};
 const acaba=rapido=>{if(ya)return;ya=1;pinta(1);cv.style.transitionDuration=rapido?'.45s':'1.6s';cv.style.opacity=0;setTimeout(()=>{cv.remove();i.onload=i.onerror=null;i.src='';i=null;fin()},rapido?480:1650)};
-i.onload=()=>{const paso=t=>{if(ya||!cv.isConnected)return;t0=t0||t;const p=min(1,(t-t0)/1000/DUR);pinta(p);if(p>=1)acaba();else requestAnimationFrame(paso)};requestAnimationFrame(paso)};
-i.onerror=()=>{ya=1;cv.remove();fin()};
+i.onload=()=>{const paso=t=>{if(ya||!cv.isConnected)return;t0=t0||t;const p=min(1,(t-t0)/1000/DUR);pinta(p);paso1();if(p>=1)acaba();else requestAnimationFrame(paso)};requestAnimationFrame(paso)};
+i.onerror=()=>{ya=1;paso1();cv.remove();fin()};
 cv.addEventListener('pointerdown',e=>{e.stopPropagation();if(i&&i.complete&&i.naturalWidth)acaba(true)});
 i.src='ciudad/intro/intro'+(k<1?'-m':'')+'.webp?v=1'});

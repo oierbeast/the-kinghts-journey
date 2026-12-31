@@ -7,7 +7,7 @@ window.CIUH=(()=>{const K='tkj_ciudad',D={v:2,st:0,carta:'sin',llave:0,entregada
   /* el puzle de un paso (ciudad/retos.js), en su nivel facil; promesa: true si se gana */
   reto(n,snd){const s=d.st,p=s>=5?'camisa':s>=3?'floja':'traje';return CIURETO(n,'facil',{snd,piel:'ciudad/pers/'+p+'-s.webp'})}};return h})();
 (window.CIUZS=window.CIUZS||{}).distrito={nombre:'El Distrito',frases:{}};
-window.CIUDISTRITO=o=>{'use strict';const Hh=window.CIUH,on=Hh.on(o),st=()=>on?Hh.st:-1,esc=(A,n)=>{A.S_.ambNo&&A.S_.ambNo();return CIUESCENA(n,{snd:A.S_}).then(()=>{A.S_.ambSi&&A.S_.ambSi()})};
+window.CIUDISTRITO=o=>{'use strict';const Hh=window.CIUH,on=Hh.on(o),st=()=>on?Hh.st:-1,esc=(A,n,p)=>{A.S_.ambNo&&A.S_.ambNo();return CIUESCENA(n,{snd:A.S_,...p}).then(()=>{A.S_.ambSi&&A.S_.ambSi()})};
 const OF=[4100,2130],ME=[1960,2360],CA=[915,2070];
 /* se despierta aqui: la historia empieza (paso 0) solo si vienes del sueño o ya estabas despierto (o.desp). DES = promesa de suenoVer: se cumple cuando se aparta el negro */
 const DES=window.CIUDES||null,EMP=on&&Hh.st===0&&!!(DES||o.desp);window.CIUDES=null;if(EMP)new Image().src='ciudad/intro/intro'+(innerWidth<700?'-m':'')+'.webp?v=1';
@@ -49,7 +49,7 @@ vuelve(A){guia(A)},
 async entra(A){
  if(DES&&!EMP){A.CINE();A.pon(966,2166,'acera_casa');await DES;const s=st();await esc(A,'cuarto'+(s>=8?3:s>=5?2:1));A.cara('S');A.FCINE();A.alCaballo();guia(A);return}
  if(!EMP){guia(A);return}
- A.CINE();A.pon(966,2166,'acera_casa');if(DES)await DES;await esc(A,'cuarto1');await CIUINTRO(A);
+ A.CINE();A.pon(966,2166,'acera_casa');if(DES)await DES;await esc(A,'cuarto1',{sigue:1});await CIUINTRO(A);
  const n=document.createElement('div'),es=t=>new Promise(r=>setTimeout(r,t));n.className='negro';n.style.cssText='position:absolute;inset:0;z-index:30;background:#04030e;opacity:0;transition:opacity .35s';A.R.appendChild(n);n.offsetWidth;await es(100);n.style.opacity=1;await es(650);
  A.cara('S');A.cam.z=A.zBase();A.alCaballo();Hh.pon({st:1});n.style.opacity=0;await es(380);n.remove();A.FCINE();A.alCaballo();guia(A)}};
 return CIUHD(C,o)};
