@@ -5,7 +5,7 @@ window.CIUH=(()=>{const K='tkj_ciudad',D={v:2,st:0,carta:'sin',llave:0,entregada
  let d;try{const s=JSON.parse(localStorage.getItem(K)||'{}');d=s.v===2?{...D,...s}:{...D,resto:{}}}catch(_){d={...D,resto:{}}}
  const h={d,get st(){return d.st},get trozos(){const s=d.st;return s>=7?5:s>=5?4:s>=2?s-1:0},pon(o){Object.assign(d,o);try{localStorage.setItem(K,JSON.stringify(d))}catch(_){}},on:o=>!!(o.fin||o.dev||/[?&]historia/.test(location.search)),borra(){h.pon({...D,resto:{}})},
   /* el puzle de un paso (ciudad/retos.js), en su nivel facil; promesa: true si se gana */
-  reto(n,snd){const s=d.st,p=s>=5?'camisa':s>=3?'floja':'traje';return CIURETO(n,'facil',{snd,piel:'ciudad/pers/'+p+'-s.webp'})}};return h})();
+  reto(n,snd,op){const s=d.st,p=s>=5?'camisa':s>=3?'floja':'traje';return CIURETO(n,'facil',{snd,piel:'ciudad/pers/'+p+'-s.webp',...op})}};return h})();
 (window.CIUZS=window.CIUZS||{}).distrito={nombre:'El Distrito',frases:{}};
 window.CIUDISTRITO=o=>{'use strict';const Hh=window.CIUH,on=Hh.on(o),st=()=>on?Hh.st:-1,esc=(A,n,p)=>{A.S_.ambNo&&A.S_.ambNo();return CIUESCENA(n,{snd:A.S_,...p}).then(()=>{A.S_.ambSi&&A.S_.ambSi()})};
 const OF=[4100,2130],ME=[1960,2360],CA=[915,2070];
@@ -21,9 +21,9 @@ const resto=(A,k)=>{if(!rec(k))return;Hh.pon({resto:{...Hh.d.resto,[k]:1}});A.S_
 const casa=A=>{A.ocupa(true);A.S_.edif&&A.S_.edif();o.irZona('casa',...A.PA(908,2000))};
 /* la puerta giratoria: dentro esta la Oficina (ciudad/oficina/oficina.js); al salir se vuelve a este mismo sitio */
 const torre=async A=>{/* para entrar hay que coger tus cosas entre la gente (puzle punta) */
- if(st()===1&&!Hh.d.punta){A.ocupa(true);const g=await Hh.reto('punta',A.S_);A.ocupa(false);if(!g){A.habla([['yo','Sin mis cosas no me dejan entrar.']]);return}Hh.pon({punta:1})}
+ if(st()===1&&!Hh.d.punta){A.ocupa(true);const fin=!CHO&&window.CIUCHOQUE?await CIUCHOQUE(A).catch(e=>{console.error(e);A.calla=0;A.FCINE()}):0;CHO=1;const r=Hh.reto('punta',A.S_,{entra:!!fin});if(fin)setTimeout(()=>{fin();A.alCaballo();A.ocupa(true)},400);const g=await r;A.ocupa(false);if(!g){A.habla([['yo','Sin mis cosas no me dejan entrar.']]);return}Hh.pon({punta:1})}
  window.CIUPUERTA_OFI={x:A.K.x,y:A.K.y,zona:A.zona()};A.ocupa(true);o.irZona('ofent',...A.PA(4110,1950))};
-let luz=0;
+let luz=0,CHO=0;/* CHO: el empujon de la puerta (choque.js) ya se ha visto; si sales del puzle y vuelves, se entra directo */
 /* de dia en los pasos 0 y 1; mismo json */
 const C={nombre:'El Distrito',dir:'ciudad/distrito/',pre:EMP||on&&Hh.st===1?'dia-':'',musica:'ciudad-noche',nav:'distrito-nav.json',v:'?v=1',alto:112,vecinos:14,sinIntro:EMP||!!DES,intro:[3500,2050],frases:((window.CIUZS||{}).centro||{}).frases||{},
 palomas:[['plaza',2140,2450,5,0],['terraza',3420,1800,5,1],['plaza_norte',2300,1150,4,2]],

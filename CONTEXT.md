@@ -92,6 +92,8 @@ Hazlas en este orden. Al acabar cada una: pruébala en móvil (390×844) y orden
 
 **Gemini:** si falta un dibujo, no le preguntes: ábrelo con Chrome (sus cuentas ya están abiertas), sube como muestra un dibujo del juego para que salga el mismo estilo, pide fondo liso magenta o verde, descárgalo y recórtalo. En las escenas sale siempre el Caballo Principal.
 
+**Hora punta, la entrada: HECHO (31-12-2026).** Oier lo probó en su móvil y se quedaba clavado en la puerta: la flecha señalaba el suelo de delante y tocar ahí no abría nada. Ahora, en todas las zonas de `hd.js`, a la puerta del objetivo se entra tocando la puerta, la flecha o el suelo de delante, o llegando andando (`pObj`, `tocaP`, `entraP`). En la oficina, antes del puzle, `ciudad/distrito/choque.js` (`CIUCHOQUE`, 2,9 s, un toque la salta): los oficinistas te empujan, el café, el maletín y la tarjeta salen volando y la cámara acaba en el encuadre del puzle. Si sales del puzle y vuelves, se entra directo.
+
 **C. También pendiente:** revisar con Oier los puzles de la ciudad uno a uno (punto 3 de abajo) y los tres primeros vídeos para Instagram y TikTok (apartado 4b).
 
 ## 4. Qué falta, por orden
