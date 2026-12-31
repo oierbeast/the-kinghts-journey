@@ -81,6 +81,26 @@ Campaña → última partida → «The End» → la película se quema y el caba
 
 **Tiempos que ha elegido Oier (30-12-2026):** saltos del mapa rápidos y a velocidad constante, sin acelerar ni frenar; el estreno de un nivel o un mundo, lento; dentro de los niveles, salto de 0,30 s y se recuerda el toque en pleno salto (en el cine 0,42 s: cada salto es una nota). Candado en todos los niveles cerrados que se ven.
 
+## 3b. LO SIGUIENTE QUE HAY QUE HACER (órdenes de Oier, 31-12-2026, sin empezar)
+Hazlas en este orden. Al acabar cada una: pruébala en móvil (390×844) y ordenador (1280×800), enséñale capturas y di qué no has probado. No la subas hasta que él lo diga.
+
+**A. El principio de la ciudad, más dinámico.** Lo que pidió: «la escena del principio de la ciudad más dinámica, y el caballo debe tener más expresiones o movimiento. Y se queda mirando la ventana».
+- **Cómo está:** al despertar se ve la cama desde arriba (`cuarto` en `ciudad/escenas/escenas.js`, un solo dibujo fijo, `cuarto-1.webp`; solo se acerca la cámara, 8 s) → traveling del cielo a la ventana (`ciudad/intro/intro.js`, 7,5 s) → El Distrito. El orden está en `ciudad/distrito/distrito.js` (`esc(A,'cuarto1')` y `CIUINTRO(A)`). El caballo no se mueve ni cambia de cara.
+- **Qué tiene que pasar:** que el caballo actúe: suena el despertador, se sobresalta, bosteza, lo apaga, se incorpora y **acaba mirando por la ventana**, con la ciudad fuera. Varios planos cortos y cambios de cara, no un dibujo quieto con zoom.
+- **Idea de Claude, sin aprobar:** enlazar esa ventana con el traveling, para que las dos escenas sean una.
+- **Qué hay:** 8 caras del Principal en `mapa/marble-caras.webp` (sorpresa 0, miedo, tristeza, risa, furia, duda 5, sueño 6, orgullo 7; casillas de 340×384), dormido en `mapa/marble.webp` (casilla 9) y con traje en `ciudad/pers/traje-*.webp`. Falta dibujar el cuarto con la cama vacía de frente a la ventana y al caballo de espaldas o de perfil mirando fuera: a Gemini.
+- Que se pueda saltar, como ahora. No alargarla: dinámica no es más larga.
+
+**B. El viaje en metro, por dentro de un vagón.** Lo que pidió: «como si estuviera dentro de un metro, ahora mismo parece dentro de nada, que esté con los peones aburridos que ya tenemos».
+- **Cómo está:** `#citv` en `ciudad/metro/metro.js`: rayas de luz hechas con CSS, un marco y el caballo en medio. No hay vagón. Dura al menos 1,5 s y tapa el cambio de mapa; eso no se puede perder.
+- **Qué tiene que verse:** el interior del vagón (asientos, barras, agarraderas, puertas, plano de la línea verde) y el túnel pasando por las ventanas. Nuestro caballo con la ropa de la historia (`ciuPiel`) entre los **peones oficinistas aburridos** (`ciudad/pers/oficinista.webp`), sentados y de pie, que se balancean todos con el tren: uno cabecea, otro mira el reloj. Las agarraderas se mueven, la luz parpadea y al llegar frena y se ve el nombre de la estación.
+- Primero, con los dibujos que hay. Si hace falta, a Gemini: el vagón vacío (sin gente, ventanas en fondo liso para recortarlas) y oficinistas sentados o dormidos.
+- Rápido: Oier quiere transiciones cortas.
+
+**Gemini:** si falta un dibujo, no le preguntes: ábrelo con Chrome (sus cuentas ya están abiertas), sube como muestra un dibujo del juego para que salga el mismo estilo, pide fondo liso magenta o verde, descárgalo y recórtalo. En las escenas sale siempre el Caballo Principal.
+
+**C. También pendiente:** revisar con Oier los puzles de la ciudad uno a uno (punto 3 de abajo) y los tres primeros vídeos para Instagram y TikTok (apartado 4b).
+
 ## 4. Qué falta, por orden
 1. **Que Oier lo pruebe en un móvil de verdad y escuche el sonido.** Nada de esto se ha probado así: fluidez, tacto, memoria, las canciones y sus bucles, la nana y el despertador. Tampoco se ha oído la música y los efectos del Faraón, ni se ha jugado su combate entero a mano, ni los niveles 26, 27 y 28 enteros con el salto que recuerda el toque.
 2. **FASE 5B: HECHA.** Los seis puzles, el ático, los cinco trozos y las partidas viejas (`v:2` en `tkj_ciudad`). Los niveles medio y difícil existen en `retos.js`, pero la historia solo abre el fácil.
