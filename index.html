@@ -3113,7 +3113,7 @@ function play(j){
  if(jump&&G5()&&!MRM()){lunaTap(j);return}
  // tocar en pleno salto: se apunta y al caer sale hacia alli (repetir casilla, solo si no hay otra)
  if(jump&&!LOCK&&!CHK&&pos!==null){const m=moves(pos);if(m.includes(j)||!m.length&&repMoves(pos).includes(j))NXT=j;return}
- if(LOCK||jump||(pos!==null&&!moves(pos).includes(j)&&!repMoves(pos).includes(j)))return;
+ if(LOCK||jump||(pos!==null&&!moves(pos).includes(j)&&!repMoves(pos).includes(j))){window.ENSENA&&ENSENA.mal(j);return}
  if(pos===null&&(!active(j)||!okStart(j))){info.textContent='Empieza en una casilla resaltada';SET.vib&&navigator.vibrate&&navigator.vibrate(40);return}
  const now=performance.now(),prev=pos,C=cells[j],b={x:C.bx,z:C.bz,y:C.by+15},a=prev===null?b:{x:cells[prev].bx,z:cells[prev].bz,y:cells[prev].by+15};FLY=C.by+15;
  tStart=0;
@@ -4655,7 +4655,7 @@ function pxDraw(x,near,s,W,H,k,t,sh,PD){for(const z in PXO){const q=PXO[z];if(!z
   x.globalAlpha=1;x.save();x.translate(X,y);x.rotate(Math.sin(t*.8+i*1.7)*(near?.022:.008));if(o[5])x.scale(-1,1);x.drawImage(q.im,(o[0]&3)*400,(o[0]>>2)*480,400,480,-w/2,-h,w,h);x.restore()})}
  x.globalAlpha=1}
 /* ===== Tutorial del primer nivel: dos hojas, solo la primera vez ===== */
-function tutoPide(){const id=seqId;setTimeout(()=>{if(id===seqId&&LVL===1&&pos===null&&!document.body.classList.contains('in-menu'))tutoVer(()=>{SET.tut1=1;store()})},document.querySelector('.introSk')?600:0)}
+function tutoPide(){const id=seqId;setTimeout(()=>{if(id===seqId&&LVL===1&&pos===null&&!document.body.classList.contains('in-menu'))(window.ENSENA?ENSENA.pide:tutoVer)(()=>{SET.tut1=1;store()})},document.querySelector('.introSk')?600:0)}
 function tutoVer(fin){
  if(document.getElementById('tuto'))return;
  if(!document.getElementById('tutoCss')){const c=document.createElement('style');c.id='tutoCss';c.textContent=`#tuto{position:fixed!important;inset:0;z-index:9600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#050812b8;cursor:pointer;perspective:1100px;outline:none;opacity:0;transition:opacity .3s;text-shadow:none}#tuto.on{opacity:1}
@@ -5823,6 +5823,7 @@ let efr=0;
 })(last);
 d3Boot();
 </script>
+<script src="inicio/ensena.js?v=1"></script>
 <script src="corona/corona.js?v=3"></script>
 <script src="dev/dev.js?v=12"></script>
 </body>
