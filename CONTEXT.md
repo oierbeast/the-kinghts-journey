@@ -100,6 +100,10 @@ Hazlas en este orden. Al acabar cada una: pruébala en móvil (390×844) y orden
 - **Alcantarilla:** `ciudad/pozo.js` (`CIUPOZO`: `pon`, `respira`, `traga`): la tapa salta, el agujero se ilumina y se traga al caballo y el mapa entero; túnel mientras carga la ciudad. Sitio en `CIUP`. La primera vez sigue llevando al nivel de las ratas (`ciuAbre`). Dibujos `ciudad/alc-*.webp`, fuentes en `editor/s/alcantarilla/` y `editor/s/cohete/`, recorte con `recorta_tapa.py`.
 - **Sin probar:** móvil de verdad y sonido.
 
+**El nivel 1 se aprende jugando: HECHO y en `main` (1-1-2027).** `inicio/ensena.js` (`ENSENA`): mano, flecha en L y avisos encima del tablero, solo la primera vez (`SET.tut1`). La tarjeta de antes (`tutoVer`) queda de reserva y en Developer. **Sin probar:** móvil de verdad.
+
+**El Rey Viejo no te da la corona: se escapa** (1-1-2027). El cartel de después (`guiaShow`) dice «¡La corona se ha escapado!», como en la escena: se hace estrella y se va a la galaxia. No volver a decir que es tuya antes del final.
+
 **La corona de las 7 piezas (Easter egg): HECHA y en `main` (1-1-2027).**
 - `corona/corona.js` (`CORONA`): cada mundo con todos sus niveles en dorado da una pieza (`SET.cor7` = las ya enseñadas). Con las 7, la lleva **solo el Caballo Principal**: encajada entre las orejas en los niveles y el mapa; con traje de astronauta o en la Película, flotando encima. El botón del mapa sale desde la primera pieza.
 - En la pantalla principal (`corona()` en `inicio/inicio.js`) va suelta: levita, le sigue con 0,2 s de retraso, se inclina al quedarse atrás y suelta brillitos.
