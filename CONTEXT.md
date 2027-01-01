@@ -100,6 +100,12 @@ Hazlas en este orden. Al acabar cada una: pruébala en móvil (390×844) y orden
 - **Alcantarilla:** `ciudad/pozo.js` (`CIUPOZO`: `pon`, `respira`, `traga`): la tapa salta, el agujero se ilumina y se traga al caballo y el mapa entero; túnel mientras carga la ciudad. Sitio en `CIUP`. La primera vez sigue llevando al nivel de las ratas (`ciuAbre`). Dibujos `ciudad/alc-*.webp`, fuentes en `editor/s/alcantarilla/` y `editor/s/cohete/`, recorte con `recorta_tapa.py`.
 - **Sin probar:** móvil de verdad y sonido.
 
+**La corona de las 7 piezas (Easter egg): HECHA y en `main` (1-1-2027).**
+- `corona/corona.js` (`CORONA`): cada mundo con todos sus niveles en dorado da una pieza (`SET.cor7` = las ya enseñadas). Con las 7, la lleva **solo el Caballo Principal**: encajada entre las orejas en los niveles y el mapa; con traje de astronauta o en la Película, flotando encima. El botón del mapa sale desde la primera pieza.
+- En la pantalla principal (`corona()` en `inicio/inicio.js`) va suelta: levita, le sigue con 0,2 s de retraso, se inclina al quedarse atrás y suelta brillitos.
+- Los dibujos salen de `jefes/corona.webp` (es pequeña: si Oier la hace en grande, se cambia `corona/corona.webp` y se pasa `editor/herramientas/corta_corona.py`).
+- **Sin decidir:** si la corona del Rey Viejo se rompe en las 7 piezas al ganarle. **Sin probar:** móvil de verdad y sonido.
+
 **La niebla de los mundos cerrados y la caída al mundo clásico: HECHAS y en `main` (31-12-2026).**
 - **Niebla:** `zClouds(z)` en `index.html` con `mapa/niebla.webp` (6 bancos de Gemini, 512×300). Tapa el mundo entero (también los lados en ordenador): color, resplandor, ojos y susurro de cada mundo en `NIE`. Al abrirse, los bancos se apartan (`.zc.open`).
 - **Caída:** `cine/caida.js` (`CAIDA`): túnel del agujero negro, tira de cine con el 3-2-1 donde pierde el color y se vuelve el caballo antiguo, cae, se estampa, se mira y le encanta. Entera la primera vez (10,5 s, `SET.cai`), corta las demás (5 s); un toque la salta. La llama `caidaVer` tras la estrella y al entrar por el aro. **Sustituye a la tele y a la cuenta** (`teleOn`, `cuenta`), que quedan de reserva si no carga o con movimiento reducido. Verla: Developer → Escenas → «Caída al clásico».

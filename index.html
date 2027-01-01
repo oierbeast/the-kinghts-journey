@@ -3011,7 +3011,7 @@ function iniSon(q,m,k){if(!ac||ac.state!=='running'||!SET.sound||!homeOn()||docu
  try{const S=SNDS[SKIN]||(SKIN==='toon'?SNDC:SNDS.marble);if(q===2){nz(.7,700,2600,.3);nz(.5,3200,900,.14,.12)}else if(m==='espacio'){q?(tone(150,58,.3,.7,'sine'),nz(.3,420,160,.2)):(tone(230,620,k*.62,.24,'sine'),tone(460,1240,k*.6,.07,'triangle',.03),nz(k*.5,500,1500,.05))}else q?S.land(1):S.jump()}catch(_){}finally{OUT=o0}}
 let iniM={techo:140,base:560},iniS='';
 // la skin que llevas puesta: el de marmol tiene sus posturas; las demas, su dibujo de lado
-function iniPiel(i){const s=SKINS[SKIN],k=SKIN;if(k===iniS)return;iniS=k;i.piel(k==='marble'?null:k,s&&(s.src.E||s.src.V1||s.src.S))}
+function iniPiel(i){const s=SKINS[SKIN],c=SKIN==='marble'&&!!window.CORONA&&CORONA.toda(),k=SKIN+(c?'+corona':'');if(k===iniS)return;iniS=k;i.corona&&i.corona(c);i.piel(SKIN==='marble'?null:SKIN,s&&(s.src.E||s.src.V1||s.src.S))}
 /* La pantalla de inicio: la animacion sola con el titulo; al tocar suben los botones */
 (function(){const B=document.body,t0=performance.now();if(!B.classList.contains('porta'))return;const iv=setInterval(()=>{if(B.classList.contains('ini')||performance.now()-t0>12000||INIF){B.classList.add('plis');clearInterval(iv)}},80);
  $('ptd').addEventListener('pointerdown',e=>{if(!B.classList.contains('plis'))return;e.preventDefault();B.classList.remove('porta','plis');try{audio();tone(523,784,.18,.1,'triangle');tone(1047,1047,.4,.05,'sine',.1)}catch(_){}})})();
@@ -3527,7 +3527,7 @@ $('retry').classList.add('pulse');
  if(ARCI>=0&&ARCI<ARC_ST.length-1){const ci=ARCI;
   setTimeout(()=>{if(winT===w&&ARCI===ci&&!document.body.classList.contains('in-menu'))arcPass(ci)},vd?2400:1300);
   setTimeout(()=>{if(winT===w&&ARCI===ci&&!document.body.classList.contains('in-menu'))startArc(ci+1)},vd?3300:2300);
- }else{const tR=CIN&&LVL<100?(vd?3850:2400):vd?2450:1200,ya=()=>{if(winT===w&&!document.body.classList.contains('in-menu')&&$('res').hidden){if(LVL===25&&!novaOk()&&!MRM()){novaEscena();return}showRes(true,TOT)}};setTimeout(ya,tR)}
+ }else{const tR=CIN&&LVL<100?(vd?3850:2400):vd?2450:1200,ya=()=>{if(winT===w&&!document.body.classList.contains('in-menu')&&$('res').hidden){if(window.CORONA&&!$('cor7')&&CORONA.paso(ya))return;if(LVL===25&&!novaOk()&&!MRM()){novaEscena();return}showRes(true,TOT)}};setTimeout(ya,tR)}
 }
 /* Botones de prueba */
 const gone=c=>{c.v=1;c.dead=1;c.m.visible=false;c.m.position.y=-80};
@@ -3970,7 +3970,7 @@ function oroShow(){const z=[0,1,2,3,4].find(z=>pcOro(z)&&!SET.rkD.includes(z));i
  const o=document.createElement('div');o.className='mov';o.innerHTML='<div class="ps"></div><h4>¡Todo en dorado!</h4><p>'+(rkOk()?'Tu cohete estrena '+PZ[z][0].toLowerCase()+' de oro':'El profesor hará '+PZ[z][0].toLowerCase()+' de oro para tu cohete')+'</p>';const a=pieceCv(z,true),b=pieceCv(z,true,true);b.style.cssText='position:absolute;animation:oroP .9s .55s both';o.firstChild.append(a,b);document.body.appendChild(o);
  try{[659,880,1109,1319,1760].forEach((f,i)=>tone(f,f,.5,.06,'sine',i*.09));tone(2637,2637,.6,.05,'sine',.75)}catch(_){}let g=0;const x=()=>{if(g)return;g=1;o.remove()};o.onclick=x;setTimeout(x,3400)}
 // materiales nuevos: se ensenan, vuelan al cartel de su mundo y, si ya estan todos, el mapa te lleva al observatorio
-function pieceShow(){
+function pieceShow(){if(window.CORONA&&mapOn()&&!going&&!document.querySelector('.mov')&&CORONA.paso(()=>{if(mapOn()&&!lvBusy)pieceShow()}))return;
  const hay=[0,1,2,3,4].map(zMat);if(!SET.mat){SET.mat=hay;store()}
  const z=hay.findIndex((k,i)=>k>SET.mat[i]);if(z<0){if(rkOk())oroShow();else if(!guiaShow())todoShow();return}if(WD||!mapOn()||going||document.querySelector('.mov'))return;
  const mas=hay[z]-SET.mat[z],ya=hay[z]>=MATQ&&SET.mat[z]<MATQ,o=document.createElement('div');o.className='mov';
@@ -5817,12 +5817,13 @@ let efr=0;
  else if(pos!==null&&!jump&&!FALL&&!TFALL&&!EAT&&knight.visible){const c=cells[pos];const hk=TIMED&&tStart?.5:1;knight.position.set(c.bx+(c.m.position.x-c.bx)*hk,.02+c.m.position.y+15,c.bz+(c.m.position.z-c.bz)*hk)}
  if(TFALL){const T=TFALL,tt=(now-T.t0)/1000;if(tt>=0){const y=T.y0-15*tt*tt;camRise=T.cr0+(T.cr1-T.cr0)*sm(tt/.5);placeCam();if(y>T.ty){const u=sm(Math.min(1,tt/.447));knight.position.set(T.x+(T.tx-T.x)*u,.02+y,T.z+(T.tz-T.z)*u)}else towerLand(now)}}
  if(FALL){const tt=(now-FALL.t0)/1000;if(tt>=0){const y=TH-15*tt*tt;camRise=CAMB*(1-sm(tt/.5));placeCam();if(y>0){const u=sm(Math.min(1,tt/.447));knight.position.set(FALL.x+(FALL.tx-FALL.x)*u,.02+y,FALL.z+(FALL.tz-FALL.z)*u)}else temploLand(now)}}
- spr.material.depthTest=!(TIMED&&tStart&&pos!==null)&&!EAT;spr.position.z=TOF?.5:.2;animKnight(now);secGira();ropaTick(now);pinTick(now);perTick(now);trTick(now,dt);stepDust(dt);trailStep(dt);ribStep();stepProps(dt,now);
+ spr.material.depthTest=!(TIMED&&tStart&&pos!==null)&&!EAT;spr.position.z=TOF?.5:.2;animKnight(now);secGira();ropaTick(now);pinTick(now);perTick(now);trTick(now,dt);window.CORONA&&CORONA.tick(now);stepDust(dt);trailStep(dt);ribStep();stepProps(dt,now);
  if(!(GDON&&!document.body.classList.contains('in-menu')))spin(dt);const iM=document.body.classList.contains('in-menu'),hO=iM&&homeOn()&&!document.getElementById('cover')&&!iniPaso(dt);if(!iM||hO)gardenTick(dt);if(er&&!iM&&(efr^=1)&&!GDON)er.render(eScene,eCam);
  if(!iM)renderer.render(scene,cam);else if(hO)homeRender(dt);requestAnimationFrame(loop);
 })(last);
 d3Boot();
 </script>
+<script src="corona/corona.js?v=3"></script>
 <script src="dev/dev.js?v=12"></script>
 </body>
 </html>

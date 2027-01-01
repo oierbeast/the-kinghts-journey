@@ -101,6 +101,7 @@ function chis(m,x,y,tipo,k=1){if(m.pa.length>240||QUIETO)return;const a=R();
  const o=tipo==='nube'?{t:NUBE,vx:(R()-.5)*150*k,vy:-R()*46*k,g:-6,fr:3.2,v:.5+R()*.3,a0:9+R()*8,a1:26+R()*18*k,c:m.polvo,o:.95}
  :tipo==='brasa'?{t:LUZ,vx:-14+(R()-.5)*30,vy:-34-R()*52,g:-14,fr:.4,v:.8+R()*1.1,a0:7+R()*6,a1:1,c:a<.4?[1,.82,.34]:[1,.42,.1],o:1,b:1,z:1}
  :tipo==='grano'?{t:BOLA,vx:(R()-.5)*230*k,vy:-60-R()*150*k,g:520,fr:.5,v:.5+R()*.35,a0:3+R()*3.4,a1:2,c:m.grano,o:1}
+ :tipo==='oro'?{t:CHISPA,vx:-26+(R()-.5)*34,vy:8+R()*26,g:26,fr:.8,v:.7+R()*.8,a0:9+R()*10,a1:2,c:a<.35?[1,.97,.78]:[1,.84,.32],o:1,b:.45,r:(R()-.5)*3}
  :tipo==='gota'?{t:GOTA,vx:(R()-.62)*230*k-20,vy:-(90+R()*230)*k,g:560,fr:.15,v:.75+R()*.5,a0:8+R()*10,a1:5,c:[.93,1,1],o:.95,dir:1}
  :tipo==='espuma'?{t:NUBE,vx:-20-R()*50*k,vy:-R()*26*k,g:36,fr:1.4,v:.6+R()*.6,a0:7+R()*7,a1:20+R()*12*k,c:[.94,1,1],o:.85}
  :{t:CHISPA,vx:(R()-.5)*90*k,vy:-(20+R()*70)*k,g:30,fr:.9,v:.8+R()*.8,a0:10+R()*9,a1:2,c:a<.5?[.75,.92,1]:[1,.9,.7],o:1,b:1,r:(R()-.5)*4};
@@ -130,6 +131,19 @@ function deforma(){ // sy = alto (1 = normal), po = postura, hop = saltito del r
   else sy=mz(1-.1*A,1-cl(.52*A,0,.72),S(.30,.42,p));                                // se encoge para saltar
   po=sy<.6?6:sy<.82?1:sy>1.13?2:p<.25?7:0;return{sy,po,hop,rot:0}}
  const k=C.t/C.ta,sy=k<.3?mz(1+.46*A,1,S(0,.3,k)):k<.62?1-.05*A*sin((k-.3)/.32*PI):mz(1,1+.24*A,S(.62,.97,k));return{sy,po:k<.13?2:k<.4?3:k<.63?4:5,hop:0,rot:k<.04?0:mz(-.13,.12,S(.05,.95,k))}}
+/* la corona de las 7 piezas: levita suelta sobre la cabeza y repite lo que hace el caballo 0,2 s despues, soltando brillitos.
+   CAB = lo mas alto de la cabeza en cada postura (en la casilla de 372x453) */
+let cor=false;const CAB=[[202,24],[206,176],[266,30],[248,70],[202,134],[252,82],[208,244],[228,64]];
+function corona(m,x,y,g){ // x, y = la cabeza en la pantalla; g = giro del caballo
+ if(!cor||piel||!ok('corona-7'))return;const wx=m.mar?x:x+sc;let q=m.cr;if(!q||T-q.t>.3||T<q.t||abs(wx-q.x)>300||QUIETO)q=m.cr={t:T,x:wx,y,g,H:[],n:0,r:0,w:0};
+ const dt=T-q.t;q.t=T;q.H.push([T,wx,y,g]);while(q.H.length>2&&q.H[1][0]<=T-.14)q.H.shift(); // .14 de retraso y .06 de suavizado: 0,2 s
+ const [a,c]=q.H,u=c?cl((T-.14-a[0])/(c[0]-a[0]||1)):0,v=i=>c?mz(a[i],c[i],u):a[i],f=1-exp(-dt/.06);q.x+=(v(1)-q.x)*f;q.y+=(v(2)-q.y)*f;q.g+=(v(3)-q.g)*f;
+ // se queda atras, pero sin perderse: nunca se mete en la cabeza ni se va muy lejos
+ const ex=44*Math.tanh((q.x-wx)/44),ey=q.y-y,hu=ey>0?max(4,13-ey*.25):13+95*Math.tanh(-ey/95),X=x+ex,Y=y-hu-3.5*sin(T*2.5),w=56,h=40;
+ // al quedarse atras se inclina en contra del reloj (tambien al subir y al caer); cuando se para vuelve a su sitio con un balanceo, como un muelle
+ const me=!m.mar&&!C.aire&&C.t>.07?0:-.5*Math.tanh((-ex+.45*abs(ey))/34);for(let i=0;i<2;i++){q.w+=((me-q.r)*210-q.w*17)*dt/2;q.r+=q.w*dt/2}const r=q.g*.35+q.r+.03*sin(T*1.7);
+ luz(LUZ,X,Y-h*.45,118,92,[1,.78,.3,.42+.14*sin(T*2.9)],0,.75);spr(TX['corona-7'],X,Y,w,h,.45,.97,r);
+ q.n+=dt*AJ.particulas*(9+min(22,(abs(ex)+abs(ey))*.3));while(q.n>1){q.n--;chis(m,X+(R()-.5)*w*.8,Y-R()*h*.8,'oro')}}
 let piel=null; // otra skin puesta: su dibujo de lado
 function posCab(m){if(!C.aire)return{x:C.x0,y:piso(m,C.x0),a:pend(m,C.x0),h:0};
  const k=C.t/C.ta,x=mz(C.x0,C.x1,k),y=mz(piso(m,C.x0),piso(m,C.x1),k)-C.P*4*k*(1-k);return{x,y,a:mz(pend(m,C.x0),pend(m,C.x1),S(.1,.9,k)),h:max(0,piso(m,x)-y)}}
@@ -141,7 +155,8 @@ function caballo(m){
  const y=q.y-d.hop,rot=q.a*(C.aire?.8:1)+d.rot,sx=pow(d.sy,-.68);let t,w,h,u=[0,0,1,1],ay;
  if(piel&&ok(piel)){t=TX[piel];h=AL*.98*d.sy;w=AL*.98*t.w/t.h*sx;ay=.985}
  else{if(!ok('caballo'))return;t=TX.caballo;const p=POS[d.po],e=AL/429,su=!C.aire,c=d.po%4,f=d.po>>2;h=CHH*e*(su?d.sy*429/p[0]:d.sy);w=CW*e*(su?sx*182/p[1]:sx);u=[c/4+.001,f/2+.001,(c+1)/4-.001,(f+1)/2-.001];ay=1-4/CHH}
- spr(t,X,y,w,h,.5,ay,rot,col(X-w*.3,y-h*.85),col(X+w*.3,y-h*.85),col(X-w*.3,y-h*.1),col(X+w*.3,y-h*.1),0,...u)}
+ spr(t,X,y,w,h,.5,ay,rot,col(X-w*.3,y-h*.85),col(X+w*.3,y-h*.85),col(X-w*.3,y-h*.1),col(X+w*.3,y-h*.1),0,...u);
+ if(!piel){const [a,b]=CAB[d.po],p=(a/372-.5)*w,s=(b/453-ay)*h;corona(m,X+p*cos(rot)-s*sin(rot),y+p*sin(rot)+s*cos(rot),rot)}}
 function andar(dt,ms){ // avanza el reloj del caballo; ms = escenarios con suelo que se estan viendo
  const m=ms[0],id=m.id,v=MU(id,'paso')*AJ.velocidad;C.t+=dt;
  if(!C.x0||abs(C.x0-sc-vw/2)>vw*1.5)Object.assign(C,{x0:sc+vw/2,x1:sc+vw/2,aire:false,t:0,ts:MU(id,'suelo')});
@@ -170,7 +185,7 @@ function navega(dt,m){
  // estela y rocio de proa, siempre
  const pr=dt*AJ.particulas;if(R()<pr*15)chis(m,px-165*e+(R()-.5)*20,SU+mar(x-165*e)+2,'espuma',1);if(R()<pr*10)chis(m,px+158*e,SU+mar(x+158*e)-2,'gota',.45);if(R()<pr*9)chis(m,px+150*e,SU+mar(x+150*e),'espuma',.8)}
 function malla(t,u0,v0,u1,v1,w,h,nx,ny,f){for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=w*i/nx,X=w*(i+1)/nx,y=h*j/ny,Y=h*(j+1)/ny,a=f(x,y),b=f(X,y),d=f(x,Y),e=f(X,Y);cuad(t,a[0],a[1],b[0],b[1],d[0],d[1],e[0],e[1],mz(u0,u1,i/nx),mz(v0,v1,j/ny),mz(u0,u1,(i+1)/nx),mz(v0,v1,(j+1)/ny))}}
-function barco(){
+function barco(m){
  if(!['bar-atras','bar-frente','bar-vela'].every(ok))return;
  const e=esB(),X=vw/2,Y=SU+B.y+6,s=sin(B.a),k=cos(B.a),pon=(x,y)=>{const a=(x-BAR.cx)*e,b=(y-BAR.agua)*e;return[X+a*k-b*s,Y+a*s+b*k]},ra=racha();
  // el casco no se deforma nunca: es un solo rectangulo
@@ -185,7 +200,7 @@ function barco(){
  const enB=(x,y)=>{const a=(x-bx)*(1-st*.6),b=(y-by)*(1+st);return pon(bx+a*ca-b*sa,by+a*sa+b*ca+lag)};
  if(piel&&ok(piel)){const t=TX[piel],h=292,w=h*t.w/t.h;malla(t,0,0,1,1,w,h,4,6,(x,y)=>enB(bx-w/2+x,by-h+y))}
  else if(ok('bar-caballo')){const g=floor(T*4.6+.4)%4;malla(TX['bar-caballo'],g/4+.0005,0,(g+1)/4-.0005,1,cw,ch,7,8,(x,y)=>{const w=S(120,10,x)*(1-S(150,205,y));return enB(cx+x-w*6*(ra-.5)+w*3*sin(T*8+y*.05),cy+y+w*5*ra*sin(T*7.3+y*.045+x*.03))})}
- pieza('bar-frente')}
+ pieza('bar-frente');if(!piel)corona(m,...enB(cx+150,cy+12),B.a+la)}
 // lineas de viento: van hacia la izquierda, como la bandera y la crin
 function lineas(){for(let i=0;i<4;i++){const c=2.1+i*.37,q=T/c+i*.31,n=floor(q),u=q-n,f=racha();if(azar(n*5+i)>.35+.5*f)continue;const L=95+70*azar(n+i*7),x=vw+60-u*(vw+260),y=arriba+30+(SU-arriba-150)*azar(n*3+i*11),a=sin(u*PI)*.55*min(1,f);let px,py;
  for(let j=0;j<=18;j++){const s=j/18,b=i%2&&s<.3?(.3-s)/.3*4.4:0,X=x+max(s,i%2?.3:0)*L-sin(b)*10,Y=y+sin(s*3.4+T*2+i)*4-(1-cos(b))*9;if(j){const g=1.3*sin(s*PI)+.45;cuad(LISO,px,py-g,X,Y-g,px,py+g,X,Y+g,0,0,1,1,[1,1,1,a])}px=X;py=Y}}}
@@ -233,7 +248,7 @@ espacio:{p:'esp',s:5.7,eb:.52,pisa:20,ft:[1260,131],hondo:[.72,.74,.82,1],fin:[.
 islas:{mar:1,s:0,polvo:[1,1,1],grano:[1,1,1],salpica:'gota',cosas:[],img:['isl-lejos','isl-ola1','isl-ola2','isl-ola3','bar-atras','bar-frente','bar-vela','bar-caballo'],
  pinta(){cielo([.16,.50,.87,1],[.48,.79,.95,1],[.90,.97,.95,1],.62);sol(vw*.2,arriba+58,70,460,[1,.98,.86,.6]);nubes([[.5,10,230],[.05,120,150],[.95,70,190]],3,.04,[1,1,1,.95]);
   tira('isl-lejos',AJ.capas.lejos,SU+4,.86);tira('isl-ola1',.42,SU+92,.62,BL,BL,x=>5*sin(x/90+T*1.1)+mar(x+sc*.42)*.18);tira('isl-ola2',.7,SU+116,.62,BL,BL,x=>6*sin(x/75-T*1.3)+mar(x+sc)*.45);
-  lineas();barco();const e=.56,h=328*e,y=SU-34+h;
+  lineas();barco(this);const e=.56,h=328*e,y=SU-34+h;
   // la ola de delante, que tapa la parte baja del casco, y el agua de debajo
   tira('isl-ola3',1.22,y+17,e,BL,BL,x=>mar(x+sc)*.95);const n=24,ym=y+90,c=[.133,.36,.48,1];for(let i=0;i<n;i++){const a=vw*i/n,b=vw*(i+1)/n;cuad(LISO,a,y+15+mar(a+sc)*.95,b+.4,y+15+mar(b+sc)*.95,a,ym,b+.4,ym,0,0,1,1,c)}if(vh>ym)caja(0,ym,vw,vh-ym,c,[.04,.12,.22,1]);pintaPa(this)}}
 };
@@ -263,5 +278,6 @@ return{paso,mide,listo,M,C,B,TX,fin(){vivo=false;const e=gl.getExtension('WEBGL_
  ve(id,q){fija=q?1:0;const i=cola.indexOf(id);if(i<0)return Promise.resolve();return carga(M[id]).then(()=>{if(mun(act).id===id&&te<0)return;te=-1;act=envu(i-1,cola.length);pasa();te=AJ.fundido*.999})},
  suelta(){fija=0},
  // otra skin puesta: su dibujo de lado (null = el caballo de marmol, con sus 8 posturas)
+ corona(si){cor=si;if(si)pide('corona-7','corona/corona.webp')},
  piel(id,url){if(!id){piel=null;return}piel='piel-'+id;pide(piel,url)}}
 };
